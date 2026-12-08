@@ -20,7 +20,7 @@
   <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
     <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('home')">
-        <img src="logo.png" alt="平原足球 PYFC" class="w-9 h-9 rounded-full object-contain border border-blue-300" />
+        <img src="logo.png" alt="PYFC" onerror="this.outerHTML='<div class=\'w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-black text-xs border border-blue-300\'>PYFC</div>'" class="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-blue-300" />
         <span class="font-bold tracking-wide text-sm sm:text-base">平原足球 PYFC</span>
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm">
@@ -52,14 +52,7 @@
           <button onclick="switchView('squads')" class="bg-blue-500/30 border border-white/30 text-white font-semibold px-4 py-2.5 rounded-xl text-sm hover:bg-blue-500/40">🏆 瀏覽代表梯隊</button>
         </div>
       </div>
-<div class="grid grid-cols-2 gap-3">
-        <a href="https://www.facebook.com/PYFC2017" target="_blank" class="flex items-center justify-center gap-2 bg-[#1877F2] text-white py-3 rounded-2xl font-bold text-sm shadow-sm hover:opacity-90">
-          📘 Facebook 粉專
-        </a>
-        <a href="https://www.instagram.com/pyfc2017/" target="_blank" class="flex items-center justify-center gap-2 bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#FCAF45] text-white py-3 rounded-2xl font-bold text-sm shadow-sm hover:opacity-90">
-          📸 Instagram 動態
-        </a>
-      </div>
+
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
         <h2 class="font-bold text-base mb-3 text-slate-800">📢 最新公告與動態</h2>
         <div id="home-content-list" class="space-y-3 text-sm text-slate-600">載入中...</div>
@@ -109,23 +102,38 @@
             </div>
             <button onclick="downloadCard()" data-html2canvas-ignore="true" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg">📸 存圖</button>
           </div>
-
           <div id="card-stats" class="grid grid-cols-3 gap-2.5 bg-white/10 rounded-2xl p-3 text-center"></div>
         </div>
 
-        <!-- 續費提醒 & 自助回報轉帳 -->
-        <div id="parent-alert-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-3">
-          <p id="parent-alert-text" class="text-sm font-bold text-amber-800"></p>
-          <div class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-amber-100">
-            <div class="font-semibold text-slate-700 mb-1">匯款資訊：</div>
-            <div id="parent-bank-info" class="mb-2"></div>
-            <button onclick="copyBankInfo()" class="text-blue-600 font-bold underline">📋 複製匯款帳號</button>
+        <!-- 續費提醒 & 自助回報轉帳（常駐可用） -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+          <p id="parent-alert-text" class="hidden text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 p-2.5 rounded-xl"></p>
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-slate-800">🏦 續費與轉帳後五碼回報</h4>
+            <button onclick="copyBankInfo()" class="text-xs text-blue-600 font-bold underline">📋 複製帳號</button>
           </div>
-          <div class="flex gap-2">
-            <input id="transfer-last5" type="text" maxlength="5" placeholder="輸入轉帳帳號後五碼" class="flex-1 border rounded-xl px-3 py-2 text-xs bg-white" />
-            <input id="transfer-amount" type="number" placeholder="金額" class="w-24 border rounded-xl px-3 py-2 text-xs bg-white" />
-            <button onclick="submitParentTransfer()" class="bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold">回報轉帳</button>
+          <div id="parent-bank-info" class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100"></div>
+
+          <div class="grid sm:grid-cols-2 gap-2">
+            <select id="transfer-plan" onchange="onParentPlanChange()" class="border rounded-xl px-3 py-2 text-xs bg-white font-semibold">
+              <optgroup label="埤頭館方案">
+                <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
+                <option value="pitou_lead">埤頭館｜領袖班 8堂 ($2,000)</option>
+                <option value="pitou_month">埤頭館｜包月吃到飽 ($1,500)</option>
+              </optgroup>
+              <optgroup label="員林館方案">
+                <option value="yuanlin_char">員林館｜品格班 7堂 ($2,400)</option>
+                <option value="yuanlin_lead">員林館｜領袖班 7堂 ($2,400)</option>
+                <option value="yuanlin_14">員林館｜14堂方案 ($4,800)</option>
+                <option value="yuanlin_month">員林館｜包月吃到飽 ($2,400)</option>
+              </optgroup>
+            </select>
+            <div class="flex gap-2">
+              <input id="transfer-amount" type="number" placeholder="實轉金額" class="w-28 border rounded-xl px-3 py-2 text-xs bg-white font-bold text-blue-700" />
+              <input id="transfer-last5" type="text" maxlength="5" placeholder="帳號後五碼" class="flex-1 border rounded-xl px-3 py-2 text-xs bg-white" />
+            </div>
           </div>
+          <button onclick="submitParentTransfer()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl text-xs font-bold">送出轉帳回報（總教練核對後即更新堂數）</button>
         </div>
 
         <!-- 近期上課與繳費 -->
@@ -155,6 +163,7 @@
       <!-- 功能分頁 -->
       <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs font-bold">
         <button onclick="switchCoachTab('att')" class="coach-tab px-3.5 py-2 rounded-xl bg-blue-600 text-white whitespace-nowrap" data-tab="att">✅ 點名</button>
+        <button onclick="switchCoachTab('students')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="students">👥 學員</button>
         <button onclick="switchCoachTab('pay')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="pay">💳 入帳</button>
         <button onclick="switchCoachTab('tour')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="tour">🏆 賽事</button>
         <button id="tab-btn-reconcile" onclick="switchCoachTab('reconcile')" class="coach-tab hidden px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="reconcile">👑 核帳</button>
@@ -170,18 +179,38 @@
           </select>
           <select id="att-class" onchange="renderAttList()" class="border rounded-xl px-3 py-2 text-sm"></select>
         </div>
-
         <div id="att-student-list" class="space-y-2"></div>
-
         <div class="flex gap-2 pt-2 border-t">
           <button onclick="openMakeupModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold">➕ 依班級加入跑班生</button>
           <button onclick="openTrialModal()" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 py-2.5 rounded-xl text-xs font-bold">🌱 新增體驗生</button>
         </div>
-
         <button onclick="saveAttendance()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-sm shadow">送出今日點名</button>
       </div>
 
-      <!-- 4-2 快速入帳 -->
+      <!-- 4-2 學員總覽（球館篩選＋統計圖＋新增學員＋出勤明細） -->
+      <div id="coach-tab-students" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1.5 text-xs font-bold">
+              <button onclick="setStuVenueFilter('全部')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white" data-v="全部">全部</button>
+              <button onclick="setStuVenueFilter('埤頭館')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="埤頭館">埤頭館</button>
+              <button onclick="setStuVenueFilter('員林館')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="員林館">員林館</button>
+            </div>
+            <button onclick="openAddStudentModal()" class="bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">➕ 新增學員</button>
+          </div>
+          <div class="h-44">
+            <canvas id="stuStatsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
+          <input id="stu-search" oninput="renderStudentsTab()" type="text" placeholder="🔍 搜尋姓名、電話、班別或梯隊..." class="w-full border rounded-xl px-3 py-2 text-xs" />
+          <div id="stu-count-label" class="text-xs text-slate-500 font-semibold"></div>
+          <div id="students-overview-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 4-3 快速入帳 -->
       <div id="coach-tab-pay" class="hidden bg-white rounded-2xl p-4 shadow-sm border space-y-3 text-sm">
         <h3 class="font-bold">快速收費入帳</h3>
         <div class="grid grid-cols-2 gap-2">
@@ -200,28 +229,27 @@
           <select id="pay-student2" class="w-full border rounded-xl px-3 py-2 text-sm"></select>
         </div>
         <p id="coupon-warn" class="hidden text-xs text-red-600 font-bold bg-red-50 p-2 rounded-lg">⚠️ 請確認家長已於 LINE 官方帳號點擊核銷優惠券</p>
-
         <div class="grid grid-cols-2 gap-2">
           <input id="pay-amount" type="number" placeholder="實收金額" class="border rounded-xl px-3 py-2 font-bold text-blue-700" />
           <select id="pay-method" onchange="togglePayMethod()" class="border rounded-xl px-3 py-2">
-            <option value="現金">現場現金</option>
-            <option value="轉帳">銀行轉帳</option>
+            <option value="現金">現場現金（立即入堂數）</option>
+            <option value="轉帳">銀行轉帳（待總教練確認）</option>
           </select>
         </div>
         <input id="pay-last5" type="text" placeholder="轉帳帳號後五碼" class="hidden w-full border rounded-xl px-3 py-2" />
         <button onclick="savePayment()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">確認送出入帳</button>
       </div>
 
-      <!-- 4-3 賽事管理 -->
+      <!-- 4-4 賽事管理 -->
       <div id="coach-tab-tour" class="hidden bg-white rounded-2xl p-4 shadow-sm border space-y-3">
         <h3 class="font-bold text-sm">🏆 賽事收費與上場紀錄</h3>
         <div id="tour-list" class="space-y-2 text-xs"></div>
       </div>
 
-      <!-- 4-4 總教練核帳 -->
+      <!-- 4-5 總教練核帳 -->
       <div id="coach-tab-reconcile" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-2">
-          <h3 class="font-bold text-sm">🏦 待核對轉帳</h3>
+          <h3 class="font-bold text-sm">🏦 待核對轉帳（按「確認」即更新學員堂數）</h3>
           <div id="pending-transfers" class="space-y-2 text-xs"></div>
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-2">
@@ -230,7 +258,7 @@
         </div>
       </div>
 
-      <!-- 4-5 統計與體驗生清理 -->
+      <!-- 4-6 統計與體驗生清理 -->
       <div id="coach-tab-stats" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border">
           <div class="flex items-center justify-between mb-3">
@@ -282,16 +310,87 @@
     </div>
   </div>
 
+  <!-- 彈窗：學員詳細資訊（出勤與繳費紀錄） -->
+  <div id="modal-stu-detail" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-md space-y-3 max-h-[85vh] overflow-y-auto text-xs">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 id="detail-stu-title" class="font-bold text-base text-slate-900"></h3>
+        <button onclick="closeModal('modal-stu-detail')" class="text-slate-400 font-bold text-sm">✕</button>
+      </div>
+      <div id="detail-stu-summary" class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl"></div>
+      <div>
+        <h4 class="font-bold text-slate-700 mb-1.5">📅 近期出勤紀錄</h4>
+        <div id="detail-stu-att" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-700 mb-1.5">💳 近期繳費紀錄</h4>
+        <div id="detail-stu-pay" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+      </div>
+      <button onclick="closeModal('modal-stu-detail')" class="w-full py-2.5 rounded-xl bg-slate-100 font-bold">關閉</button>
+    </div>
+  </div>
+
+  <!-- 彈窗：新增學員 -->
+  <div id="modal-add-student" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs">
+      <h3 class="font-bold text-sm">➕ 新增學員資料</h3>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="new-stu-name" type="text" placeholder="學員姓名 *" class="border rounded-xl px-3 py-2" />
+        <input id="new-stu-phone" type="tel" placeholder="家長手機 *" class="border rounded-xl px-3 py-2" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <select id="new-stu-status" class="border rounded-xl px-3 py-2">
+          <option value="正式">正式學員</option>
+          <option value="體驗">體驗生</option>
+        </select>
+        <select id="new-stu-plan" class="border rounded-xl px-3 py-2">
+          <option value="堂數制">堂數制</option>
+          <option value="月費吃到飽">月費吃到飽</option>
+          <option value="體驗">體驗</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <select id="new-stu-venue" onchange="renderNewStuClasses()" class="border rounded-xl px-3 py-2">
+          <option value="埤頭館">埤頭館</option>
+          <option value="員林館">員林館</option>
+        </select>
+        <select id="new-stu-class" class="border rounded-xl px-3 py-2"></select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="new-stu-squad" type="text" placeholder="梯隊（如 U10梯隊）" class="border rounded-xl px-3 py-2" />
+        <input id="new-stu-number" type="text" placeholder="背號（如 10）" class="border rounded-xl px-3 py-2" />
+      </div>
+      <input id="new-stu-note" type="text" placeholder="備註（選填）" class="w-full border rounded-xl px-3 py-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('modal-add-student')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold">取消</button>
+        <button onclick="submitNewStudent()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-bold">儲存學員</button>
+      </div>
+    </div>
+  </div>
+
 <script>
-  // ⚠️ 請將下方網址換成你剛才部署 Apps Script 得到的「網頁應用程式網址」
+  // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
   const API_URL = 'https://script.google.com/macros/s/AKfycbzQ8-g-UDeRouJ7FVS8VrgpjkKJSi6a9VY8KcqOcr6ChI4tHluUnuGEgJCXPKkb6eMJ/exec';
+
+  const PARENT_PLANS = {
+    pitou_char:    { name: '埤頭館品格班 8堂', sessions: 8,  months: 6,  amount: 1800, isMonth: false },
+    pitou_lead:    { name: '埤頭館領袖班 8堂', sessions: 8,  months: 6,  amount: 2000, isMonth: false },
+    pitou_month:   { name: '埤頭館包月吃到飽', sessions: 0,  months: 0,  amount: 1500, isMonth: true  },
+    yuanlin_char:  { name: '員林館品格班 7堂', sessions: 7,  months: 6,  amount: 2400, isMonth: false },
+    yuanlin_lead:  { name: '員林館領袖班 7堂', sessions: 7,  months: 6,  amount: 2400, isMonth: false },
+    yuanlin_14:    { name: '員林館 14堂方案',  sessions: 14, months: 12, amount: 4800, isMonth: false },
+    yuanlin_month: { name: '員林館包月吃到飽', sessions: 0,  months: 0,  amount: 2400, isMonth: true  }
+  };
+
   let publicData = null;
   let parentData = null;
   let activeChildIdx = 0;
   let adminData = null;
   let coachPasscode = '';
   let makeupSelected = [];
+  let stuVenueFilter = '全部';
   let chartInstance = null;
+  let stuChartInstance = null;
 
   const showLoader = (show) => document.getElementById('loader').classList.toggle('hidden', !show);
   const closeModal = (id) => document.getElementById(id).classList.add('hidden');
@@ -301,7 +400,11 @@
     try {
       const qs = new URLSearchParams(params).toString();
       const res = await fetch(`${API_URL}?${qs}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
+    } catch (err) {
+      alert('讀取失敗：' + err.message);
+      return { ok: false, error: err.message };
     } finally { showLoader(false); }
   }
 
@@ -313,7 +416,11 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
+    } catch (err) {
+      alert('送出失敗：' + err.message);
+      return { ok: false, error: err.message };
     } finally { showLoader(false); }
   }
 
@@ -332,11 +439,11 @@
 
   async function init() {
     if (API_URL.includes('貼上你的')) {
-      document.getElementById('home-content-list').innerHTML = '<p class="text-red-600 font-bold">尚未設定 API_URL，請先於 index.html 填入 Apps Script 網址。</p>';
+      document.getElementById('home-content-list').innerHTML = '<p class="text-red-600 font-bold">尚未設定 API_URL，請於 index.html 填入 Apps Script 網址。</p>';
       return;
     }
     const res = await apiGet({ action: 'publicData' });
-    if (!res.ok) return alert(res.error);
+    if (!res.ok) return;
     publicData = res.data;
     renderHome();
     renderSquads();
@@ -366,13 +473,13 @@
         <div class="font-bold text-blue-900 text-sm">📍 埤頭館</div>
         <div class="text-xs text-slate-600">${publicData.venues.pitou}</div>
         <iframe class="w-full h-36 rounded-xl border border-blue-200" loading="lazy"
-  src="https://maps.google.com/maps?q=平原足球埤頭館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+          src="https://maps.google.com/maps?q=平原足球埤頭館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
       <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 space-y-2.5">
         <div class="font-bold text-blue-900 text-sm">📍 員林館</div>
         <div class="text-xs text-slate-600">${publicData.venues.yuanlin}</div>
         <iframe class="w-full h-36 rounded-xl border border-blue-200" loading="lazy"
-  src="https://maps.google.com/maps?q=平原足球員林館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+          src="https://maps.google.com/maps?q=平原足球員林館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
     `;
   }
@@ -383,8 +490,7 @@
       if (!groups[s.squad]) groups[s.squad] = [];
       groups[s.squad].push(s);
     });
-    const el = document.getElementById('squads-container');
-    el.innerHTML = Object.keys(groups).map(g => `
+    document.getElementById('squads-container').innerHTML = Object.keys(groups).map(g => `
       <div class="bg-white rounded-2xl p-4 shadow-sm border">
         <h3 class="font-bold text-blue-800 mb-3">${g}</h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -413,14 +519,20 @@
   }
 
   function renderParentCard() {
-    const tabs = document.getElementById('sibling-tabs');
-    tabs.innerHTML = parentData.children.map((c, idx) => `
+    document.getElementById('sibling-tabs').innerHTML = parentData.children.map((c, idx) => `
       <button onclick="activeChildIdx=${idx};renderParentCard()" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${idx === activeChildIdx ? 'bg-blue-600 text-white' : 'bg-white border text-slate-600'}">${c['姓名']}</button>
     `).join('');
 
     const c = parentData.children[activeChildIdx];
     document.getElementById('card-name').textContent = c['姓名'];
     document.getElementById('card-meta').textContent = `${c['常駐球館']}｜${c['常駐班別']}`;
+
+    const avEl = document.getElementById('card-avatar');
+    const avUrl = String(c['頭像連結'] || '').trim();
+    avEl.innerHTML = avUrl
+      ? `<img src="${avUrl}" class="w-full h-full object-cover" />`
+      : `<img src="logo.png" onerror="this.outerHTML='⚽'" class="w-12 h-12 object-contain" />`;
+
     const badge = document.getElementById('card-squad-badge');
     if (c['梯隊']) { badge.textContent = `${c['梯隊']} ${c['背號'] ? '#' + c['背號'] : ''}`; badge.classList.remove('hidden'); }
     else badge.classList.add('hidden');
@@ -428,7 +540,6 @@
     const mainMetric = c.isMonthlyActive
       ? { label: '月費到期日', val: c.monthlyExpiry.slice(5) }
       : { label: '有效剩餘堂數', val: `${c.remainingSessions} 堂` };
-
     const thirdMetric = c.matchCount > 0
       ? { label: '比賽上陣', val: `${c.matchCount} 場` }
       : { label: '本月出席', val: `${c.monthAttCount} 堂` };
@@ -439,12 +550,16 @@
       <div><div class="text-[11px] text-blue-200">${thirdMetric.label}</div><div class="text-lg font-extrabold">${thirdMetric.val}</div></div>
     `;
 
-    const alertBox = document.getElementById('parent-alert-box');
-    if (c.alertText) {
-      alertBox.classList.remove('hidden');
-      document.getElementById('parent-alert-text').textContent = '💡 ' + c.alertText;
-      document.getElementById('parent-bank-info').textContent = parentData.bankInfo;
-    } else alertBox.classList.add('hidden');
+    const alertEl = document.getElementById('parent-alert-text');
+    if (c.alertText) { alertEl.textContent = '💡 ' + c.alertText; alertEl.classList.remove('hidden'); }
+    else alertEl.classList.add('hidden');
+    document.getElementById('parent-bank-info').textContent = parentData.bankInfo;
+
+    // 依球館自動預選對應方案
+    const sel = document.getElementById('transfer-plan');
+    if (c['常駐球館'] === '員林館') sel.value = String(c['常駐班別']).includes('品格') ? 'yuanlin_char' : 'yuanlin_lead';
+    else sel.value = String(c['常駐班別']).includes('品格') ? 'pitou_char' : 'pitou_lead';
+    onParentPlanChange();
 
     document.getElementById('parent-att-list').innerHTML = c.recentAttendance.map(a => `
       <div class="flex justify-between py-1.5 border-b border-slate-100">
@@ -461,6 +576,11 @@
     `).join('') || '尚無繳費紀錄';
   }
 
+  function onParentPlanChange() {
+    const p = PARENT_PLANS[document.getElementById('transfer-plan').value];
+    if (p) document.getElementById('transfer-amount').value = p.amount;
+  }
+
   function copyBankInfo() {
     navigator.clipboard.writeText(parentData.bankInfo);
     alert('已複製匯款資訊！');
@@ -468,11 +588,30 @@
 
   async function submitParentTransfer() {
     const c = parentData.children[activeChildIdx];
+    const p = PARENT_PLANS[document.getElementById('transfer-plan').value];
     const last5 = document.getElementById('transfer-last5').value.trim();
-    const amount = document.getElementById('transfer-amount').value.trim();
-    if (last5.length < 5 || !amount) return alert('請輸入完整的後五碼與金額');
-    const res = await apiPost({ action: 'parentReportTransfer', studentId: c['學生編號'], name: c['姓名'], last5, amount });
-    if (res.ok) { alert('已送出轉帳回報，待總教練核對！'); searchParent(); }
+    const amount = Number(document.getElementById('transfer-amount').value);
+    if (last5.length < 5 || !amount) return alert('請輸入完整的帳號後五碼與金額');
+
+    const exp = new Date();
+    if (p.isMonth) exp.setMonth(exp.getMonth() + 1, 0);
+    else exp.setMonth(exp.getMonth() + p.months);
+
+    const res = await apiPost({
+      action: 'parentReportTransfer',
+      studentId: c['學生編號'],
+      name: c['姓名'],
+      category: '課程',
+      planName: p.name,
+      sessions: p.sessions,
+      expiry: exp.toISOString().slice(0, 10),
+      amount, last5
+    });
+    if (res.ok) {
+      document.getElementById('transfer-last5').value = '';
+      alert('已送出轉帳回報！總教練確認入帳後，系統會自動更新堂數。');
+      searchParent();
+    }
   }
 
   async function downloadCard() {
@@ -506,9 +645,10 @@
 
   async function loadAdminData() {
     const res = await apiPost({ action: 'getAdminData', passcode: coachPasscode });
-    if (!res.ok) return alert(res.error);
+    if (!res.ok) return;
     adminData = res.data;
     renderClassOptions();
+    renderStudentsTab();
     renderPayStudents();
     renderTournaments();
     if (adminData.role === 'head') renderReconcile();
@@ -516,15 +656,144 @@
   }
 
   function switchCoachTab(tab) {
-    ['att', 'pay', 'tour', 'reconcile', 'stats'].forEach(t => {
+    ['att', 'students', 'pay', 'tour', 'reconcile', 'stats'].forEach(t => {
       document.getElementById('coach-tab-' + t).classList.toggle('hidden', t !== tab);
     });
     document.querySelectorAll('.coach-tab').forEach(btn => {
       const active = btn.dataset.tab === tab;
       btn.className = `coach-tab px-3.5 py-2 rounded-xl whitespace-nowrap ${active ? 'bg-blue-600 text-white' : 'bg-white border text-slate-700'} ${btn.id === 'tab-btn-reconcile' && adminData?.role !== 'head' ? 'hidden' : ''}`;
     });
+    if (tab === 'students') renderStudentsTab();
   }
 
+  /* ==================== 學員總覽、球館篩選與統計圖 ==================== */
+  function setStuVenueFilter(v) {
+    stuVenueFilter = v;
+    document.querySelectorAll('.stu-venue-btn').forEach(b => {
+      const active = b.dataset.v === v;
+      b.className = `stu-venue-btn px-3 py-1.5 rounded-lg ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+    });
+    renderStudentsTab();
+  }
+
+  function renderStudentsTab() {
+    if (!adminData) return;
+    const q = (document.getElementById('stu-search')?.value || '').trim().toLowerCase();
+    const byVenue = adminData.students.filter(s => stuVenueFilter === '全部' || s['常駐球館'] === stuVenueFilter);
+    const filtered = byVenue.filter(s =>
+      !q || [s['姓名'], s['家長手機'], s['常駐班別'], s['梯隊']].some(x => String(x || '').toLowerCase().includes(q))
+    );
+
+    // 繪製學員統計圖（依方案／身分分類）
+    const sessionCnt = byVenue.filter(s => s['身分'] === '正式' && !s.isMonthlyActive).length;
+    const monthCnt = byVenue.filter(s => s['身分'] === '正式' && s.isMonthlyActive).length;
+    const trialCnt = byVenue.filter(s => s['身分'] === '體驗').length;
+    if (stuChartInstance) stuChartInstance.destroy();
+    stuChartInstance = new Chart(document.getElementById('stuStatsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['堂數制正式生', '月費吃到飽', '體驗生'],
+        datasets: [{
+          label: `${stuVenueFilter}人數`,
+          data: [sessionCnt, monthCnt, trialCnt],
+          backgroundColor: ['#1d4ed8', '#0ea5e9', '#10b981'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      }
+    });
+
+    document.getElementById('stu-count-label').textContent = `共 ${filtered.length} 位學員（${stuVenueFilter}）`;
+    document.getElementById('students-overview-list').innerHTML = filtered.map(s => {
+      const badgeCls = s['身分'] === '體驗' ? 'bg-emerald-100 text-emerald-700' : (s.isMonthlyActive ? 'bg-blue-100 text-blue-700' : (s.remainingSessions <= 1 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-700'));
+      const badgeTxt = s['身分'] === '體驗' ? '體驗生' : (s.isMonthlyActive ? `月費至 ${s.monthlyExpiry.slice(5)}` : `剩 ${s.remainingSessions} 堂`);
+      return `
+        <div class="p-3 border rounded-xl flex items-center justify-between gap-2 bg-slate-50/50">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-bold text-sm text-slate-900">${s['姓名']}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${badgeTxt}</span>
+              ${s['梯隊'] ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${s['梯隊']}</span>` : ''}
+            </div>
+            <div class="text-[11px] text-slate-500">${s['常駐球館']}｜${s['常駐班別']}｜累積 ${s.totalAttCount} 堂</div>
+            <div class="text-[11px]"><a href="tel:${s['家長手機']}" class="text-blue-600 font-semibold underline">📞 ${s['家長手機']}</a></div>
+          </div>
+          <button onclick="openStuDetail('${s['學生編號']}')" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold shrink-0">出勤紀錄</button>
+        </div>
+      `;
+    }).join('') || '<p class="text-center text-slate-400 py-4">找不到符合的學員</p>';
+  }
+
+  function openStuDetail(sid) {
+    const s = adminData.students.find(x => x['學生編號'] === sid);
+    if (!s) return;
+    document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
+    document.getElementById('detail-stu-summary').innerHTML = `
+      <div><span class="text-slate-400">家長電話：</span><a href="tel:${s['家長手機']}" class="text-blue-600 font-bold">${s['家長手機']}</a></div>
+      <div><span class="text-slate-400">常駐班別：</span><b>${s['常駐班別']}</b></div>
+      <div><span class="text-slate-400">目前堂數：</span><b>${s.isMonthlyActive ? '月費至 ' + s.monthlyExpiry : s.remainingSessions + ' 堂'}</b></div>
+      <div><span class="text-slate-400">出勤統計：</span><b>本月 ${s.monthAttCount} / 累積 ${s.totalAttCount} 堂</b></div>
+    `;
+    document.getElementById('detail-stu-att').innerHTML = s.recentAttendance.map(a => `
+      <div class="flex justify-between p-2 rounded-lg bg-slate-50">
+        <span>${a['上課日期']}｜${a['實際球館']} ${a['實際班別']}</span>
+        <span class="text-slate-500">${a['是否跑班'] === '是' ? '跑班 ' : ''}扣${a['扣堂數']}堂</span>
+      </div>
+    `).join('') || '<p class="text-slate-400">尚無出勤紀錄</p>';
+
+    document.getElementById('detail-stu-pay').innerHTML = s.recentPayments.map(p => `
+      <div class="flex justify-between p-2 rounded-lg bg-slate-50">
+        <span>${p['繳費日期']}｜${p['方案或賽事名稱']}</span>
+        <span class="font-bold ${p['對帳狀態'] === '待核帳' ? 'text-amber-600' : 'text-emerald-600'}">$${p['實收金額']} (${p['對帳狀態']})</span>
+      </div>
+    `).join('') || '<p class="text-slate-400">尚無繳費紀錄</p>';
+
+    document.getElementById('modal-stu-detail').classList.remove('hidden');
+  }
+
+  function openAddStudentModal() {
+    document.getElementById('new-stu-name').value = '';
+    document.getElementById('new-stu-phone').value = '';
+    document.getElementById('new-stu-squad').value = '';
+    document.getElementById('new-stu-number').value = '';
+    document.getElementById('new-stu-note').value = '';
+    renderNewStuClasses();
+    document.getElementById('modal-add-student').classList.remove('hidden');
+  }
+
+  function renderNewStuClasses() {
+    const v = document.getElementById('new-stu-venue').value;
+    const list = adminData.classes.filter(c => c['球館'] === v);
+    document.getElementById('new-stu-class').innerHTML = list.map(c =>
+      `<option value="${c['星期']}${c['班別名稱']}">${c['星期']} ${c['時段']} ${c['班別名稱']}</option>`
+    ).join('');
+  }
+
+  async function submitNewStudent() {
+    const name = document.getElementById('new-stu-name').value.trim();
+    const phone = document.getElementById('new-stu-phone').value.trim();
+    if (!name || !phone) return alert('請填寫學員姓名與家長手機');
+    const res = await apiPost({
+      action: 'saveStudent', passcode: coachPasscode,
+      student: {
+        name, phone,
+        status: document.getElementById('new-stu-status').value,
+        plan: document.getElementById('new-stu-plan').value,
+        venue: document.getElementById('new-stu-venue').value,
+        className: document.getElementById('new-stu-class').value,
+        squad: document.getElementById('new-stu-squad').value.trim(),
+        number: document.getElementById('new-stu-number').value.trim(),
+        note: document.getElementById('new-stu-note').value.trim()
+      }
+    });
+    if (res.ok) { closeModal('modal-add-student'); alert('新增學員成功！'); await loadAdminData(); }
+  }
+
+  /* ==================== 點名、入帳、賽事、核帳與統計 ==================== */
   function renderClassOptions() {
     const venue = document.getElementById('att-venue').value;
     const list = adminData.classes.filter(c => c['球館'] === venue);
@@ -565,8 +834,7 @@
   }
 
   function renderMakeupList() {
-    const val = document.getElementById('makeup-class-filter').value;
-    const [v, c] = val.split('｜');
+    const [v, c] = document.getElementById('makeup-class-filter').value.split('｜');
     const list = adminData.students.filter(s => s['常駐球館'] === v && s['常駐班別'] === c);
     document.getElementById('makeup-list').innerHTML = list.map(s => `
       <div class="flex justify-between items-center p-2 border rounded-lg">
@@ -616,7 +884,6 @@
     if (res.ok) { alert(`成功送出 ${res.data.added} 筆點名紀錄！`); await loadAdminData(); }
   }
 
-  /* ==================== 入帳 ==================== */
   function renderPayStudents() {
     const opts = adminData.students.map(s => `<option value="${s['學生編號']}">${s['姓名']} (${s['常駐球館']})</option>`).join('');
     document.getElementById('pay-student').innerHTML = opts;
@@ -651,7 +918,7 @@
     let price = 2400;
     if (plan === '月費吃到飽') price = isYuanlin ? 2400 : 1500;
     else if (plan === '14堂') price = 4800;
-    else price = isYuanlin ? 2400 : 2000;
+    else price = isYuanlin ? 2400 : (String(stu['常駐班別']).includes('品格') ? 1800 : 2000);
 
     if (sibCheck.checked) price = isYuanlin ? 4400 : Math.round(price * 1.85);
     const useCoupon = document.getElementById('pay-coupon').checked;
@@ -669,8 +936,7 @@
     const handler = method === '現金' ? document.getElementById('active-coach-select').value : '後五碼 ' + document.getElementById('pay-last5').value.trim();
     const totalAmt = Number(document.getElementById('pay-amount').value);
 
-    const today = new Date();
-    const exp = new Date(today);
+    const exp = new Date();
     if (plan === '月費吃到飽') exp.setMonth(exp.getMonth() + 1, 0);
     else exp.setMonth(exp.getMonth() + (plan === '14堂' ? 12 : 6));
     const expiryStr = exp.toISOString().slice(0, 10);
@@ -687,10 +953,13 @@
     }
 
     const res = await apiPost({ action: 'submitPayment', passcode: coachPasscode, items });
-    if (res.ok) { alert(`入帳成功！單號：${res.data.billNo}`); await loadAdminData(); }
+    if (res.ok) {
+      const msg = method === '現金' ? '入帳成功！堂數已立即更新。' : '轉帳已登記！待總教練核帳確認後即更新堂數。';
+      alert(`${msg}\n單號：${res.data.billNo}`);
+      await loadAdminData();
+    }
   }
 
-  /* ==================== 賽事、核帳與統計 ==================== */
   function renderTournaments() {
     document.getElementById('tour-list').innerHTML = adminData.tournaments.map(t => `
       <div class="p-3 border rounded-xl flex items-center justify-between">
