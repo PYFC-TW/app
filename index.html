@@ -52,7 +52,14 @@
           <button onclick="switchView('squads')" class="bg-blue-500/30 border border-white/30 text-white font-semibold px-4 py-2.5 rounded-xl text-sm hover:bg-blue-500/40">🏆 瀏覽代表梯隊</button>
         </div>
       </div>
-
+<div class="grid grid-cols-2 gap-3">
+        <a href="https://www.facebook.com/PYFC2017" target="_blank" class="flex items-center justify-center gap-2 bg-[#1877F2] text-white py-3 rounded-2xl font-bold text-sm shadow-sm hover:opacity-90">
+          📘 Facebook 粉專
+        </a>
+        <a href="https://www.instagram.com/pyfc2017/" target="_blank" class="flex items-center justify-center gap-2 bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#FCAF45] text-white py-3 rounded-2xl font-bold text-sm shadow-sm hover:opacity-90">
+          📸 Instagram 動態
+        </a>
+      </div>
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
         <h2 class="font-bold text-base mb-3 text-slate-800">📢 最新公告與動態</h2>
         <div id="home-content-list" class="space-y-3 text-sm text-slate-600">載入中...</div>
@@ -337,19 +344,40 @@
 
   function renderHome() {
     const list = document.getElementById('home-content-list');
-    list.innerHTML = publicData.home.map(h => `
-      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-        <div class="flex items-center gap-2 mb-1">
-          <span class="text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold">${h['類型']}</span>
-          <span class="font-bold text-slate-800">${h['標題']}</span>
+    list.innerHTML = publicData.home.map(h => {
+      const text = String(h['內文或社群連結'] || '').trim();
+      const isUrl = text.startsWith('http://') || text.startsWith('https://');
+      const contentHtml = isUrl
+        ? `<a href="${text}" target="_blank" class="inline-block mt-1 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">▶ 前往觀看內容 ↗</a>`
+        : `<p class="text-xs text-slate-600 break-all">${text}</p>`;
+      return `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold">${h['類型']}</span>
+            <span class="font-bold text-slate-800">${h['標題']}</span>
+          </div>
+          ${contentHtml}
         </div>
-        <p class="text-xs text-slate-600 break-all">${h['內文或社群連結']}</p>
-      </div>
-    `).join('') || '目前尚無公告';
+      `;
+    }).join('') || '目前尚無公告';
 
     document.getElementById('home-venues').innerHTML = `
-      <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-100"><div class="font-bold text-blue-900 mb-1">埤頭館</div>${publicData.venues.pitou}</div>
-      <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-100"><div class="font-bold text-blue-900 mb-1">員林館</div>${publicData.venues.yuanlin}</div>
+      <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 space-y-2.5">
+        <div class="font-bold text-blue-900 text-sm">📍 埤頭館</div>
+        <div class="text-xs text-slate-600">${publicData.venues.pitou}</div>
+        <iframe class="w-full h-36 rounded-xl border border-blue-200" loading="lazy"
+          src="https://maps.google.com/maps?q=彰化縣埤頭鄉彰水路三段769號&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        <a href="https://www.google.com/maps/search/?api=1&query=彰化縣埤頭鄉彰水路三段769號" target="_blank"
+          class="block text-center py-2 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-xs hover:bg-blue-50">🧭 開啟 Google 地圖導航</a>
+      </div>
+      <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 space-y-2.5">
+        <div class="font-bold text-blue-900 text-sm">📍 員林館</div>
+        <div class="text-xs text-slate-600">${publicData.venues.yuanlin}</div>
+        <iframe class="w-full h-36 rounded-xl border border-blue-200" loading="lazy"
+          src="https://maps.google.com/maps?q=彰化縣員林市南潭路1巷25號&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+        <a href="https://www.google.com/maps/search/?api=1&query=彰化縣員林市南潭路1巷25號" target="_blank"
+          class="block text-center py-2 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-xs hover:bg-blue-50">🧭 開啟 Google 地圖導航</a>
+      </div>
     `;
   }
 
