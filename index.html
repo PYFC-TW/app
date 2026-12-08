@@ -385,7 +385,7 @@
 
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = '貼上你的_APPS_SCRIPT_網頁應用程式網址';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwIxV2HEaHZ26wqpOeMQXP7PJLyc45Fc3v_wlIytxIZuuBg1-BidFYnVZ9tnNRXm-Y/exec';
 
   const PLANS = {
     pitou_char:    { name: '埤頭館品格班 8堂', sessions: 8,  months: 6,  amount: 1800, isMonth: false, isGift: false, venue: '埤頭館' },
@@ -458,7 +458,7 @@
 
   async function init() {
     document.getElementById('att-date').value = todayStr();
-    if (API_URL.includes('https://script.google.com/macros/s/AKfycbzQ8-g-UDeRouJ7FVS8VrgpjkKJSi6a9VY8KcqOcr6ChI4tHluUnuGEgJCXPKkb6eMJ/exec')) {
+    if (API_URL.includes('貼上你的')) {
       document.getElementById('home-content-list').innerHTML = '<p class="text-red-600 font-bold">尚未設定 API_URL，請於 index.html 填入 Apps Script 網址。</p>';
       return;
     }
