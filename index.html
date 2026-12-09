@@ -10,55 +10,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* ==================== PYFC 雙球衣主題變數 ==================== */
+    /* ==================== Apple iOS / Nike 高對比主題變數 ==================== */
     :root,
     [data-theme="home"] {
       color-scheme: light;
-      --bg-page: #f4f6f9;
+      --bg-page: #f5f5f7;
       --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-header: rgba(255, 255, 255, 0.94);
-      --border-line: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #64748b;
-      --accent: #0284c7;
-      --accent-strong: #1d4ed8;
-      --accent-soft: #e0f2fe;
-      --accent-text: #0369a1;
-      --accent-alt: #ef4444;
-      --hero-bg: linear-gradient(125deg, #0b1f44 0%, #1d4ed8 52%, #0ea5e9 100%);
-      --watermark-num: rgba(15, 23, 42, 0.055);
-      --toast-bg: #0f172a;
+      --bg-subtle: #f2f2f7;
+      --bg-header: rgba(255, 255, 255, 0.86);
+      --border-line: #e5e5ea;
+      --border-strong: #d1d1d6;
+      --text-main: #1d1d1f;
+      --text-sub: #515154;
+      --text-muted: #86868b;
+      --accent: #000000;
+      --accent-inv: #ffffff;
+      --accent-soft: #e8e8ed;
+      --accent-text: #1d1d1f;
+      --link-blue: #0066cc;
+      --toast-bg: #1d1d1f;
       --toast-text: #ffffff;
     }
 
     [data-theme="away"] {
       color-scheme: dark;
-      --bg-page: #0a0e16;
-      --bg-card: #121925;
-      --bg-subtle: #182232;
-      --bg-header: rgba(10, 14, 22, 0.94);
-      --border-line: #223045;
-      --border-strong: #324561;
-      --text-main: #f8fafc;
-      --text-sub: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #22d3ee;
-      --accent-strong: #06b6d4;
-      --accent-soft: rgba(34, 211, 238, 0.14);
-      --accent-text: #67e8f9;
-      --accent-alt: #ec4899;
-      --hero-bg: linear-gradient(125deg, #070b12 0%, #101b2d 55%, #1d1229 100%);
-      --watermark-num: rgba(34, 211, 238, 0.08);
-      --toast-bg: #22d3ee;
-      --toast-text: #090d14;
+      --bg-page: #000000;
+      --bg-card: #1c1c1e;
+      --bg-subtle: #2c2c2e;
+      --bg-header: rgba(28, 28, 30, 0.86);
+      --border-line: #2c2c2e;
+      --border-strong: #3a3a3c;
+      --text-main: #f5f5f7;
+      --text-sub: #c7c7cc;
+      --text-muted: #8e8e93;
+      --accent: #ffffff;
+      --accent-inv: #000000;
+      --accent-soft: #2c2c2e;
+      --accent-text: #ffffff;
+      --link-blue: #2997ff;
+      --toast-bg: #ffffff;
+      --toast-text: #000000;
     }
 
     * { -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC", "Segoe UI", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -66,141 +62,90 @@
     .font-sport {
       font-family: "Barlow Condensed", "Noto Sans TC", sans-serif;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* 日系運動誌 1px 細線架構 */
-    .ed-header {
+    /* Apple iOS 玻璃導覽列與細線卡片 */
+    .ios-header {
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border-line);
-      backdrop-filter: blur(12px);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
     }
-    .ed-card {
+    .ios-bottom-nav {
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border-line);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .ios-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
     }
-    .ed-subtle {
+    .ios-subtle {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-line);
     }
-    .ed-border { border-color: var(--border-line); }
-    .ed-text-sub { color: var(--text-sub); }
-    .ed-text-muted { color: var(--text-muted); }
-    .ed-accent { color: var(--accent-text); }
-    .ed-accent-bg { background-color: var(--accent); color: #ffffff; }
-    [data-theme="away"] .ed-accent-bg { color: #090d14; }
-    .ed-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+    .ios-border { border-color: var(--border-line); }
+    .ios-text-sub { color: var(--text-sub); }
+    .ios-text-muted { color: var(--text-muted); }
+    .ios-link { color: var(--link-blue); }
 
-    .ed-input {
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-inv);
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    .ios-input {
       background-color: var(--bg-card);
       border: 1px solid var(--border-strong);
       color: var(--text-main);
     }
-    .ed-input:focus {
+    .ios-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
     }
-    .ed-input::placeholder { color: var(--text-muted); }
+    .ios-input::placeholder { color: var(--text-muted); }
 
-    /* 球衣斜切視覺與領口細條 */
-    .pyfc-hero {
-      background: var(--hero-bg);
-      position: relative;
-      overflow: hidden;
-    }
-    .jersey-stripe {
-      height: 3px;
-      background: linear-gradient(90deg, #0ea5e9 0%, #1d4ed8 68%, #ef4444 100%);
-    }
-    [data-theme="away"] .jersey-stripe {
-      background: linear-gradient(90deg, #22d3ee 0%, #6366f1 55%, #ec4899 100%);
-    }
-    .hero-slash {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 58%, rgba(255,255,255,0.06) 58%, rgba(255,255,255,0.06) 72%, transparent 72%);
-      pointer-events: none;
-    }
-    .hero-accent-slash {
-      position: absolute;
-      right: -32px;
-      bottom: -44px;
-      width: 240px;
-      height: 18px;
-      transform: rotate(-32deg);
-      background: var(--accent-alt);
-      opacity: 0.9;
-      pointer-events: none;
-    }
-    .watermark-logo {
-      mix-blend-mode: screen;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* 精簡 HOME ● AWAY 滑動膠囊開關 */
+    /* 精簡 HOME ● AWAY 微型膠囊開關 */
     .theme-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
+      gap: 5px;
+      padding: 3px 7px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--bg-subtle);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .theme-pill:hover { border-color: var(--accent); }
     .theme-track {
-      width: 26px;
+      width: 24px;
       height: 14px;
       border-radius: 999px;
-      background: #bae6fd;
+      background: #1d1d1f;
       position: relative;
       transition: background 0.2s ease;
     }
-    [data-theme="away"] .theme-track {
-      background: linear-gradient(90deg, #0891b2, #db2777);
-    }
+    [data-theme="away"] .theme-track { background: #ffffff; }
     .theme-knob {
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background: #0284c7;
+      background: #ffffff;
       position: absolute;
       top: 2px;
       left: 2px;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
     }
     [data-theme="away"] .theme-knob {
-      transform: translateX(12px);
-      background: #ffffff;
+      transform: translateX(10px);
+      background: #000000;
     }
 
-    /* 家長斜切球衣卡頂部 */
-    .player-card-top {
-      background: linear-gradient(125deg, #0b1f44 0%, #1d4ed8 58%, #0ea5e9 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    [data-theme="away"] .player-card-top {
-      background: linear-gradient(125deg, #070b12 0%, #111e33 58%, #22132e 100%);
-    }
-    .player-card-slash {
-      position: absolute;
-      top: -10px;
-      right: -30px;
-      width: 140px;
-      height: 220px;
-      transform: rotate(22deg);
-      background: linear-gradient(180deg, rgba(239,68,68,0.85), rgba(239,68,68,0.2));
-      pointer-events: none;
-    }
-    [data-theme="away"] .player-card-slash {
-      background: linear-gradient(180deg, rgba(236,72,153,0.75), rgba(34,211,238,0.18));
-    }
+    /* 透明白 LOGO 在純黑底上自動濾色融合 */
+    .logo-screen { mix-blend-mode: screen; }
 
     /* 橫向捲動條隱藏 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -216,267 +161,247 @@
     .toast-show { transform: translate(-50%, 0); opacity: 1; }
 
     /* 狀態微標籤 */
-    .tag-ok { background: rgba(16, 185, 129, 0.14); color: #059669; }
-    [data-theme="away"] .tag-ok { color: #34d399; }
-    .tag-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; }
-    [data-theme="away"] .tag-warn { color: #fbbf24; }
-    .tag-danger { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
-    [data-theme="away"] .tag-danger { color: #f87171; }
+    .tag-ok { background: rgba(52, 199, 89, 0.14); color: #248a3d; }
+    [data-theme="away"] .tag-ok { color: #30d158; }
+    .tag-warn { background: rgba(255, 159, 10, 0.16); color: #b25000; }
+    [data-theme="away"] .tag-warn { color: #ff9f0a; }
+    .tag-danger { background: rgba(255, 59, 48, 0.14); color: #d70015; }
+    [data-theme="away"] .tag-danger { color: #ff453a; }
     .tag-neutral { background: var(--bg-subtle); color: var(--text-sub); }
   </style>
 </head>
 <body class="pb-20 lg:pb-12 min-h-screen">
 
-  <!-- 頂部全域導覽列 -->
-  <header class="ed-header sticky top-0 z-40">
-    <div class="jersey-stripe w-full"></div>
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchView('home')">
-        <img src="logo.png" alt="PYFC" onerror="this.outerHTML='<div class=\'w-8 h-8 rounded-full ed-accent-bg flex items-center justify-center font-sport font-extrabold text-xs\'>PYFC</div>'" class="w-8 h-8 rounded-full object-contain bg-white p-0.5 border ed-border shrink-0" />
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="font-bold tracking-tight text-sm sm:text-base truncate">平原足球 PYFC</span>
-          <span class="font-sport text-[11px] uppercase px-1.5 py-0.5 rounded ed-accent-soft font-bold leading-none hidden xs:inline-block">BETA</span>
+  <!-- 頂部全域導覽列（極簡瘦身，手機不擠壓） -->
+  <header class="ios-header sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchView('home')">
+        <img src="logo.png" alt="PYFC" onerror="this.outerHTML='<div class=\'w-8 h-8 rounded-full btn-primary flex items-center justify-center font-sport font-extrabold text-xs\'>PYFC</div>'" class="w-8 h-8 rounded-full object-contain bg-white p-0.5 border ios-border shrink-0" />
+        <div class="min-w-0">
+          <div class="font-bold tracking-tight text-sm sm:text-base truncate leading-tight">平原足球 PYFC</div>
+          <div class="hidden sm:block text-[10px] ios-text-muted leading-none mt-0.5">PINGYUAN FOOTBALL CLUB</div>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 text-xs shrink-0">
-        <!-- 精簡 HOME ● AWAY 滑動膠囊開關 -->
-        <button type="button" onclick="toggleTheme()" title="切換主場海天藍／客場科幻黑主題" class="theme-pill" aria-label="切換主客場主題">
-          <span id="pill-home-txt" class="font-sport text-[11px] font-extrabold tracking-wider">HOME</span>
+        <!-- 微型 HOME ● AWAY 切換鈕 -->
+        <button type="button" onclick="toggleTheme()" title="切換淺色／深色模式" class="theme-pill" aria-label="切換淺色深色">
+          <span id="pill-home-txt" class="font-sport text-[11px] font-bold">HOME</span>
           <span class="theme-track"><span class="theme-knob"></span></span>
-          <span id="pill-away-txt" class="font-sport text-[11px] font-extrabold tracking-wider hidden sm:inline">AWAY</span>
+          <span id="pill-away-txt" class="font-sport text-[11px] font-bold hidden sm:inline">AWAY</span>
         </button>
 
-        <button onclick="switchView('squads')" class="px-2 sm:px-2.5 py-1.5 rounded-lg hover:opacity-75 font-semibold">梯隊</button>
-        <button onclick="switchView('parent')" class="px-2.5 py-1.5 rounded-lg ed-accent-bg font-bold">家長查詢</button>
-        <button onclick="openCoachLogin()" class="px-2.5 py-1.5 rounded-lg ed-subtle font-bold flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>教練</span>
-        </button>
+        <button onclick="switchView('squads')" class="px-2 py-1.5 rounded-lg hover:opacity-70 font-semibold">梯隊</button>
+        <button onclick="switchView('parent')" class="px-3 py-1.5 rounded-full btn-primary font-bold">球員卡</button>
+        <button onclick="openCoachLogin()" class="px-2.5 py-1.5 rounded-full ios-subtle font-bold">教練</button>
       </div>
     </div>
   </header>
 
   <!-- Toast 輕提示 -->
-  <div id="toast-box" class="toast-hidden fixed top-16 left-1/2 z-[60] px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg flex items-center gap-2 max-w-[90vw] whitespace-pre-line text-center border border-white/10"></div>
+  <div id="toast-box" class="toast-hidden fixed top-16 left-1/2 z-[60] px-4 py-2.5 rounded-full text-xs font-bold shadow-lg max-w-[90vw] whitespace-pre-line text-center"></div>
 
   <!-- 全域載入提示 -->
-  <div id="loader" class="hidden fixed inset-0 bg-slate-950/50 z-50 flex items-center justify-center backdrop-blur-[2px]">
-    <div class="ed-card px-5 py-3.5 rounded-xl flex items-center gap-3">
-      <div class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin ed-accent"></div>
-      <span class="font-sport text-sm font-bold tracking-widest">SYNCING...</span>
+  <div id="loader" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center backdrop-blur-[2px]">
+    <div class="ios-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-xl">
+      <div class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+      <span class="text-xs font-bold tracking-wide">同步中...</span>
     </div>
   </div>
 
-  <!-- ==================== 1. 首頁（滿版視覺 ＋ 電腦雙欄雜誌排版） ==================== -->
+  <!-- ==================== 1. 首頁（Nike 純黑高對比主視覺 ＋ Apple 極簡內容區） ==================== -->
   <section id="view-home">
-    <!-- 滿版球衣主視覺 -->
-    <div class="pyfc-hero text-white border-b border-white/10">
-      <div class="hero-slash"></div>
-      <div class="hero-accent-slash"></div>
-      <img src="logo-white.png" alt="" onerror="this.style.display='none'" class="watermark-logo absolute right-4 sm:right-12 -bottom-12 w-64 sm:w-80 h-64 sm:h-80 object-contain opacity-[0.14]" />
-
-      <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 relative z-10">
-        <div class="max-w-2xl space-y-4">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="font-sport text-xs uppercase tracking-[0.2em] text-sky-200 font-bold">PINGYUAN FOOTBALL CLUB • v4.6 BETA</span>
-            <span class="font-sport text-[11px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 border border-white/15">YUANLIN × PITOU</span>
-          </div>
-          <div class="space-y-1">
-            <h1 class="font-sport italic font-extrabold text-5xl sm:text-6xl tracking-tight leading-none">KEEP ON GOING</h1>
-            <p class="text-lg sm:text-xl font-black tracking-tight pt-1">平原足球俱樂部 PYFC</p>
-            <p class="text-xs sm:text-sm text-slate-200/85">彰化青訓足球俱樂部｜員林館 × 埤頭館・課堂點名、專屬球員卡與對帳平台</p>
-          </div>
-          <div class="flex flex-wrap gap-2.5 pt-2">
-            <button onclick="switchView('parent')" class="bg-white text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 hover:bg-slate-100 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3M15 13h3M6 16c1-1.5 5-1.5 6 0"/></svg>
-              <span>查詢我的球員卡</span>
-            </button>
-            <button onclick="switchView('squads')" class="bg-white/10 border border-white/25 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 hover:bg-white/20 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>瀏覽代表梯隊</span>
-            </button>
+    <!-- 純黑滿版主視覺 -->
+    <div class="bg-black text-white border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+        <div class="space-y-4 max-w-xl">
+          <div class="font-sport text-xs uppercase tracking-[0.22em] text-neutral-400 font-bold">PINGYUAN FOOTBALL CLUB • YUANLIN × PITOU</div>
+          <h1 class="font-sport italic font-extrabold text-6xl sm:text-7xl tracking-tight leading-[0.92]">KEEP ON GOING</h1>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">彰化青訓足球俱樂部｜線上點名、專屬球員卡與購課對帳平台。</p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="switchView('parent')" class="bg-white text-black font-bold px-6 py-3 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition">查詢我的球員卡</button>
+            <button onclick="switchView('squads')" class="border border-white/30 text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm hover:bg-white/10 transition">瀏覽代表梯隊</button>
           </div>
         </div>
+        <img src="logo-white.png" alt="PYFC" onerror="this.style.display='none'" class="logo-screen w-32 h-32 sm:w-44 sm:h-44 object-contain opacity-90 self-end sm:self-center shrink-0" />
       </div>
     </div>
 
-    <!-- 下方雜誌感不對稱雙欄（電腦左 7 欄公告與球館、右 5 欄課表矩陣） -->
-    <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-      <div class="grid lg:grid-cols-12 gap-5 items-start">
-        <!-- 左側：最新公告 + 球館位置 -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="ed-card rounded-2xl p-5 space-y-3.5">
-            <div class="flex items-baseline justify-between border-b ed-border pb-2.5">
-              <div>
-                <div class="font-sport text-[11px] uppercase tracking-[0.16em] ed-accent font-bold">CLUB UPDATES</div>
-                <h2 class="font-bold text-base">最新公告與動態</h2>
-              </div>
+    <!-- 下方雙欄資訊區 -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="ios-card rounded-2xl p-5 space-y-3">
+            <div class="border-b ios-border pb-2.5">
+              <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">CLUB UPDATES</div>
+              <h2 class="font-bold text-base">最新公告與動態</h2>
             </div>
-            <div id="home-content-list" class="divide-y ed-border text-sm">載入中...</div>
+            <div id="home-content-list" class="divide-y ios-border text-sm">載入中...</div>
           </div>
 
-          <div class="ed-card rounded-2xl p-5 space-y-3.5">
-            <div class="border-b ed-border pb-2.5">
-              <div class="font-sport text-[11px] uppercase tracking-[0.16em] ed-accent font-bold">TRAINING GROUNDS</div>
-              <h2 class="font-bold text-base">兩館位置與聯絡方式</h2>
+          <div class="ios-card rounded-2xl p-5 space-y-3">
+            <div class="border-b ios-border pb-2.5">
+              <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">TRAINING GROUNDS</div>
+              <h2 class="font-bold text-base">球館位置與資訊</h2>
             </div>
             <div id="home-venues" class="grid sm:grid-cols-2 gap-4 text-xs"></div>
           </div>
         </div>
 
-        <!-- 右側：兩館課表矩陣 -->
-        <div class="lg:col-span-5 ed-card rounded-2xl p-5 space-y-3.5 lg:sticky lg:top-20">
-          <div class="flex items-center justify-between gap-2 border-b ed-border pb-2.5">
+        <div class="lg:col-span-5 ios-card rounded-2xl p-5 space-y-3 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between gap-2 border-b ios-border pb-2.5">
             <div>
-              <div class="font-sport text-[11px] uppercase tracking-[0.16em] ed-accent font-bold">WEEKLY SCHEDULE</div>
-              <h2 class="font-bold text-base">每週課表一覽</h2>
+              <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">WEEKLY SCHEDULE</div>
+              <h2 class="font-bold text-base">兩館課表一覽</h2>
             </div>
-            <div class="flex p-0.5 rounded-lg ed-subtle text-xs font-bold">
-              <button onclick="switchHomeSchedule('埤頭館')" class="home-sch-btn px-3 py-1 rounded-md transition" data-v="埤頭館">埤頭館</button>
-              <button onclick="switchHomeSchedule('員林館')" class="home-sch-btn px-3 py-1 rounded-md transition" data-v="員林館">員林館</button>
+            <div class="flex p-0.5 rounded-full ios-subtle text-xs font-bold">
+              <button onclick="switchHomeSchedule('埤頭館')" class="home-sch-btn px-3 py-1 rounded-full transition" data-v="埤頭館">埤頭館</button>
+              <button onclick="switchHomeSchedule('員林館')" class="home-sch-btn px-3 py-1 rounded-full transition" data-v="員林館">員林館</button>
             </div>
           </div>
-          <div id="home-schedule-list" class="divide-y ed-border text-xs"></div>
+          <div id="home-schedule-list" class="divide-y ios-border text-xs"></div>
         </div>
       </div>
 
-      <footer class="text-center pt-4 pb-2 border-t ed-border">
-        <div class="font-sport text-xs tracking-[0.22em] ed-text-muted uppercase">PYFC • KEEP ON GOING • YUANLIN & PITOU</div>
+      <footer class="text-center pt-4 border-t ios-border">
+        <div class="font-sport text-xs tracking-[0.22em] ios-text-muted uppercase">PYFC • KEEP ON GOING • YUANLIN & PITOU</div>
       </footer>
     </div>
   </section>
 
-  <!-- ==================== 2. 公開梯隊專區（職業球會海報陣容牆） ==================== -->
-  <section id="view-squads" class="hidden max-w-6xl mx-auto px-4 pt-6 space-y-5">
-    <div class="flex items-end justify-between border-b ed-border pb-3">
+  <!-- ==================== 2. 公開梯隊專區 ==================== -->
+  <section id="view-squads" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <div class="flex items-end justify-between border-b ios-border pb-3">
       <div>
-        <div class="font-sport text-xs uppercase tracking-[0.18em] ed-accent font-bold">OFFICIAL ROSTER</div>
+        <div class="font-sport text-xs uppercase tracking-[0.18em] ios-text-muted font-bold">OFFICIAL ROSTER</div>
         <h2 class="text-2xl font-black tracking-tight">PYFC 代表梯隊陣容</h2>
       </div>
-      <button onclick="switchView('home')" class="text-xs ed-accent font-bold flex items-center gap-1">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        <span>回首頁</span>
-      </button>
+      <button onclick="switchView('home')" class="text-xs ios-link font-bold">← 回首頁</button>
     </div>
     <div id="squads-container" class="space-y-6"></div>
   </section>
 
-  <!-- ==================== 3. 家長查詢端（斜切球衣卡 ＋ 分頁收納） ==================== -->
-  <section id="view-parent" class="hidden max-w-2xl mx-auto px-4 pt-5 space-y-5">
+  <!-- ==================== 3. 家長查詢端（Nike 黑白高對比運動風） ==================== -->
+  <section id="view-parent" class="hidden max-w-xl mx-auto px-4 pt-5 space-y-5">
     <!-- 查詢登入卡 -->
-    <div class="ed-card rounded-2xl p-5 space-y-3.5">
+    <div class="ios-card rounded-2xl p-5 space-y-3.5">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <div class="font-sport text-[11px] uppercase tracking-[0.16em] ed-accent font-bold">PLAYER PASS</div>
+          <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">PLAYER PASS</div>
           <h2 class="font-bold text-lg">家長查詢｜專屬球員卡</h2>
-          <p class="text-xs ed-text-muted mt-0.5">輸入 09 開頭 10 碼手機與小孩生日 4 碼驗證登入。</p>
+          <p class="text-xs ios-text-muted mt-0.5">輸入 09 開頭 10 碼手機與小孩生日 4 碼驗證登入。</p>
         </div>
-        <button id="btn-parent-logout" onclick="logoutParent()" class="hidden text-xs ed-text-muted underline shrink-0">切換帳號</button>
+        <button id="btn-parent-logout" onclick="logoutParent()" class="hidden text-xs ios-text-muted underline shrink-0">切換帳號</button>
       </div>
 
       <div class="space-y-1.5">
         <div class="flex gap-2">
-          <input id="parent-phone-input" type="tel" maxlength="12" oninput="hideParentPhoneError()" placeholder="家長手機（例：0912345678）" class="ed-input flex-1 rounded-xl px-3.5 py-2.5 text-sm tabular-nums" />
-          <button onclick="searchParent()" class="ed-accent-bg px-5 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition">查詢</button>
+          <input id="parent-phone-input" type="tel" maxlength="12" oninput="hideParentPhoneError()" placeholder="家長手機（例：0912345678）" class="ios-input flex-1 rounded-xl px-3.5 py-2.5 text-sm tabular-nums" />
+          <button onclick="searchParent()" class="btn-primary px-5 py-2.5 rounded-xl font-bold text-sm transition">查詢</button>
         </div>
         <p id="parent-phone-error" class="hidden text-xs text-rose-500 font-semibold pl-1"></p>
       </div>
 
       <!-- 首次設定生日 4 碼 -->
-      <div id="parent-bday-setup" class="hidden p-4 rounded-xl ed-subtle space-y-2.5 text-xs">
-        <div class="font-bold ed-accent text-sm">首次登入：請設定小孩生日 4 碼</div>
-        <p class="ed-text-sub">設定後作為日後查詢密碼（例如 5 月 18 日請輸入 <b>0518</b>；手足填任一位即可）。</p>
+      <div id="parent-bday-setup" class="hidden p-4 rounded-xl ios-subtle space-y-2.5 text-xs">
+        <div class="font-bold text-sm">首次登入：請設定小孩生日 4 碼</div>
+        <p class="ios-text-sub">設定後作為日後查詢密碼（例如 5 月 18 日請輸入 <b>0518</b>；手足填任一位即可）。</p>
         <div class="flex gap-2">
-          <input id="parent-setup-bday-input" type="tel" maxlength="4" placeholder="輸入 4 碼數字（例：0518）" class="ed-input flex-1 rounded-xl px-3 py-2 text-sm tabular-nums" />
-          <button onclick="submitParentBirthdaySetup()" class="ed-accent-bg px-4 py-2 rounded-xl font-bold">綁定並登入</button>
+          <input id="parent-setup-bday-input" type="tel" maxlength="4" placeholder="輸入 4 碼數字（例：0518）" class="ios-input flex-1 rounded-xl px-3 py-2 text-sm tabular-nums" />
+          <button onclick="submitParentBirthdaySetup()" class="btn-primary px-4 py-2 rounded-xl font-bold">綁定並登入</button>
         </div>
       </div>
 
       <!-- 驗證生日 4 碼 -->
-      <div id="parent-bday-verify" class="hidden p-4 rounded-xl ed-subtle space-y-2.5 text-xs">
+      <div id="parent-bday-verify" class="hidden p-4 rounded-xl ios-subtle space-y-2.5 text-xs">
         <div class="font-bold text-sm">請輸入已綁定的小孩生日 4 碼</div>
         <p id="parent-bday-error" class="hidden text-rose-500 font-bold">生日 4 碼不正確，請重新輸入（忘記請洽教練重設）。</p>
         <div class="flex gap-2">
-          <input id="parent-verify-bday-input" type="tel" maxlength="4" placeholder="例如：0518" class="ed-input flex-1 rounded-xl px-3 py-2 text-sm tabular-nums" />
-          <button onclick="searchParent(true)" class="ed-accent-bg px-4 py-2 rounded-xl font-bold">驗證登入</button>
+          <input id="parent-verify-bday-input" type="tel" maxlength="4" placeholder="例如：0518" class="ios-input flex-1 rounded-xl px-3 py-2 text-sm tabular-nums" />
+          <button onclick="searchParent(true)" class="btn-primary px-4 py-2 rounded-xl font-bold">驗證登入</button>
         </div>
       </div>
     </div>
 
-    <!-- 查詢結果（斜切球衣卡 + 雙分頁：課程對帳 / 續費回報） -->
+    <!-- 查詢結果（Nike 純黑高對比球員卡 + 膠囊雙分頁） -->
     <div id="parent-result" class="hidden space-y-4">
       <div id="sibling-tabs" class="flex gap-2 flex-wrap"></div>
 
-      <!-- 斜切球衣球員卡 -->
-      <div class="ed-card rounded-3xl overflow-hidden">
-        <!-- 上半部：主/客場球衣斜切視覺＋巨型背號＋隊徽 -->
-        <div class="player-card-top h-32 px-5 pt-4 text-white">
-          <div class="player-card-slash"></div>
-          <img src="logo-white.png" alt="" onerror="this.style.display='none'" class="watermark-logo absolute left-1/2 -top-6 w-36 h-36 object-contain opacity-[0.12] -translate-x-1/2" />
-          <div class="relative z-10 flex items-start justify-between">
-            <div>
-              <div id="card-big-number" class="font-sport italic font-extrabold text-5xl leading-none tracking-tight"></div>
-              <span id="card-squad-badge" class="hidden inline-block mt-1 font-sport text-xs bg-amber-400 text-slate-900 font-extrabold px-2 py-0.5 rounded uppercase"></span>
+      <!-- Nike 純黑高對比球員卡 -->
+      <div class="bg-black text-white rounded-3xl p-5 sm:p-6 border border-white/15 space-y-5">
+        <!-- 卡片抬頭 -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="logo-white.png" alt="PYFC" onerror="this.style.display='none'" class="logo-screen w-9 h-9 object-contain shrink-0" />
+            <div class="min-w-0">
+              <div class="font-bold text-xs tracking-wide truncate">平原足球 PYFC</div>
+              <div class="font-sport text-[10px] uppercase tracking-[0.16em] text-neutral-400">PLAYER PASS</div>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="openParentEditModal()" class="text-[11px] bg-black/25 hover:bg-black/40 border border-white/20 px-2.5 py-1 rounded-lg font-bold">編輯</button>
-              <button onclick="openCardExportModal()" class="text-[11px] bg-white text-slate-900 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-bold">IG 分享卡</button>
-              <img src="logo.png" alt="PYFC" onerror="this.style.display='none'" class="w-10 h-10 rounded-full bg-white p-0.5 border border-white/40 hidden sm:block" />
-            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openParentEditModal()" class="text-[11px] border border-white/25 text-white hover:bg-white/10 px-3 py-1.5 rounded-full font-bold">編輯</button>
+            <button onclick="openCardExportModal()" class="text-[11px] bg-white text-black hover:bg-neutral-200 px-3 py-1.5 rounded-full font-bold">IG 分享卡</button>
           </div>
         </div>
 
-        <!-- 下半部：跨界頭像＋姓名＋數據＋徽章牆 -->
-        <div class="px-5 pb-5">
-          <div class="flex items-end gap-3.5 -mt-10 relative z-10">
-            <div id="card-avatar" class="w-20 h-20 rounded-2xl ed-card border-4 flex items-center justify-center overflow-hidden shrink-0 shadow-sm" style="border-color:var(--bg-card)"></div>
-            <div class="pb-1 min-w-0">
-              <h3 id="card-name" class="text-xl font-black tracking-tight truncate"></h3>
-              <p id="card-meta" class="text-xs ed-text-muted truncate"></p>
+        <!-- 巨型 KEEP ON GOING 與背號 -->
+        <div class="text-center py-2 border-y border-white/10">
+          <div class="font-sport italic font-extrabold text-xl tracking-[0.12em] text-neutral-300">KEEP ON GOING</div>
+          <div id="card-big-number" class="font-sport italic font-extrabold text-7xl sm:text-8xl leading-none tracking-tight mt-1"></div>
+        </div>
+
+        <!-- 球員頭像與基本資料 -->
+        <div class="flex items-center gap-3.5">
+          <div id="card-avatar" class="w-16 h-16 rounded-full bg-neutral-900 border-2 border-white/80 flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="card-name" class="text-xl font-black tracking-tight"></h3>
+              <span id="card-squad-badge" class="hidden font-sport text-xs bg-white text-black font-extrabold px-2 py-0.5 rounded uppercase"></span>
             </div>
+            <p id="card-meta" class="text-xs text-neutral-400 mt-0.5 leading-snug"></p>
           </div>
+        </div>
 
-          <div id="card-stats" class="grid grid-cols-3 divide-x ed-border mt-4 py-3 ed-subtle rounded-2xl text-center"></div>
+        <!-- 三欄高對比數據 -->
+        <div id="card-stats" class="grid grid-cols-3 divide-x divide-white/15 bg-white/[0.06] border border-white/10 rounded-2xl py-3 text-center"></div>
 
-          <div id="card-badges-wrap" class="hidden mt-4 pt-3 border-t ed-border">
-            <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold mb-2">HONOR BADGES 榮譽徽章</div>
-            <div id="card-badges" class="flex flex-wrap gap-1.5"></div>
-          </div>
+        <!-- 榮譽徽章 -->
+        <div id="card-badges-wrap" class="hidden pt-1">
+          <div id="card-badges" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 卡片內底部高對比膠囊分頁切換（課程對帳 / 續費回報） -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs font-bold">
+          <button onclick="switchParentSubTab('ledger')" class="parent-sub-tab py-2.5 rounded-full transition" data-ptab="ledger">課程對帳</button>
+          <button onclick="switchParentSubTab('transfer')" class="parent-sub-tab py-2.5 rounded-full transition" data-ptab="transfer">續費回報</button>
         </div>
       </div>
 
-      <!-- 續費提醒條（若有） -->
+      <!-- 續費提醒條 -->
       <p id="parent-alert-text" class="hidden text-xs font-bold tag-warn px-4 py-3 rounded-2xl border border-amber-500/20"></p>
 
-      <!-- 家長分頁切換（課程對帳 / 續費回報） -->
-      <div class="grid grid-cols-2 p-1 rounded-2xl ed-card gap-1 text-xs font-bold">
-        <button onclick="switchParentSubTab('ledger')" class="parent-sub-tab py-2.5 rounded-xl transition" data-ptab="ledger">課程對帳明細</button>
-        <button onclick="switchParentSubTab('transfer')" class="parent-sub-tab py-2.5 rounded-xl transition" data-ptab="transfer">續費與轉帳回報</button>
-      </div>
-
       <!-- 子頁 A：課程對帳 -->
-      <div id="parent-sub-ledger" class="ed-card rounded-2xl p-4 space-y-3">
-        <div class="border-b ed-border pb-2">
-          <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">COURSE LEDGER</div>
-          <h4 class="font-bold text-sm">購課方案與點名對帳</h4>
+      <div id="parent-sub-ledger" class="ios-card rounded-2xl p-4 space-y-3">
+        <div class="border-b ios-border pb-2">
+          <div class="font-sport text-[11px] uppercase tracking-[0.14em] ios-text-muted font-bold">COURSE LEDGER</div>
+          <h4 class="font-bold text-sm">購課方案與點名對帳明細</h4>
         </div>
         <div id="parent-packages-container" class="space-y-3 text-xs"></div>
       </div>
 
       <!-- 子頁 B：續費回報 -->
-      <div id="parent-sub-transfer" class="hidden ed-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b ed-border pb-2">
+      <div id="parent-sub-transfer" class="hidden ios-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b ios-border pb-2">
           <div>
-            <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">BANK TRANSFER</div>
+            <div class="font-sport text-[11px] uppercase tracking-[0.14em] ios-text-muted font-bold">BANK TRANSFER</div>
             <h4 class="font-bold text-sm">匯款帳號與轉帳後五碼回報</h4>
           </div>
-          <button onclick="copyBankInfo()" class="text-xs ed-accent font-bold underline">複製帳號</button>
+          <button onclick="copyBankInfo()" class="text-xs ios-link font-bold underline">複製帳號</button>
         </div>
-        <div id="parent-bank-info" class="text-xs ed-text-sub ed-subtle p-3 rounded-xl leading-relaxed"></div>
+        <div id="parent-bank-info" class="text-xs ios-text-sub ios-subtle p-3 rounded-xl leading-relaxed"></div>
 
         <div class="grid sm:grid-cols-2 gap-2">
-          <select id="transfer-plan" onchange="onParentPlanChange()" class="ed-input rounded-xl px-3 py-2 text-xs font-semibold">
+          <select id="transfer-plan" onchange="onParentPlanChange()" class="ios-input rounded-xl px-3 py-2 text-xs font-semibold">
             <optgroup label="埤頭館方案">
               <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
               <option value="pitou_lead">埤頭館｜領袖班 8堂 ($2,000)</option>
@@ -490,300 +415,286 @@
             </optgroup>
           </select>
           <div class="flex gap-2">
-            <input id="transfer-amount" type="number" placeholder="實轉金額" class="ed-input w-28 rounded-xl px-3 py-2 text-xs font-bold ed-accent tabular-nums" />
-            <input id="transfer-last5" type="tel" maxlength="5" placeholder="後五碼(5位數)" class="ed-input flex-1 rounded-xl px-3 py-2 text-xs tabular-nums" />
+            <input id="transfer-amount" type="number" placeholder="實轉金額" class="ios-input w-28 rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
+            <input id="transfer-last5" type="tel" maxlength="5" placeholder="後五碼(5位數)" class="ios-input flex-1 rounded-xl px-3 py-2 text-xs tabular-nums" />
           </div>
         </div>
 
-        <div id="transfer-month-box" class="hidden flex items-center gap-2 ed-subtle rounded-xl px-3 py-2 text-xs">
+        <div id="transfer-month-box" class="hidden flex items-center gap-2 ios-subtle rounded-xl px-3 py-2 text-xs">
           <span class="font-bold whitespace-nowrap">包月適用月份：</span>
-          <input id="transfer-month" type="month" class="ed-input rounded-lg px-2 py-1 font-bold" />
+          <input id="transfer-month" type="month" class="ios-input rounded-lg px-2 py-1 font-bold" />
         </div>
 
-        <button onclick="submitParentTransfer()" class="w-full ed-accent-bg py-2.5 rounded-xl text-xs font-bold hover:opacity-90 transition">送出轉帳回報（總教練核對後即更新堂數）</button>
+        <button onclick="submitParentTransfer()" class="w-full btn-primary py-3 rounded-full text-xs font-bold transition">送出轉帳回報（總教練核對後即更新堂數）</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. 教練端工作台（電腦左側固定欄＋右側雙欄／手機原生版面） ==================== -->
-  <section id="view-coach" class="hidden max-w-6xl mx-auto px-0 sm:px-4 pt-0 sm:pt-5">
-    <div class="lg:grid lg:grid-cols-12 lg:gap-5 items-start">
+  <!-- ==================== 4. 教練端工作台（Apple iOS / macOS 原生極簡風格） ==================== -->
+  <section id="view-coach" class="hidden max-w-6xl mx-auto px-0 sm:px-5 pt-0 sm:pt-5">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-6 items-start">
 
-      <!-- 電腦版左側固定工作台導覽欄 -->
-      <aside class="hidden lg:flex lg:col-span-3 flex-col ed-card rounded-2xl p-3 space-y-1.5 sticky top-20">
-        <div class="px-3 py-2.5 border-b ed-border mb-1 flex items-center justify-between gap-2">
+      <!-- 電腦版左側固定欄 -->
+      <aside class="hidden lg:flex lg:col-span-3 flex-col ios-card rounded-2xl p-3 space-y-1 sticky top-20">
+        <div class="px-3 py-2.5 border-b ios-border mb-1 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <span id="sidebar-role-badge" class="font-sport text-[11px] uppercase tracking-widest ed-accent font-extrabold"></span>
-            <div id="sidebar-coach-name" class="font-black text-base truncate"></div>
+            <div id="sidebar-role-badge" class="font-sport text-[11px] uppercase tracking-widest ios-text-muted font-bold"></div>
+            <div id="sidebar-coach-name" class="font-bold text-base truncate"></div>
           </div>
-          <button onclick="forceFullSync()" title="同步最新資料與頭像" class="p-2 rounded-lg ed-subtle hover:opacity-80 shrink-0">
+          <button onclick="forceFullSync()" title="同步最新資料與頭像" class="p-2 rounded-xl ios-subtle hover:opacity-80 shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
           </button>
         </div>
 
         <button onclick="switchCoachTab('dash')" class="coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="dash">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          <div><div class="text-xs font-bold leading-tight">工作台總覽</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">DASHBOARD</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <div><div class="text-xs font-bold leading-tight">總覽</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">DASHBOARD</div></div>
         </button>
 
         <button onclick="switchCoachTab('att')" class="coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="att">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <div><div class="text-xs font-bold leading-tight">現場點名</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">ATTENDANCE</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <div><div class="text-xs font-bold leading-tight">現場點名</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">ATTENDANCE</div></div>
         </button>
 
         <button onclick="switchCoachTab('students')" class="coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="students">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <div><div class="text-xs font-bold leading-tight">學員瀏覽</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">ROSTER</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div><div class="text-xs font-bold leading-tight">學員瀏覽</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">ROSTER</div></div>
         </button>
 
         <button onclick="switchCoachTab('squads')" class="coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="squads">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <div><div class="text-xs font-bold leading-tight">梯隊名單</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">SQUADS</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div><div class="text-xs font-bold leading-tight">梯隊名單</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">SQUADS</div></div>
         </button>
 
         <button onclick="switchCoachTab('pay')" class="coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="pay">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <div><div class="text-xs font-bold leading-tight">快速入帳</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">PAYMENTS</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <div><div class="text-xs font-bold leading-tight">快速入帳</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">PAYMENTS</div></div>
         </button>
 
         <button id="side-btn-reconcile" onclick="switchCoachTab('reconcile')" class="coach-side-btn hidden w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition" data-tab="reconcile">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          <div><div class="text-xs font-bold leading-tight">總教練核帳</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-70">RECONCILE</div></div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <div><div class="text-xs font-bold leading-tight">總教練核帳</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">RECONCILE</div></div>
         </button>
 
-        <div class="pt-2 mt-2 border-t ed-border">
-          <button type="button" disabled class="w-full px-3 py-2 rounded-xl flex items-center gap-3 text-left opacity-45 cursor-not-allowed">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <div><div class="text-xs font-bold leading-tight">賽事（建置中）</div></div>
-          </button>
-          <button onclick="logoutCoach()" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-bold ed-text-muted hover:opacity-80 text-left flex items-center gap-3">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <div class="pt-2 mt-2 border-t ios-border">
+          <button onclick="logoutCoach()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold ios-text-muted hover:opacity-80 text-left flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span>登出教練帳號</span>
           </button>
         </div>
       </aside>
 
-      <!-- 右側主工作區（手機版滿寬、電腦版佔 9 欄） -->
+      <!-- 右側主工作區（每個分頁外層只管 hidden，內層才管 grid，徹底避免重疊） -->
       <div class="lg:col-span-9 space-y-4">
 
         <!-- 手機／平板頂部教練狀態條 -->
-        <div class="lg:hidden ed-card sm:rounded-2xl border-x-0 sm:border-x px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="lg:hidden ios-card sm:rounded-2xl border-x-0 sm:border-x px-4 py-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span id="coach-role-badge" class="font-sport text-[11px] uppercase tracking-wider px-2 py-0.5 rounded ed-accent-bg font-extrabold shrink-0"></span>
+            <span id="coach-role-badge" class="font-sport text-[11px] uppercase tracking-wider px-2 py-0.5 rounded btn-primary font-bold shrink-0"></span>
             <span id="active-coach-name" class="text-sm font-bold truncate"></span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="forceFullSync()" class="text-xs ed-subtle px-2.5 py-1 rounded-lg font-bold">同步</button>
-            <button onclick="logoutCoach()" class="text-xs ed-text-muted font-semibold px-1">登出</button>
+            <button onclick="forceFullSync()" class="text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">同步</button>
+            <button onclick="logoutCoach()" class="text-xs ios-text-muted font-semibold px-1">登出</button>
           </div>
         </div>
 
-        <!-- ==================== 4-0 工作台總覽（教練登入首頁） ==================== -->
+        <!-- ==================== 4-0 工作台總覽（純黑橫幅＋透明白 LOGO） ==================== -->
         <div id="coach-tab-dash" class="px-4 sm:px-0 space-y-4">
-          <!-- KEEP ON GOING 寬幅工作台橫幅 -->
-          <div class="pyfc-hero text-white rounded-2xl p-5 sm:p-6 border border-white/10">
-            <div class="hero-slash"></div>
-            <div class="hero-accent-slash"></div>
-            <img src="logo-white.png" alt="" onerror="this.style.display='none'" class="watermark-logo absolute -right-6 -bottom-10 w-48 h-48 object-contain opacity-[0.15]" />
-            <div class="relative z-10 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div class="font-sport text-xs uppercase tracking-[0.18em] text-sky-200 font-bold">COACH WORKBENCH • <span id="dash-today-label"></span></div>
-                <h2 class="font-sport italic font-extrabold text-4xl sm:text-5xl tracking-tight leading-none mt-1">KEEP ON GOING</h2>
-                <div class="font-sport text-sm tracking-[0.2em] text-sky-200 font-bold mt-1">YUANLIN × PITOU</div>
-              </div>
-              <div class="flex gap-2">
-                <button onclick="switchCoachTab('att')" class="bg-white text-slate-900 px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-100">進入點名</button>
-                <button onclick="openCoachStudentModal()" class="bg-white/15 border border-white/25 text-white px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-white/25">＋ 新增學員</button>
+          <!-- 純黑主視覺橫幅（直接使用上傳的 logo-white.png） -->
+          <div class="bg-black text-white rounded-2xl p-5 sm:p-6 border border-white/10 flex items-center justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="font-sport text-xs uppercase tracking-[0.18em] text-neutral-400 font-bold"><span id="dash-today-label"></span></div>
+              <h2 class="font-sport italic font-extrabold text-4xl sm:text-5xl tracking-tight leading-none">KEEP ON GOING</h2>
+              <div class="font-sport text-xs tracking-[0.18em] text-neutral-400 font-bold">YUANLIN × PITOU • PING YUAN FOOTBALL CLUB</div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button onclick="switchCoachTab('att')" class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold hover:bg-neutral-200">進入點名</button>
+                <button onclick="openCoachStudentModal()" class="border border-white/30 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-white/10">＋ 新增學員</button>
               </div>
             </div>
+            <img src="logo-white.png" alt="PYFC" onerror="this.style.display='none'" class="logo-screen w-20 h-20 sm:w-28 sm:h-28 object-contain shrink-0" />
           </div>
 
-          <!-- Bento 2x2 總覽網格 -->
+          <!-- Apple Bento 2x2 總覽網格 -->
           <div class="grid md:grid-cols-2 gap-4">
-            <!-- 卡片 1：當日課表快切 -->
-            <div class="ed-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2 border-b ed-border pb-2">
-                <div>
-                  <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">TODAY'S SCHEDULE</div>
+            <!-- 1. 當日課表快切 -->
+            <div class="ios-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b ios-border pb-2.5">
+                <div class="flex items-baseline gap-2">
                   <h3 class="font-bold text-sm">當日課表快切</h3>
+                  <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">TODAY</span>
                 </div>
-                <div class="flex p-0.5 rounded-lg ed-subtle text-[11px] font-bold">
-                  <button onclick="setDashVenue('埤頭館')" class="dash-vbtn px-2.5 py-1 rounded-md transition" data-v="埤頭館">埤頭館</button>
-                  <button onclick="setDashVenue('員林館')" class="dash-vbtn px-2.5 py-1 rounded-md transition" data-v="員林館">員林館</button>
+                <div class="flex p-0.5 rounded-full ios-subtle text-[11px] font-bold">
+                  <button onclick="setDashVenue('埤頭館')" class="dash-vbtn px-2.5 py-0.5 rounded-full transition" data-v="埤頭館">埤頭館</button>
+                  <button onclick="setDashVenue('員林館')" class="dash-vbtn px-2.5 py-0.5 rounded-full transition" data-v="員林館">員林館</button>
                 </div>
               </div>
               <div id="dash-schedule-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- 卡片 2：代表梯隊快覽 -->
-            <div class="ed-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between border-b ed-border pb-2">
-                <div>
-                  <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">OFFICIAL SQUADS</div>
-                  <h3 class="font-bold text-sm">代表梯隊陣容</h3>
-                </div>
-                <button onclick="switchCoachTab('squads')" class="text-xs ed-accent font-bold underline">管理名單</button>
-              </div>
-              <div id="dash-squads-preview" class="grid grid-cols-3 gap-2"></div>
-            </div>
-
-            <!-- 卡片 3：待核對轉帳（總教練）或 待續費提醒（一般教練） -->
-            <div class="ed-card rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between border-b ed-border pb-2">
-                <div>
-                  <div id="dash-c3-eyebrow" class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">PENDING ITEMS</div>
-                  <h3 id="dash-c3-title" class="font-bold text-sm">待處理事項</h3>
-                </div>
-                <button id="dash-c3-action" onclick="switchCoachTab('reconcile')" class="text-xs ed-accent font-bold underline">查看全部</button>
-              </div>
-              <div id="dash-c3-list" class="space-y-2 text-xs"></div>
-            </div>
-
-            <!-- 卡片 4：今日點名總覽與快捷入口 -->
-            <div class="ed-card rounded-2xl p-4 space-y-3">
-              <div class="border-b ed-border pb-2">
-                <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">ATTENDANCE SUMMARY</div>
-                <h3 class="font-bold text-sm">今日點名與俱樂部概況</h3>
+            <!-- 2. 今日點名總覽 -->
+            <div class="ios-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-baseline gap-2 border-b ios-border pb-2.5">
+                <h3 class="font-bold text-sm">今日點名總覽</h3>
+                <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">ATTENDANCE</span>
               </div>
               <div id="dash-summary-metrics" class="grid grid-cols-3 gap-2 text-center"></div>
               <div class="grid grid-cols-2 gap-2 pt-1">
-                <button onclick="switchCoachTab('pay')" class="ed-subtle py-2 rounded-xl text-xs font-bold hover:opacity-80">快速收費入帳</button>
-                <button onclick="jumpToRenewalList()" class="ed-subtle py-2 rounded-xl text-xs font-bold hover:opacity-80">檢視待續費名單</button>
+                <button onclick="switchCoachTab('pay')" class="ios-subtle py-2 rounded-xl text-xs font-bold hover:opacity-80">快速收費入帳</button>
+                <button onclick="jumpToRenewalList()" class="ios-subtle py-2 rounded-xl text-xs font-bold hover:opacity-80">檢視待續費名單</button>
+              </div>
+            </div>
+
+            <!-- 3. 代表梯隊快覽 -->
+            <div class="ios-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b ios-border pb-2.5">
+                <div class="flex items-baseline gap-2">
+                  <h3 class="font-bold text-sm">代表梯隊</h3>
+                  <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">ROSTER</span>
+                </div>
+                <button onclick="switchCoachTab('squads')" class="text-xs ios-link font-bold">管理名單</button>
+              </div>
+              <div id="dash-squads-preview" class="grid grid-cols-4 gap-2"></div>
+            </div>
+
+            <!-- 4. 待核對項目（總教練）或 待續費提醒（一般教練） -->
+            <div class="ios-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b ios-border pb-2.5">
+                <div class="flex items-baseline gap-2">
+                  <h3 id="dash-c3-title" class="font-bold text-sm">待核對項目</h3>
+                  <span id="dash-c3-eyebrow" class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">PENDING</span>
+                </div>
+                <button id="dash-c3-action" onclick="switchCoachTab('reconcile')" class="text-xs ios-link font-bold">查看全部</button>
+              </div>
+              <div id="dash-c3-list" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 4-1 現場點名（外層只放 hidden，絕不重疊） ==================== -->
+        <div id="coach-tab-att" class="hidden">
+          <div class="lg:grid lg:grid-cols-12 lg:gap-4 items-start">
+            <!-- 左欄：iOS 原生點名清單 -->
+            <div class="lg:col-span-7 ios-card sm:rounded-2xl border-x-0 sm:border-x overflow-hidden">
+              <div class="p-4 space-y-3 border-b ios-border">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-base leading-tight">現場點名</h3>
+                    <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">ATTENDANCE</div>
+                  </div>
+                  <span id="att-session-done-badge" class="text-xs px-2.5 py-1 rounded-full ios-subtle font-bold tabular-nums">本場已點 0 人</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="att-venue" onchange="onAttDateOrVenueChange()" class="ios-input rounded-xl px-3 py-2 text-xs font-bold">
+                    <option value="埤頭館">埤頭館</option>
+                    <option value="員林館">員林館</option>
+                  </select>
+                  <input id="att-date" type="date" onchange="onAttDateOrVenueChange()" class="ios-input rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
+                </div>
+
+                <!-- 當天課表橫向快切列 -->
+                <div class="space-y-1.5">
+                  <div id="att-quickbar-label" class="text-[11px] ios-text-muted font-bold">當日場次快切</div>
+                  <div id="att-quick-bar" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
+                </div>
+
+                <select id="att-class" onchange="onAttClassChange()" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
+              </div>
+
+              <!-- 統一對齊的 iOS 原生清單列 -->
+              <div id="att-student-list" class="divide-y ios-border"></div>
+
+              <!-- 底部操作列 -->
+              <div class="p-4 space-y-2.5 border-t ios-border" style="background:var(--bg-subtle)">
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openMakeupModal()" class="ios-card py-2.5 rounded-xl text-xs font-bold hover:opacity-85">＋ 批次跑班／連上</button>
+                  <button onclick="openTrialModal()" class="ios-card py-2.5 rounded-xl text-xs font-bold hover:opacity-85">＋ 新增體驗生</button>
+                </div>
+                <button id="btn-submit-att" onclick="saveAttendance()" class="w-full btn-primary py-3 rounded-full font-bold text-sm transition">送出本場點名（已勾選 0 人）</button>
+              </div>
+            </div>
+
+            <!-- 右欄：該日全館已點名紀錄 -->
+            <div class="lg:col-span-5 mt-4 lg:mt-0 px-4 sm:px-0">
+              <div class="ios-card rounded-2xl p-4 space-y-2.5 lg:sticky lg:top-20">
+                <div class="border-b ios-border pb-2">
+                  <h4 class="font-bold text-sm">該日全館已點名紀錄（可撤銷）</h4>
+                </div>
+                <div id="att-today-log" class="space-y-1.5 text-xs max-h-[60vh] overflow-y-auto"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== 4-1 現場點名（電腦雙欄／手機滿版原生 1px 細線清單） ==================== -->
-        <div id="coach-tab-att" class="hidden lg:grid lg:grid-cols-12 lg:gap-4 items-start">
-          <!-- 左欄：點名主操作 -->
-          <div class="lg:col-span-7 ed-card sm:rounded-2xl border-x-0 sm:border-x overflow-hidden">
-            <div class="p-4 space-y-3 border-b ed-border">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">ATTENDANCE</div>
-                  <h3 class="font-bold text-base leading-tight">現場點名</h3>
-                </div>
-                <span id="att-session-done-badge" class="font-sport text-xs px-2.5 py-1 rounded-lg ed-subtle font-bold tabular-nums">本場已點 0 人</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <input id="att-date" type="date" onchange="onAttDateOrVenueChange()" class="ed-input rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums" />
-                <select id="att-venue" onchange="onAttDateOrVenueChange()" class="ed-input rounded-xl px-2.5 py-2 text-xs font-bold">
-                  <option value="埤頭館">埤頭館</option>
-                  <option value="員林館">員林館</option>
-                </select>
-              </div>
-
-              <!-- 當天課表橫向快切列 -->
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span id="att-quickbar-label" class="text-[11px] ed-text-muted font-bold">當日場次快切</span>
-                  <span class="font-sport text-[10px] uppercase tracking-widest ed-text-muted">SWIPE</span>
-                </div>
-                <div id="att-quick-bar" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"></div>
-              </div>
-
-              <select id="att-class" onchange="onAttClassChange()" class="ed-input w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
-            </div>
-
-            <!-- 滿版 1px 細線條列名單（原生 App 手感） -->
-            <div id="att-student-list" class="divide-y ed-border"></div>
-
-            <!-- 操作按鈕列 -->
-            <div class="p-4 space-y-2.5 border-t ed-border" style="background:var(--bg-subtle)">
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="openMakeupModal()" class="ed-card py-2.5 rounded-xl text-xs font-bold hover:opacity-85">＋ 批次跑班／連上</button>
-                <button onclick="openTrialModal()" class="ed-card py-2.5 rounded-xl text-xs font-bold hover:opacity-85">＋ 新增體驗生</button>
-              </div>
-              <button id="btn-submit-att" onclick="saveAttendance()" class="w-full ed-accent-bg py-3 rounded-xl font-bold text-sm transition hover:opacity-95">送出本場點名（已勾選 0 人）</button>
-            </div>
-          </div>
-
-          <!-- 右欄：該日全館已點名紀錄 -->
-          <div class="lg:col-span-5 mt-4 lg:mt-0 px-4 sm:px-0">
-            <div class="ed-card rounded-2xl p-4 space-y-2.5 lg:sticky lg:top-20">
-              <div class="border-b ed-border pb-2">
-                <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">DAILY LOG</div>
-                <h4 class="font-bold text-sm">該日全館已點名紀錄（可撤銷）</h4>
-              </div>
-              <div id="att-today-log" class="space-y-1.5 text-xs max-h-[60vh] overflow-y-auto"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 4-2 學員瀏覽（電腦雙欄：左班別／右名單；手機階層切換） ==================== -->
+        <!-- ==================== 4-2 學員瀏覽（外層只放 hidden） ==================== -->
         <div id="coach-tab-students" class="hidden px-4 sm:px-0 space-y-4">
-          <div id="birthday-banner" class="hidden ed-card rounded-2xl p-3.5 text-xs border-l-4 border-l-amber-400"></div>
+          <div id="birthday-banner" class="hidden ios-card rounded-2xl p-3.5 text-xs border-l-4 border-l-amber-400"></div>
 
-          <!-- 搜尋與操作條 -->
-          <div class="ed-card rounded-2xl p-4 space-y-3">
+          <div class="ios-card rounded-2xl p-4 space-y-3">
             <div class="flex gap-2">
-              <input id="stu-search" oninput="renderStudentsTab()" type="text" placeholder="跨館搜尋姓名、電話、班別或梯隊..." class="ed-input flex-1 rounded-xl px-3 py-2 text-xs" />
-              <button onclick="openCoachStudentModal()" class="ed-accent-bg px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">＋ 新增學員</button>
+              <input id="stu-search" oninput="renderStudentsTab()" type="text" placeholder="跨館搜尋姓名、電話、班別或梯隊..." class="ios-input flex-1 rounded-xl px-3 py-2 text-xs" />
+              <button onclick="openCoachStudentModal()" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">＋ 新增學員</button>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <button id="btn-renewal-only" onclick="toggleRenewalFilter()" class="px-3 py-1.5 rounded-lg ed-subtle text-xs font-bold transition">篩選待續費／待購課</button>
-              <span id="stu-total-hint" class="font-sport text-xs ed-text-muted font-bold tabular-nums"></span>
+              <button id="btn-renewal-only" onclick="toggleRenewalFilter()" class="px-3 py-1.5 rounded-full ios-subtle text-xs font-bold transition">篩選待續費／待購課</button>
+              <span id="stu-total-hint" class="font-sport text-xs ios-text-muted font-bold tabular-nums"></span>
             </div>
           </div>
 
-          <!-- 搜尋／待續費跨館結果區 -->
-          <div id="stu-filter-results" class="hidden ed-card rounded-2xl p-4 space-y-3"></div>
+          <div id="stu-filter-results" class="hidden ios-card rounded-2xl p-4 space-y-3"></div>
 
-          <!-- 階層瀏覽區（手機單欄進退；電腦左右並排） -->
-          <div id="stu-hierarchy-wrap" class="lg:grid lg:grid-cols-12 lg:gap-4 items-start space-y-4 lg:space-y-0">
-            <!-- 左欄：兩館切換＋班別清單 -->
-            <div id="stu-left-pane" class="lg:col-span-5 space-y-3">
-              <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="selectStuVenue('埤頭館')" id="btn-venue-pitou" class="p-3.5 rounded-2xl border text-left transition">
-                  <div class="font-sport text-[11px] uppercase tracking-[0.14em] font-bold opacity-75">PITOU</div>
-                  <div class="text-base font-black">埤頭館</div>
-                  <div id="venue-count-pitou" class="font-sport text-xs mt-0.5 font-bold opacity-90 tabular-nums">0 位</div>
-                </button>
-                <button onclick="selectStuVenue('員林館')" id="btn-venue-yuanlin" class="p-3.5 rounded-2xl border text-left transition">
-                  <div class="font-sport text-[11px] uppercase tracking-[0.14em] font-bold opacity-75">YUANLIN</div>
-                  <div class="text-base font-black">員林館</div>
-                  <div id="venue-count-yuanlin" class="font-sport text-xs mt-0.5 font-bold opacity-90 tabular-nums">0 位</div>
-                </button>
+          <!-- 外層只管隱藏，內層才管 lg:grid -->
+          <div id="stu-hierarchy-wrap">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-4 items-start space-y-4 lg:space-y-0">
+              <div id="stu-left-pane" class="lg:col-span-5 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="selectStuVenue('埤頭館')" id="btn-venue-pitou" class="p-3.5 rounded-2xl border text-left transition">
+                    <div class="font-sport text-[11px] uppercase tracking-wider font-bold opacity-70">PITOU</div>
+                    <div class="text-base font-black">埤頭館</div>
+                    <div id="venue-count-pitou" class="text-xs mt-0.5 font-semibold opacity-85 tabular-nums">0 位</div>
+                  </button>
+                  <button onclick="selectStuVenue('員林館')" id="btn-venue-yuanlin" class="p-3.5 rounded-2xl border text-left transition">
+                    <div class="font-sport text-[11px] uppercase tracking-wider font-bold opacity-70">YUANLIN</div>
+                    <div class="text-base font-black">員林館</div>
+                    <div id="venue-count-yuanlin" class="text-xs mt-0.5 font-semibold opacity-85 tabular-nums">0 位</div>
+                  </button>
+                </div>
+                <div id="stu-class-list-box" class="ios-card rounded-2xl p-3.5 space-y-2"></div>
               </div>
-              <div id="stu-class-list-box" class="ed-card rounded-2xl p-3.5 space-y-2"></div>
-            </div>
 
-            <!-- 右欄：該班學員名單 -->
-            <div id="stu-right-pane" class="lg:col-span-7 ed-card rounded-2xl p-4 space-y-3"></div>
+              <div id="stu-right-pane" class="lg:col-span-7 ios-card rounded-2xl p-4 space-y-3"></div>
+            </div>
           </div>
 
-          <!-- 逾 3 個月體驗生維護工具 -->
-          <div class="ed-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs">
-            <span class="ed-text-muted">例行資料庫維護：清理滿 3 個月未轉正之體驗生</span>
-            <button onclick="runCleanupTrials()" class="px-3 py-1.5 rounded-lg tag-danger font-bold shrink-0">執行清理</button>
+          <div class="ios-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs">
+            <span class="ios-text-muted">例行資料庫維護：清理滿 3 個月未轉正之體驗生</span>
+            <button onclick="runCleanupTrials()" class="px-3 py-1.5 rounded-full tag-danger font-bold shrink-0">執行清理</button>
           </div>
         </div>
 
         <!-- ==================== 4-3 教練端：兩館共通梯隊清單 ==================== -->
         <div id="coach-tab-squads" class="hidden px-4 sm:px-0 space-y-4">
-          <div class="ed-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="ios-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">CLUB SQUADS</div>
               <h3 class="font-bold text-sm">兩館共通梯隊清單</h3>
-              <p id="coach-squads-summary" class="text-[11px] ed-text-muted mt-0.5"></p>
+              <p id="coach-squads-summary" class="text-[11px] ios-text-muted mt-0.5"></p>
             </div>
-            <button onclick="openSquadPickerModal()" class="ed-accent-bg px-3.5 py-2 rounded-xl text-xs font-bold">＋ 加入梯隊成員</button>
+            <button onclick="openSquadPickerModal()" class="btn-primary px-4 py-2 rounded-full text-xs font-bold">＋ 加入梯隊成員</button>
           </div>
           <div id="coach-squads-list" class="grid md:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- ==================== 4-4 快速入帳 ==================== -->
         <div id="coach-tab-pay" class="hidden px-4 sm:px-0">
-          <div class="ed-card rounded-2xl p-5 max-w-2xl space-y-3.5 text-sm">
-            <div class="border-b ed-border pb-2.5">
-              <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">PAYMENT ENTRY</div>
+          <div class="ios-card rounded-2xl p-5 max-w-2xl space-y-3.5 text-sm">
+            <div class="border-b ios-border pb-2.5">
+              <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PAYMENT ENTRY</div>
               <h3 class="font-bold text-base">快速收費與贈課入帳</h3>
             </div>
             <div class="grid sm:grid-cols-2 gap-2.5">
-              <select id="pay-student" onchange="onPayStudentChange()" class="ed-input rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
-              <select id="pay-plan" onchange="autoCalcPrice()" class="ed-input rounded-xl px-3 py-2.5 text-xs font-semibold">
+              <select id="pay-student" onchange="onPayStudentChange()" class="ios-input rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+              <select id="pay-plan" onchange="autoCalcPrice()" class="ios-input rounded-xl px-3 py-2.5 text-xs font-semibold">
                 <optgroup label="埤頭館方案">
                   <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
                   <option value="pitou_lead">埤頭館｜領袖班 8堂 ($2,000)</option>
@@ -801,21 +712,21 @@
               </select>
             </div>
 
-            <div id="pay-month-box" class="hidden flex items-center gap-2 ed-subtle rounded-xl px-3 py-2 text-xs">
+            <div id="pay-month-box" class="hidden flex items-center gap-2 ios-subtle rounded-xl px-3 py-2 text-xs">
               <span class="font-bold whitespace-nowrap">包月適用月份：</span>
-              <input id="pay-month" type="month" class="ed-input rounded-lg px-2 py-1 font-bold" />
+              <input id="pay-month" type="month" class="ios-input rounded-lg px-2 py-1 font-bold" />
             </div>
 
             <div id="pay-options-row" class="flex flex-wrap gap-4 py-1 text-xs">
-              <label class="flex items-center gap-1.5 cursor-pointer"><input id="pay-sibling" type="checkbox" onchange="toggleSibling()" class="accent-sky-600" /> 手足優惠（第2人85折／員林兩人$4,400）</label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input id="pay-coupon" type="checkbox" onchange="autoCalcPrice()" class="accent-sky-600" /> 使用 LINE $300 優惠券</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="pay-sibling" type="checkbox" onchange="toggleSibling()" class="accent-black" /> 手足優惠（第2人85折／員林兩人$4,400）</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="pay-coupon" type="checkbox" onchange="autoCalcPrice()" class="accent-black" /> 使用 LINE $300 優惠券</label>
             </div>
 
-            <div id="pay-sibling-box" class="hidden p-3 rounded-xl ed-subtle space-y-2">
-              <div class="text-xs font-bold ed-text-sub">第 2 位手足與方案（可跨班選擇）</div>
+            <div id="pay-sibling-box" class="hidden p-3 rounded-xl ios-subtle space-y-2">
+              <div class="text-xs font-bold ios-text-sub">第 2 位手足與方案（可跨班選擇）</div>
               <div class="grid sm:grid-cols-2 gap-2">
-                <select id="pay-student2" onchange="onPayStudent2Change()" class="ed-input rounded-xl px-3 py-2 text-xs"></select>
-                <select id="pay-plan2" onchange="autoCalcPrice()" class="ed-input rounded-xl px-3 py-2 text-xs">
+                <select id="pay-student2" onchange="onPayStudent2Change()" class="ios-input rounded-xl px-3 py-2 text-xs"></select>
+                <select id="pay-plan2" onchange="autoCalcPrice()" class="ios-input rounded-xl px-3 py-2 text-xs">
                   <optgroup label="埤頭館方案">
                     <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
                     <option value="pitou_lead">埤頭館｜領袖班 8堂 ($2,000)</option>
@@ -829,42 +740,40 @@
               </div>
             </div>
 
-            <p id="coupon-warn" class="hidden text-xs font-bold tag-danger p-2.5 rounded-lg">請確認家長已於 LINE 官方帳號點擊核銷優惠券</p>
+            <p id="coupon-warn" class="hidden text-xs font-bold tag-danger p-2.5 rounded-xl">請確認家長已於 LINE 官方帳號點擊核銷優惠券</p>
             <div class="grid grid-cols-2 gap-2.5">
-              <input id="pay-amount" type="number" placeholder="實收合計金額" class="ed-input rounded-xl px-3 py-2 font-sport font-extrabold ed-accent text-xl tabular-nums" />
-              <select id="pay-method" onchange="togglePayMethod()" class="ed-input rounded-xl px-3 py-2 text-xs font-semibold">
+              <input id="pay-amount" type="number" placeholder="實收合計金額" class="ios-input rounded-xl px-3 py-2 font-sport font-extrabold text-xl tabular-nums" />
+              <select id="pay-method" onchange="togglePayMethod()" class="ios-input rounded-xl px-3 py-2 text-xs font-semibold">
                 <option value="現金">現場現金（立即入堂數）</option>
                 <option value="轉帳">銀行轉帳（待總教練確認）</option>
               </select>
             </div>
-            <input id="pay-last5" type="tel" maxlength="5" placeholder="請輸入轉帳帳號後五碼（必填 5 位數字）" class="hidden ed-input w-full rounded-xl px-3 py-2.5 text-xs tabular-nums" />
-            <button onclick="savePayment()" class="w-full ed-accent-bg py-3 rounded-xl font-bold text-sm hover:opacity-95 transition">確認送出入帳</button>
+            <input id="pay-last5" type="tel" maxlength="5" placeholder="請輸入轉帳帳號後五碼（必填 5 位數字）" class="hidden ios-input w-full rounded-xl px-3 py-2.5 text-xs tabular-nums" />
+            <button onclick="savePayment()" class="w-full btn-primary py-3 rounded-full font-bold text-sm transition">確認送出入帳</button>
           </div>
         </div>
 
-        <!-- ==================== 4-5 總教練核帳（電腦雙欄） ==================== -->
+        <!-- ==================== 4-5 總教練核帳 ==================== -->
         <div id="coach-tab-reconcile" class="hidden px-4 sm:px-0 space-y-4">
           <div class="grid md:grid-cols-2 gap-4 items-start">
-            <div class="ed-card rounded-2xl p-4 space-y-2.5">
-              <div class="border-b ed-border pb-2">
-                <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">PENDING TRANSFERS</div>
+            <div class="ios-card rounded-2xl p-4 space-y-2.5">
+              <div class="border-b ios-border pb-2">
                 <h3 class="font-bold text-sm">待核對轉帳（確認後立即更新堂數）</h3>
               </div>
               <div id="pending-transfers" class="space-y-2 text-xs"></div>
             </div>
 
-            <div class="ed-card rounded-2xl p-4 space-y-2.5">
-              <div class="border-b ed-border pb-2">
-                <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">CASH SETTLEMENT</div>
+            <div class="ios-card rounded-2xl p-4 space-y-2.5">
+              <div class="border-b ios-border pb-2">
                 <h3 class="font-bold text-sm">教練代收現金待繳回（單筆／整批）</h3>
               </div>
               <div id="pending-cash" class="space-y-3 text-xs"></div>
             </div>
           </div>
 
-          <div class="ed-card rounded-2xl p-4 space-y-2">
+          <div class="ios-card rounded-2xl p-4 space-y-2">
             <details>
-              <summary class="cursor-pointer font-bold text-sm ed-text-sub select-none">近期已入帳紀錄（如誤登可作廢）</summary>
+              <summary class="cursor-pointer font-bold text-sm ios-text-sub select-none">近期已入帳紀錄（如誤登可作廢）</summary>
               <div id="recent-confirmed-pay" class="mt-2.5 grid sm:grid-cols-2 gap-2 text-xs"></div>
             </details>
           </div>
@@ -874,31 +783,31 @@
     </div>
   </section>
 
-  <!-- 手機／平板底部固定導覽列 -->
-  <nav id="coach-bottom-nav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-40 ed-header border-t ed-border px-1.5 py-1.5">
+  <!-- 手機／平板底部毛玻璃固定導覽列 -->
+  <nav id="coach-bottom-nav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-40 ios-bottom-nav px-1.5 py-1.5">
     <div id="coach-bottom-grid" class="grid grid-cols-5 gap-0.5 max-w-lg mx-auto text-[10px] font-bold">
       <button onclick="switchCoachTab('dash')" class="coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="dash">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>總覽</span>
       </button>
       <button onclick="switchCoachTab('att')" class="coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="att">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>點名</span>
       </button>
       <button onclick="switchCoachTab('students')" class="coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="students">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         <span>學員</span>
       </button>
       <button onclick="switchCoachTab('squads')" class="coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="squads">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>梯隊</span>
       </button>
       <button onclick="switchCoachTab('pay')" class="coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="pay">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         <span>入帳</span>
       </button>
       <button id="bnav-btn-reconcile" onclick="switchCoachTab('reconcile')" class="coach-bnav hidden py-1.5 rounded-xl flex flex-col items-center gap-0.5" data-tab="reconcile">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         <span>核帳</span>
       </button>
     </div>
@@ -907,234 +816,234 @@
   <!-- ==================== 各類彈窗 ==================== -->
 
   <!-- 彈窗：從兩館挑選加入梯隊 -->
-  <div id="modal-squad-picker" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
+  <div id="modal-squad-picker" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm">選擇學員加入梯隊（兩館共通）</h3>
-        <button onclick="closeModal('modal-squad-picker')" class="ed-text-muted font-bold text-sm px-1">✕</button>
+        <button onclick="closeModal('modal-squad-picker')" class="ios-text-muted font-bold text-sm px-1">✕</button>
       </div>
       <div class="flex gap-1.5 text-xs font-bold">
-        <button onclick="setSquadPickerVenue('全部')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg" data-v="全部">全部</button>
-        <button onclick="setSquadPickerVenue('埤頭館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg" data-v="埤頭館">埤頭館</button>
-        <button onclick="setSquadPickerVenue('員林館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg" data-v="員林館">員林館</button>
+        <button onclick="setSquadPickerVenue('全部')" class="sq-pick-vbtn flex-1 py-1.5 rounded-full" data-v="全部">全部</button>
+        <button onclick="setSquadPickerVenue('埤頭館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-full" data-v="埤頭館">埤頭館</button>
+        <button onclick="setSquadPickerVenue('員林館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-full" data-v="員林館">員林館</button>
       </div>
-      <input id="sq-picker-search" oninput="renderSquadPickerList()" type="text" placeholder="搜尋姓名、班別或目前梯隊..." class="ed-input w-full rounded-xl px-3 py-2 text-xs" />
+      <input id="sq-picker-search" oninput="renderSquadPickerList()" type="text" placeholder="搜尋姓名、班別或目前梯隊..." class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
       <div id="sq-picker-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 pr-1"></div>
-      <button onclick="closeModal('modal-squad-picker')" class="w-full py-2 rounded-xl ed-subtle text-xs font-bold">關閉</button>
+      <button onclick="closeModal('modal-squad-picker')" class="w-full py-2.5 rounded-full ios-subtle text-xs font-bold">關閉</button>
     </div>
   </div>
 
   <!-- 彈窗：設定梯隊與背號 -->
-  <div id="modal-squad-assign" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-xs space-y-3 text-xs">
+  <div id="modal-squad-assign" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-xs space-y-3 text-xs">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm">設定梯隊與背號</h3>
-        <button onclick="closeModal('modal-squad-assign')" class="ed-text-muted font-bold text-sm px-1">✕</button>
+        <button onclick="closeModal('modal-squad-assign')" class="ios-text-muted font-bold text-sm px-1">✕</button>
       </div>
       <input type="hidden" id="sq-assign-sid" />
-      <div id="sq-assign-student-box" class="flex items-center gap-2.5 p-2.5 ed-subtle rounded-xl"></div>
+      <div id="sq-assign-student-box" class="flex items-center gap-2.5 p-2.5 ios-subtle rounded-xl"></div>
       <p id="sq-assign-status-warn" class="hidden text-[11px] tag-warn p-2 rounded-lg font-semibold"></p>
       <div class="space-y-1.5">
-        <label class="block font-bold ed-text-sub">梯隊名稱（點選或自行輸入）</label>
+        <label class="block font-bold ios-text-sub">梯隊名稱（點選或自行輸入）</label>
         <div id="sq-quick-chips" class="flex flex-wrap gap-1"></div>
-        <input id="sq-assign-name" type="text" placeholder="例：U6梯隊、U8梯隊、U10梯隊" class="ed-input w-full rounded-xl px-3 py-2 text-sm" />
+        <input id="sq-assign-name" type="text" placeholder="例：U6梯隊、U8梯隊、U10梯隊" class="ios-input w-full rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="block font-bold ed-text-sub mb-1">背號（選填，數字）</label>
-        <input id="sq-assign-number" type="tel" maxlength="3" placeholder="例：10" class="ed-input w-full rounded-xl px-3 py-2 text-sm tabular-nums" />
+        <label class="block font-bold ios-text-sub mb-1">背號（選填，數字）</label>
+        <input id="sq-assign-number" type="tel" maxlength="3" placeholder="例：10" class="ios-input w-full rounded-xl px-3 py-2 text-sm tabular-nums" />
       </div>
       <div class="flex gap-2 pt-1">
-        <button id="btn-sq-remove" onclick="removeFromSquadInModal()" class="hidden px-3 py-2.5 rounded-xl tag-danger font-bold">移出梯隊</button>
-        <button onclick="closeModal('modal-squad-assign')" class="px-3 py-2.5 rounded-xl ed-subtle font-bold">取消</button>
-        <button onclick="submitSquadAssign()" class="flex-1 py-2.5 rounded-xl ed-accent-bg font-bold">儲存設定</button>
+        <button id="btn-sq-remove" onclick="removeFromSquadInModal()" class="hidden px-3 py-2.5 rounded-full tag-danger font-bold">移出</button>
+        <button onclick="closeModal('modal-squad-assign')" class="px-3 py-2.5 rounded-full ios-subtle font-bold">取消</button>
+        <button onclick="submitSquadAssign()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">儲存設定</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：IG 高清分享卡匯出 -->
-  <div id="modal-card-export" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-    <div class="ed-card rounded-2xl p-4 w-full max-w-sm space-y-3 max-h-[92vh] flex flex-col">
+  <div id="modal-card-export" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="ios-card rounded-2xl p-4 w-full max-w-sm space-y-3 max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between">
         <div>
-          <div class="font-sport text-[10px] uppercase tracking-[0.14em] ed-accent font-bold">SHARE CARD STUDIO</div>
+          <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">SHARE CARD</div>
           <h3 class="font-bold text-sm">下載專屬 IG 球員卡</h3>
         </div>
-        <button onclick="closeModal('modal-card-export')" class="ed-text-muted font-bold text-sm px-1">✕</button>
+        <button onclick="closeModal('modal-card-export')" class="ios-text-muted font-bold text-sm px-1">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
-        <button onclick="selectExportFormat('4:5')" class="export-fmt-btn py-2 rounded-xl" data-fmt="4:5">4:5 IG 貼文</button>
-        <button onclick="selectExportFormat('9:16')" class="export-fmt-btn py-2 rounded-xl" data-fmt="9:16">9:16 IG 限動</button>
+        <button onclick="selectExportFormat('4:5')" class="export-fmt-btn py-2 rounded-full" data-fmt="4:5">4:5 IG 貼文</button>
+        <button onclick="selectExportFormat('9:16')" class="export-fmt-btn py-2 rounded-full" data-fmt="9:16">9:16 IG 限動</button>
       </div>
       <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
-        <button onclick="selectExportStyle('home')" class="export-sty-btn py-1.5 rounded-xl" data-sty="home">主場・海天藍</button>
-        <button onclick="selectExportStyle('away')" class="export-sty-btn py-1.5 rounded-xl" data-sty="away">客場・科幻黑</button>
+        <button onclick="selectExportStyle('home')" class="export-sty-btn py-1.5 rounded-full" data-sty="home">主場・海天藍</button>
+        <button onclick="selectExportStyle('away')" class="export-sty-btn py-1.5 rounded-full" data-sty="away">客場・科幻黑</button>
       </div>
-      <div class="overflow-y-auto flex-1 flex justify-center ed-subtle rounded-xl p-2">
+      <div class="overflow-y-auto flex-1 flex justify-center ios-subtle rounded-xl p-2">
         <img id="export-card-preview" alt="球員卡預覽" class="max-h-[46vh] w-auto rounded-lg" />
       </div>
-      <p class="text-[11px] ed-text-muted text-center">已自動隱藏剩餘堂數與到期日｜iPhone 可長按圖片儲存</p>
+      <p class="text-[11px] ios-text-muted text-center">已自動隱藏剩餘堂數與到期日｜iPhone 可長按圖片儲存</p>
       <div class="flex gap-2">
-        <button onclick="closeModal('modal-card-export')" class="px-4 py-2.5 rounded-xl ed-subtle text-xs font-bold">關閉</button>
-        <button onclick="downloadExportedCard()" class="flex-1 py-2.5 rounded-xl ed-accent-bg text-xs font-bold">下載高清 PNG</button>
+        <button onclick="closeModal('modal-card-export')" class="px-4 py-2.5 rounded-full ios-subtle text-xs font-bold">關閉</button>
+        <button onclick="downloadExportedCard()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">下載高清 PNG</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：教練登入 -->
-  <div id="modal-login" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-xs space-y-3">
+  <div id="modal-login" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-xs space-y-3">
       <div>
-        <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">COACH ACCESS</div>
+        <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">COACH ACCESS</div>
         <h3 class="font-bold text-base">教練後台登入</h3>
       </div>
-      <input id="coach-passcode" type="password" onkeydown="if(event.key==='Enter') doCoachLogin()" placeholder="請輸入個人通行碼" class="ed-input w-full rounded-xl px-3 py-2 text-sm" />
-      <p class="text-[11px] ed-text-muted">本機將自動記住登入狀態，換人操作請按登出。</p>
+      <input id="coach-passcode" type="password" onkeydown="if(event.key==='Enter') doCoachLogin()" placeholder="請輸入個人通行碼" class="ios-input w-full rounded-xl px-3 py-2 text-sm" />
+      <p class="text-[11px] ios-text-muted">本機將自動記住登入狀態，換人操作請按登出。</p>
       <div class="flex gap-2">
-        <button onclick="closeModal('modal-login')" class="flex-1 py-2 rounded-xl ed-subtle text-xs font-bold">取消</button>
-        <button onclick="doCoachLogin()" class="flex-1 py-2 rounded-xl ed-accent-bg text-xs font-bold">登入</button>
+        <button onclick="closeModal('modal-login')" class="flex-1 py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
+        <button onclick="doCoachLogin()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">登入</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：同館跑班／連上（多選） -->
-  <div id="modal-makeup" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
+  <div id="modal-makeup" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
       <h3 id="makeup-modal-title" class="font-bold text-sm">批次加入同館跑班／連上學員</h3>
-      <input id="makeup-search" oninput="renderMakeupList()" type="text" placeholder="輸入姓名或班別搜尋（已勾選會保留）..." class="ed-input w-full rounded-xl px-3 py-2 text-xs" />
-      <select id="makeup-class-filter" onchange="renderMakeupList()" class="ed-input w-full rounded-xl px-3 py-2 text-xs"></select>
+      <input id="makeup-search" oninput="renderMakeupList()" type="text" placeholder="輸入姓名或班別搜尋（已勾選會保留）..." class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+      <select id="makeup-class-filter" onchange="renderMakeupList()" class="ios-input w-full rounded-xl px-3 py-2 text-xs"></select>
       <div id="makeup-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 pr-1"></div>
       <div class="flex gap-2 pt-1">
-        <button onclick="closeModal('modal-makeup')" class="px-4 py-2.5 rounded-xl ed-subtle text-xs font-bold">取消</button>
-        <button id="btn-confirm-makeup" onclick="confirmAddMakeups()" class="flex-1 py-2.5 rounded-xl ed-accent-bg text-xs font-bold">確認加入已選學員 (0 人)</button>
+        <button onclick="closeModal('modal-makeup')" class="px-4 py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
+        <button id="btn-confirm-makeup" onclick="confirmAddMakeups()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">確認加入已選學員 (0 人)</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：新增體驗生 -->
-  <div id="modal-trial" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-xs space-y-3">
+  <div id="modal-trial" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-xs space-y-3">
       <div>
-        <div class="font-sport text-[11px] uppercase tracking-[0.14em] ed-accent font-bold">NEW TRIAL</div>
+        <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">NEW TRIAL</div>
         <h3 class="font-bold text-sm">現場新增體驗生（限 1 次免費）</h3>
       </div>
-      <input id="trial-name" type="text" placeholder="學員姓名 *" class="ed-input w-full rounded-xl px-3 py-2 text-sm" />
-      <input id="trial-phone" type="tel" maxlength="12" placeholder="家長手機 *（09 開頭 10 碼）" class="ed-input w-full rounded-xl px-3 py-2 text-sm tabular-nums" />
+      <input id="trial-name" type="text" placeholder="學員姓名 *" class="ios-input w-full rounded-xl px-3 py-2 text-sm" />
+      <input id="trial-phone" type="tel" maxlength="12" placeholder="家長手機 *（09 開頭 10 碼）" class="ios-input w-full rounded-xl px-3 py-2 text-sm tabular-nums" />
       <div class="flex gap-2">
-        <button onclick="closeModal('modal-trial')" class="flex-1 py-2 rounded-xl ed-subtle text-xs font-bold">取消</button>
-        <button onclick="saveTrialStudent()" class="flex-1 py-2 rounded-xl ed-accent-bg text-xs font-bold">建檔並點名</button>
+        <button onclick="closeModal('modal-trial')" class="flex-1 py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
+        <button onclick="saveTrialStudent()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">建檔並點名</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：學員詳情 -->
-  <div id="modal-stu-detail" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-md space-y-3 max-h-[86vh] overflow-y-auto text-xs">
-      <div class="flex items-center justify-between border-b ed-border pb-2">
+  <div id="modal-stu-detail" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-md space-y-3 max-h-[86vh] overflow-y-auto text-xs">
+      <div class="flex items-center justify-between border-b ios-border pb-2">
         <h3 id="detail-stu-title" class="font-bold text-base"></h3>
-        <button onclick="closeModal('modal-stu-detail')" class="ed-text-muted font-bold text-sm px-1">✕</button>
+        <button onclick="closeModal('modal-stu-detail')" class="ios-text-muted font-bold text-sm px-1">✕</button>
       </div>
-      <div id="detail-stu-summary" class="grid grid-cols-2 gap-2 ed-subtle p-3 rounded-xl"></div>
-      <div class="p-3 rounded-xl ed-subtle space-y-2">
+      <div id="detail-stu-summary" class="grid grid-cols-2 gap-2 ios-subtle p-3 rounded-xl"></div>
+      <div class="p-3 rounded-xl ios-subtle space-y-2">
         <div class="flex items-center justify-between">
-          <h4 class="font-bold ed-accent">發放球員卡徽章（點選即切換）</h4>
-          <button onclick="saveDetailBadges()" class="ed-accent-bg px-2.5 py-1 rounded-lg font-bold text-[11px]">儲存徽章</button>
+          <h4 class="font-bold">發放球員卡徽章（點選即切換）</h4>
+          <button onclick="saveDetailBadges()" class="btn-primary px-3 py-1 rounded-full font-bold text-[11px]">儲存徽章</button>
         </div>
         <div id="detail-badge-picker" class="flex flex-wrap gap-1.5"></div>
       </div>
       <div>
-        <h4 class="font-bold ed-text-sub mb-1.5">購課方案與點名對帳</h4>
+        <h4 class="font-bold ios-text-sub mb-1.5">購課方案與點名對帳</h4>
         <div id="detail-stu-packages" class="space-y-2"></div>
       </div>
-      <button onclick="closeModal('modal-stu-detail')" class="w-full py-2.5 rounded-xl ed-subtle font-bold">關閉</button>
+      <button onclick="closeModal('modal-stu-detail')" class="w-full py-2.5 rounded-full ios-subtle font-bold">關閉</button>
     </div>
   </div>
 
   <!-- 彈窗：教練新增／編輯學員 -->
-  <div id="modal-coach-student" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-sm space-y-3 max-h-[88vh] overflow-y-auto text-xs">
+  <div id="modal-coach-student" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-3 max-h-[88vh] overflow-y-auto text-xs">
       <h3 id="modal-cstu-title" class="font-bold text-sm">新增學員</h3>
       <input type="hidden" id="cstu-id" />
       <input type="hidden" id="cstu-trialdate" />
       <input type="hidden" id="cstu-badges" />
       <input type="hidden" id="cstu-avatar-data" />
-      <div class="flex items-center gap-3 p-2.5 ed-subtle rounded-xl">
-        <div id="cstu-avatar-preview" class="w-14 h-14 rounded-2xl ed-card flex items-center justify-center overflow-hidden shrink-0"></div>
+      <div class="flex items-center gap-3 p-2.5 ios-subtle rounded-xl">
+        <div id="cstu-avatar-preview" class="w-14 h-14 rounded-2xl ios-card flex items-center justify-center overflow-hidden shrink-0"></div>
         <div class="space-y-1 flex-1">
-          <label class="inline-block ed-accent-bg px-3 py-1.5 rounded-lg font-bold cursor-pointer">
+          <label class="inline-block btn-primary px-3 py-1.5 rounded-full font-bold cursor-pointer">
             拍攝／選擇頭像
             <input type="file" accept="image/*" class="hidden" onchange="handleAvatarFile(this, 'cstu-avatar-data', 'cstu-avatar-preview', 'coach')" />
           </label>
-          <button type="button" onclick="clearAvatarPreview('cstu-avatar-data', 'cstu-avatar-preview', 'coach')" class="ml-1.5 ed-text-muted underline">清除</button>
-          <p class="text-[11px] ed-text-muted">未更動時自動保留最新頭像</p>
+          <button type="button" onclick="clearAvatarPreview('cstu-avatar-data', 'cstu-avatar-preview', 'coach')" class="ml-1.5 ios-text-muted underline">清除</button>
+          <p class="text-[11px] ios-text-muted">未更動時自動保留最新頭像</p>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <input id="cstu-name" type="text" placeholder="學員姓名 *" class="ed-input rounded-xl px-3 py-2" />
-        <input id="cstu-phone" type="tel" maxlength="12" placeholder="家長手機 *(09開頭)" class="ed-input rounded-xl px-3 py-2 tabular-nums" />
+        <input id="cstu-name" type="text" placeholder="學員姓名 *" class="ios-input rounded-xl px-3 py-2" />
+        <input id="cstu-phone" type="tel" maxlength="12" placeholder="家長手機 *(09開頭)" class="ios-input rounded-xl px-3 py-2 tabular-nums" />
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <select id="cstu-status" class="ed-input rounded-xl px-2 py-2">
+        <select id="cstu-status" class="ios-input rounded-xl px-2 py-2">
           <option value="正式">正式</option>
           <option value="體驗">體驗</option>
           <option value="暫停">暫停</option>
         </select>
-        <select id="cstu-plan" class="ed-input rounded-xl px-2 py-2">
+        <select id="cstu-plan" class="ios-input rounded-xl px-2 py-2">
           <option value="堂數制">堂數制</option>
           <option value="月費吃到飽">月費吃到飽</option>
           <option value="體驗">體驗</option>
         </select>
-        <input id="cstu-bday" type="tel" maxlength="4" placeholder="生日4碼" class="ed-input rounded-xl px-2 py-2 tabular-nums" />
+        <input id="cstu-bday" type="tel" maxlength="4" placeholder="生日4碼" class="ios-input rounded-xl px-2 py-2 tabular-nums" />
       </div>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="font-bold ed-text-sub">常駐球館與班別（可複選）</span>
-          <select id="cstu-venue" onchange="renderCoachStuClasses()" class="ed-input rounded-lg px-2 py-1 font-bold">
+          <span class="font-bold ios-text-sub">常駐球館與班別（可複選）</span>
+          <select id="cstu-venue" onchange="renderCoachStuClasses()" class="ios-input rounded-lg px-2 py-1 font-bold">
             <option value="埤頭館">埤頭館</option>
             <option value="員林館">員林館</option>
           </select>
         </div>
-        <div id="cstu-class-list" class="max-h-36 overflow-y-auto ed-subtle rounded-xl p-2 space-y-1"></div>
-        <p class="text-[10px] ed-text-muted">列表精簡顯示前 2 堂，其餘於詳情檢視</p>
+        <div id="cstu-class-list" class="max-h-36 overflow-y-auto ios-subtle rounded-xl p-2 space-y-1"></div>
+        <p class="text-[10px] ios-text-muted">列表精簡顯示前 2 堂，其餘於詳情檢視</p>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <input id="cstu-squad" type="text" placeholder="梯隊（如 U10梯隊）" class="ed-input rounded-xl px-3 py-2" />
-        <input id="cstu-number" type="text" placeholder="背號（如 10）" class="ed-input rounded-xl px-3 py-2 tabular-nums" />
+        <input id="cstu-squad" type="text" placeholder="梯隊（如 U10梯隊）" class="ios-input rounded-xl px-3 py-2" />
+        <input id="cstu-number" type="text" placeholder="背號（如 10）" class="ios-input rounded-xl px-3 py-2 tabular-nums" />
       </div>
-      <input id="cstu-note" type="text" placeholder="備註（選填）" class="ed-input w-full rounded-xl px-3 py-2" />
+      <input id="cstu-note" type="text" placeholder="備註（選填）" class="ios-input w-full rounded-xl px-3 py-2" />
       <div class="flex gap-2">
-        <button onclick="closeModal('modal-coach-student')" class="flex-1 py-2.5 rounded-xl ed-subtle font-bold">取消</button>
-        <button onclick="submitCoachStudent()" class="flex-1 py-2.5 rounded-xl ed-accent-bg font-bold">儲存資料</button>
+        <button onclick="closeModal('modal-coach-student')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
+        <button onclick="submitCoachStudent()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">儲存資料</button>
       </div>
     </div>
   </div>
 
   <!-- 彈窗：家長編輯學員 -->
-  <div id="modal-parent-edit" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 backdrop-blur-[2px]">
-    <div class="ed-card rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs">
+  <div id="modal-parent-edit" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs">
       <h3 class="font-bold text-sm">編輯學員資料與大頭照</h3>
       <input type="hidden" id="pedit-avatar-data" />
-      <div class="flex items-center gap-3 p-2.5 ed-subtle rounded-xl">
-        <div id="pedit-avatar-preview" class="w-16 h-16 rounded-2xl ed-card flex items-center justify-center overflow-hidden shrink-0"></div>
+      <div class="flex items-center gap-3 p-2.5 ios-subtle rounded-xl">
+        <div id="pedit-avatar-preview" class="w-16 h-16 rounded-2xl ios-card flex items-center justify-center overflow-hidden shrink-0"></div>
         <div class="space-y-1 flex-1">
-          <label class="inline-block ed-accent-bg px-3 py-1.5 rounded-lg font-bold cursor-pointer">
+          <label class="inline-block btn-primary px-3 py-1.5 rounded-full font-bold cursor-pointer">
             上傳／更換照片
             <input type="file" accept="image/*" class="hidden" onchange="handleAvatarFile(this, 'pedit-avatar-data', 'pedit-avatar-preview', 'parent')" />
           </label>
-          <button type="button" onclick="clearAvatarPreview('pedit-avatar-data', 'pedit-avatar-preview', 'parent')" class="ml-1.5 ed-text-muted underline">移除</button>
-          <p class="text-[11px] ed-text-muted">照片僅限您與俱樂部教練可見</p>
+          <button type="button" onclick="clearAvatarPreview('pedit-avatar-data', 'pedit-avatar-preview', 'parent')" class="ml-1.5 ios-text-muted underline">移除</button>
+          <p class="text-[11px] ios-text-muted">照片僅限您與俱樂部教練可見</p>
         </div>
       </div>
       <div>
-        <label class="block ed-text-muted mb-1">學員姓名</label>
-        <input id="pedit-name" type="text" class="ed-input w-full rounded-xl px-3 py-2 text-sm" />
+        <label class="block ios-text-muted mb-1">學員姓名</label>
+        <input id="pedit-name" type="text" class="ios-input w-full rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="block ed-text-muted mb-1">給教練的備註（例：緊急聯絡人、過敏提醒）</label>
-        <input id="pedit-note" type="text" class="ed-input w-full rounded-xl px-3 py-2 text-sm" />
+        <label class="block ios-text-muted mb-1">給教練的備註（例：緊急聯絡人、過敏提醒）</label>
+        <input id="pedit-note" type="text" class="ios-input w-full rounded-xl px-3 py-2 text-sm" />
       </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="closeModal('modal-parent-edit')" class="flex-1 py-2.5 rounded-xl ed-subtle font-bold">取消</button>
-        <button onclick="submitParentEdit()" class="flex-1 py-2.5 rounded-xl ed-accent-bg font-bold">儲存變更</button>
+        <button onclick="closeModal('modal-parent-edit')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
+        <button onclick="submitParentEdit()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">儲存變更</button>
       </div>
     </div>
   </div>
@@ -1142,8 +1051,8 @@
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
   const API_URL = 'https://script.google.com/macros/s/AKfycbzPAMvW_U5I_VQJk_76aktGdfkvuatWDQSAhfhvJvv-NZtmTgGrtgZGNirC0-8gw-Ba/exec';
-  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v46';
-  const THEME_KEY = 'pyfc_theme_v46';
+  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v47';
+  const THEME_KEY = 'pyfc_theme_v47';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
   const LAST_VIEW_KEY = 'pyfc_last_view';
 
@@ -1178,7 +1087,7 @@
   let avatarMap = {};
   let coachPasscode = '';
   let activeCoachName = '';
-  let activeCoachTab = 'dash'; // 預設進入「工作台總覽」
+  let activeCoachTab = 'dash';
   let dashVenue = '埤頭館';
 
   let makeupSelected = [];
@@ -1201,7 +1110,7 @@
   const closeModal = (id) => document.getElementById(id).classList.add('hidden');
   const isDesktop = () => window.innerWidth >= 1024;
 
-  /* ==================== Toast 與精簡 HOME ● AWAY 開關 ==================== */
+  /* ==================== Toast 與主題開關 ==================== */
   function showToast(msg, duration = 2600) {
     const el = document.getElementById('toast-box');
     el.textContent = msg;
@@ -1224,20 +1133,16 @@
       hTxt.textContent = window.innerWidth < 640 ? 'AWAY' : 'HOME';
       hTxt.style.opacity = window.innerWidth < 640 ? '1' : '0.45';
       aTxt.style.opacity = '1';
-      hTxt.style.color = window.innerWidth < 640 ? 'var(--accent-text)' : 'var(--text-muted)';
-      aTxt.style.color = 'var(--accent-text)';
     } else {
       hTxt.textContent = 'HOME';
       hTxt.style.opacity = '1';
       aTxt.style.opacity = '0.45';
-      hTxt.style.color = 'var(--accent-text)';
-      aTxt.style.color = 'var(--text-muted)';
     }
   }
 
   function toggleTheme() {
     applyTheme(currentTheme === 'home' ? 'away' : 'home');
-    showToast(currentTheme === 'away' ? '已切換：客場・科幻黑主題' : '已切換：主場・海天藍主題', 1600);
+    showToast(currentTheme === 'away' ? '已切換深色模式 (AWAY)' : '已切換淺色模式 (HOME)', 1600);
   }
 
   window.addEventListener('resize', () => {
@@ -1368,11 +1273,11 @@
   }
 
   function defaultLogoImg(cls = 'w-3/4 h-3/4') {
-    return `<img src="logo.png" alt="PYFC" onerror="this.outerHTML='<span class=\\'font-sport font-extrabold text-xs ed-accent\\'>PYFC</span>'" class="${cls} object-contain" />`;
+    return `<img src="logo.png" alt="PYFC" onerror="this.outerHTML='<span class=\\'font-sport font-extrabold text-xs\\'>PYFC</span>'" class="${cls} object-contain" />`;
   }
   function avatarHtml(url, sizeCls = 'w-10 h-10') {
     const clean = String(url || '').trim();
-    return `<div class="${sizeCls} rounded-full ed-subtle overflow-hidden flex items-center justify-center shrink-0">
+    return `<div class="${sizeCls} rounded-full ios-subtle overflow-hidden flex items-center justify-center shrink-0">
       ${clean ? `<img src="${clean}" class="w-full h-full object-cover" />` : defaultLogoImg('w-3/4 h-3/4 opacity-85')}
     </div>`;
   }
@@ -1506,21 +1411,21 @@
       const text = String(h['內文或社群連結'] || '').trim();
       const isUrl = text.startsWith('http://') || text.startsWith('https://');
       const contentHtml = isUrl
-        ? `<a href="${text}" target="_blank" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1.5 rounded-lg ed-accent-bg text-xs font-bold">前往觀看 ↗</a>`
-        : `<p class="text-xs ed-text-sub break-all leading-relaxed mt-1">${text}</p>`;
+        ? `<a href="${text}" target="_blank" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full btn-primary text-xs font-bold">前往觀看 ↗</a>`
+        : `<p class="text-xs ios-text-sub break-all leading-relaxed mt-1">${text}</p>`;
       return `
         <div class="py-3 first:pt-0 last:pb-0">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-[10px] px-2 py-0.5 rounded ed-accent-soft font-bold shrink-0">${h['類型']}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ios-subtle font-bold shrink-0">${h['類型']}</span>
               <span class="font-bold text-sm truncate">${h['標題']}</span>
             </div>
-            <span class="font-sport text-xs ed-text-muted shrink-0 tabular-nums">${h['發布日期'] || ''}</span>
+            <span class="font-sport text-xs ios-text-muted shrink-0 tabular-nums">${h['發布日期'] || ''}</span>
           </div>
           ${contentHtml}
         </div>
       `;
-    }).join('') || '<p class="text-xs ed-text-muted py-2">目前尚無公告</p>';
+    }).join('') || '<p class="text-xs ios-text-muted py-2">目前尚無公告</p>';
 
     switchHomeSchedule(homeScheduleVenue);
 
@@ -1528,19 +1433,19 @@
       <div class="space-y-2">
         <div class="flex items-baseline justify-between">
           <span class="font-bold text-sm">埤頭館</span>
-          <span class="font-sport text-[11px] uppercase tracking-wider ed-accent font-bold">PITOU</span>
+          <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PITOU</span>
         </div>
-        <div class="text-xs ed-text-sub leading-relaxed">${publicData.venues.pitou}</div>
-        <iframe class="w-full h-36 rounded-xl border ed-border" loading="lazy"
+        <div class="text-xs ios-text-sub leading-relaxed">${publicData.venues.pitou}</div>
+        <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy"
           src="https://maps.google.com/maps?q=平原足球埤頭館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
       <div class="space-y-2">
         <div class="flex items-baseline justify-between">
           <span class="font-bold text-sm">員林館</span>
-          <span class="font-sport text-[11px] uppercase tracking-wider ed-accent font-bold">YUANLIN</span>
+          <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">YUANLIN</span>
         </div>
-        <div class="text-xs ed-text-sub leading-relaxed">${publicData.venues.yuanlin}</div>
-        <iframe class="w-full h-36 rounded-xl border ed-border" loading="lazy"
+        <div class="text-xs ios-text-sub leading-relaxed">${publicData.venues.yuanlin}</div>
+        <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy"
           src="https://maps.google.com/maps?q=平原足球員林館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
     `;
@@ -1550,19 +1455,18 @@
     homeScheduleVenue = venue;
     document.querySelectorAll('.home-sch-btn').forEach(b => {
       const act = b.dataset.v === venue;
-      b.className = `home-sch-btn px-3 py-1 rounded-md transition ${act ? 'ed-accent-bg' : 'ed-text-sub'}`;
+      b.className = `home-sch-btn px-3 py-1 rounded-full transition ${act ? 'btn-primary' : 'ios-text-sub'}`;
     });
     const list = (publicData?.classes || []).filter(c => c['球館'] === venue);
     document.getElementById('home-schedule-list').innerHTML = list.map(c => `
       <div class="py-2.5 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <span class="inline-block w-9 font-bold ed-accent">${c['星期']}</span>
-          <span class="font-bold">${c['班別名稱']}</span>
-          ${c['適合學員'] ? `<span class="text-[11px] ed-text-muted ml-1.5 hidden sm:inline">${c['適合學員']}</span>` : ''}
+          <span class="inline-block w-9 font-bold">${c['星期']}</span>
+          <span class="font-semibold ios-text-sub">${c['班別名稱']}</span>
         </div>
-        <span class="font-sport text-sm ed-text-sub font-bold shrink-0 tabular-nums">${c['時段']}</span>
+        <span class="font-sport text-sm font-bold shrink-0 tabular-nums">${c['時段']}</span>
       </div>
-    `).join('') || '<p class="ed-text-muted py-3">尚無排課資料</p>';
+    `).join('') || '<p class="ios-text-muted py-3">尚無排課資料</p>';
   }
 
   function renderSquads() {
@@ -1578,30 +1482,27 @@
       const members = sortByNumberAndName(groups[g], m => m.number, m => m.name);
       return `
         <div class="space-y-3">
-          <div class="flex items-baseline justify-between border-b ed-border pb-2">
-            <h3 class="font-sport text-2xl font-extrabold ed-accent tracking-wide">${g}</h3>
-            <span class="font-sport text-xs ed-text-muted font-bold tabular-nums">${members.length} PLAYERS</span>
+          <div class="flex items-baseline justify-between border-b ios-border pb-2">
+            <h3 class="font-sport text-2xl font-extrabold tracking-wide">${g}</h3>
+            <span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${members.length} PLAYERS</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             ${members.map(m => `
-              <div class="ed-card rounded-2xl p-4 relative overflow-hidden flex flex-col justify-between min-h-[124px]">
-                <div class="font-sport italic font-extrabold text-6xl absolute -right-1 -top-2 select-none pointer-events-none leading-none" style="color:var(--watermark-num)">${m.number || ''}</div>
-                <div class="flex items-center justify-between relative z-10">
-                  <span class="font-sport text-2xl font-extrabold ed-accent leading-none">#${m.number || '-'}</span>
-                  <div class="w-7 h-7 rounded-full bg-white border ed-border flex items-center justify-center overflow-hidden">
-                    ${defaultLogoImg('w-5 h-5')}
-                  </div>
+              <div class="bg-black text-white rounded-2xl p-4 border border-white/10 flex flex-col justify-between min-h-[120px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-sport italic text-3xl font-extrabold leading-none">#${m.number || '-'}</span>
+                  <img src="logo-white.png" alt="" onerror="this.style.display='none'" class="logo-screen w-7 h-7 object-contain opacity-65" />
                 </div>
-                <div class="relative z-10 pt-5">
+                <div class="pt-4">
                   <div class="font-black text-base tracking-tight">${m.name}</div>
-                  <div class="text-[11px] ed-text-muted mt-0.5">${m.venue}</div>
+                  <div class="text-[11px] text-neutral-400 mt-0.5">${m.venue}</div>
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
       `;
-    }).join('') || '<p class="text-sm ed-text-muted">尚無梯隊名單</p>';
+    }).join('') || '<p class="text-sm ios-text-muted">尚無梯隊名單</p>';
   }
 
   /* ==================== 購課方案對帳產生器 ==================== */
@@ -1609,21 +1510,21 @@
     let html = '';
     if (student.pendingPayments && student.pendingPayments.length > 0) {
       html += student.pendingPayments.map(p => `
-        <div class="p-3 rounded-xl tag-warn border border-amber-500/20 flex items-center justify-between gap-2">
+        <div class="p-3 rounded-xl tag-warn flex items-center justify-between gap-2">
           <div>
             <div class="font-bold">待核帳：${p.plan}</div>
             <div class="text-[11px] opacity-85">${p.date} 回報・$${p.amount}・${p.note}</div>
           </div>
-          <span class="px-2 py-0.5 rounded-md bg-amber-500/20 font-bold text-[11px] shrink-0">核對中</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-500/20 font-bold text-[11px] shrink-0">核對中</span>
         </div>
       `).join('');
     }
     if (student.overdraftUsages && student.overdraftUsages.length > 0) {
       html += `
-        <div class="p-3 rounded-xl tag-danger border border-rose-500/20 space-y-1.5">
+        <div class="p-3 rounded-xl tag-danger space-y-1.5">
           <div class="font-bold">待抵扣欠堂（共 ${student.overdraftUsages.reduce((s, u) => s + u.deduct, 0)} 堂）</div>
           ${student.overdraftUsages.map((u, i) => `
-            <div class="flex justify-between text-[11px] ed-card px-2.5 py-1.5 rounded-lg">
+            <div class="flex justify-between text-[11px] ios-card px-2.5 py-1.5 rounded-lg">
               <span>#${i + 1}・${u.date}｜${u.className}${u.isMakeup ? ' (跑班)' : ''}</span>
               <span class="font-sport font-bold text-rose-500">-${u.deduct}</span>
             </div>
@@ -1635,40 +1536,40 @@
       html += student.coursePackages.map(pkg => {
         const isActive = pkg.status === '使用中';
         const isUpcoming = pkg.status === '尚未開始';
-        const statusCls = isActive ? 'tag-ok' : (isUpcoming ? 'ed-accent-soft' : (pkg.status === '已過期' ? 'tag-danger' : 'tag-neutral'));
+        const statusCls = isActive ? 'tag-ok' : (isUpcoming ? 'tag-neutral' : (pkg.status === '已過期' ? 'tag-danger' : 'tag-neutral'));
         const usedCount = pkg.kind === 'session' ? (pkg.total - pkg.remain) : pkg.usages.length;
         const subInfo = pkg.kind === 'session'
-          ? `已上 <b class="tabular-nums">${usedCount}</b> 堂 ／ 共 ${pkg.total} 堂（<b class="ed-accent tabular-nums">剩 ${pkg.remain} 堂</b>）`
+          ? `已上 <b class="tabular-nums">${usedCount}</b> 堂 ／ 共 ${pkg.total} 堂（<b class="tabular-nums">剩 ${pkg.remain} 堂</b>）`
           : (isUpcoming ? `已預繳完成，將於 <b>${pkg.monthStart}</b> 啟用` : `該月已上 <b class="tabular-nums">${usedCount}</b> 堂（包月吃到飽）`);
         const pct = pkg.kind === 'session' && pkg.total > 0 ? Math.min(100, Math.round((usedCount / pkg.total) * 100)) : 100;
 
         const usagesHtml = pkg.usages.length > 0
           ? pkg.usages.map((u, idx) => `
-              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg ed-card border ed-border">
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg ios-card border ios-border">
                 <span class="font-medium">
-                  <span class="font-sport inline-block w-6 font-bold ed-accent">#${idx + 1}</span>
+                  <span class="font-sport inline-block w-6 font-bold">#${idx + 1}</span>
                   <span class="tabular-nums">${u.date}</span>｜${u.className}${u.isMakeup ? ' <span class="text-[10px] tag-warn px-1 rounded">跑班</span>' : ''}
                 </span>
-                <span class="text-[11px] ed-text-muted shrink-0">${u.coach}</span>
+                <span class="text-[11px] ios-text-muted shrink-0">${u.coach}</span>
               </div>
             `).join('')
-          : '<p class="text-[11px] ed-text-muted py-1">此方案尚未開始扣堂</p>';
+          : '<p class="text-[11px] ios-text-muted py-1">此方案尚未開始扣堂</p>';
 
         return `
-          <div class="rounded-xl p-3 space-y-2 ed-subtle" style="${isActive ? 'border-left:3px solid var(--accent)' : ''}">
+          <div class="rounded-xl p-3 space-y-2 ios-subtle">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="font-bold text-sm">${pkg.plan}</div>
-                <div class="text-[11px] ed-text-muted tabular-nums">購於 ${pkg.date}・效期至 ${pkg.expiry}${pkg.amount > 0 ? '・$' + pkg.amount : ''}</div>
+                <div class="text-[11px] ios-text-muted tabular-nums">購於 ${pkg.date}・效期至 ${pkg.expiry}${pkg.amount > 0 ? '・$' + pkg.amount : ''}</div>
               </div>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${statusCls}">${pkg.status}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusCls}">${pkg.status}</span>
             </div>
             <div class="space-y-1.5">
-              <div class="text-xs ed-text-sub">${subInfo}</div>
+              <div class="text-xs ios-text-sub">${subInfo}</div>
               ${pkg.kind === 'session' ? `<div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border-line)"><div class="h-full rounded-full" style="width:${pct}%;background:var(--accent)"></div></div>` : ''}
             </div>
             <details ${isActive ? 'open' : ''} class="pt-1">
-              <summary class="cursor-pointer text-[11px] font-bold ed-accent select-none">查看對應點名紀錄（${pkg.usages.length} 筆）</summary>
+              <summary class="cursor-pointer text-[11px] font-bold ios-link select-none">查看對應點名紀錄（${pkg.usages.length} 筆）</summary>
               <div class="mt-2 space-y-1">${usagesHtml}</div>
             </details>
           </div>
@@ -1677,11 +1578,11 @@
     }
     if (student.otherZeroUsages && student.otherZeroUsages.length > 0) {
       html += `
-        <details class="rounded-xl ed-subtle p-3">
-          <summary class="cursor-pointer font-bold ed-text-sub text-xs">體驗／不扣堂紀錄（${student.otherZeroUsages.length} 筆）</summary>
+        <details class="rounded-xl ios-subtle p-3">
+          <summary class="cursor-pointer font-bold ios-text-sub text-xs">體驗／不扣堂紀錄（${student.otherZeroUsages.length} 筆）</summary>
           <div class="mt-2 space-y-1">
             ${student.otherZeroUsages.map(u => `
-              <div class="flex justify-between py-1 text-[11px] ed-text-sub border-b ed-border">
+              <div class="flex justify-between py-1 text-[11px] ios-text-sub border-b ios-border">
                 <span>${u.date}｜${u.className}</span><span>${u.coach}</span>
               </div>
             `).join('')}
@@ -1689,10 +1590,10 @@
         </details>
       `;
     }
-    return html || '<p class="ed-text-muted text-center py-3">尚無購課或上課紀錄</p>';
+    return html || '<p class="ios-text-muted text-center py-3">尚無購課或上課紀錄</p>';
   }
 
-  /* ==================== 原生 Canvas 高清 IG 分享卡（4:5 / 9:16 × 主場藍 / 客場黑） ==================== */
+  /* ==================== 原生 Canvas 高清 IG 分享卡 ==================== */
   function drawRoundRect(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -2034,11 +1935,11 @@
   async function refreshExportPreview() {
     document.querySelectorAll('.export-fmt-btn').forEach(b => {
       const act = b.dataset.fmt === exportFormat;
-      b.className = `export-fmt-btn py-2 rounded-xl transition ${act ? 'ed-accent-bg' : 'ed-subtle ed-text-sub'}`;
+      b.className = `export-fmt-btn py-2 rounded-full transition ${act ? 'btn-primary' : 'ios-subtle ios-text-sub'}`;
     });
     document.querySelectorAll('.export-sty-btn').forEach(b => {
       const act = b.dataset.sty === exportStyle;
-      b.className = `export-sty-btn py-1.5 rounded-xl transition ${act ? 'ed-accent-bg' : 'ed-subtle ed-text-sub'}`;
+      b.className = `export-sty-btn py-1.5 rounded-full transition ${act ? 'btn-primary' : 'ios-subtle ios-text-sub'}`;
     });
     const c = parentData.children[activeChildIdx];
     exportDataUrl = await renderShareCardImage(c, exportFormat, exportStyle);
@@ -2063,7 +1964,7 @@
     document.getElementById('parent-sub-transfer').classList.toggle('hidden', tab !== 'transfer');
     document.querySelectorAll('.parent-sub-tab').forEach(btn => {
       const act = btn.dataset.ptab === tab;
-      btn.className = `parent-sub-tab py-2.5 rounded-xl transition ${act ? 'ed-accent-bg' : 'ed-text-sub'}`;
+      btn.className = `parent-sub-tab py-2.5 rounded-full transition ${act ? 'bg-white text-black' : 'bg-white/10 text-neutral-300 hover:bg-white/15'}`;
     });
   }
 
@@ -2149,7 +2050,7 @@
 
   function renderParentCard() {
     document.getElementById('sibling-tabs').innerHTML = parentData.children.map((c, idx) => `
-      <button onclick="activeChildIdx=${idx};renderParentCard()" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${idx === activeChildIdx ? 'ed-accent-bg' : 'ed-card ed-text-sub'}">${c['姓名']}</button>
+      <button onclick="activeChildIdx=${idx};renderParentCard()" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${idx === activeChildIdx ? 'btn-primary' : 'ios-card ios-text-sub'}">${c['姓名']}</button>
     `).join('');
 
     const c = parentData.children[activeChildIdx];
@@ -2161,7 +2062,7 @@
     const avUrl = String(c['頭像連結'] || '').trim();
     avEl.innerHTML = avUrl
       ? `<img src="${avUrl}" class="w-full h-full object-cover" />`
-      : defaultLogoImg('w-12 h-12');
+      : defaultLogoImg('w-10 h-10 bg-white rounded-full p-1');
 
     const badge = document.getElementById('card-squad-badge');
     if (c['梯隊']) { badge.textContent = c['梯隊']; badge.classList.remove('hidden'); }
@@ -2179,9 +2080,9 @@
     }
 
     document.getElementById('card-stats').innerHTML = `
-      <div class="px-2"><div class="text-[11px] ed-text-muted">${mainMetric.label}</div><div class="font-sport text-2xl font-extrabold ed-accent mt-0.5">${mainMetric.val}</div></div>
-      <div class="px-2"><div class="text-[11px] ed-text-muted">累積訓練</div><div class="font-sport text-2xl font-extrabold mt-0.5">${c.totalAttCount} 堂</div></div>
-      <div class="px-2"><div class="text-[11px] ed-text-muted">本月出席</div><div class="font-sport text-2xl font-extrabold mt-0.5">${c.monthAttCount} 堂</div></div>
+      <div class="px-2"><div class="text-[11px] text-neutral-400">${mainMetric.label}</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${mainMetric.val}</div></div>
+      <div class="px-2"><div class="text-[11px] text-neutral-400">累積訓練</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${c.totalAttCount} 堂</div></div>
+      <div class="px-2"><div class="text-[11px] text-neutral-400">本月出席</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${c.monthAttCount} 堂</div></div>
     `;
 
     const allBadges = getStudentAllBadges(c);
@@ -2189,7 +2090,7 @@
     if (allBadges.length > 0) {
       bWrap.classList.remove('hidden');
       document.getElementById('card-badges').innerHTML = allBadges.map(b =>
-        `<span class="px-2.5 py-1 rounded-full ed-subtle text-[11px] font-bold">${b}</span>`
+        `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-bold">${b}</span>`
       ).join('');
     } else bWrap.classList.add('hidden');
 
@@ -2262,9 +2163,7 @@
       const ym = document.getElementById('transfer-month').value || defaultMonthlyTargetYM();
       planName = `${p.name} (${ym})`;
       expiryStr = getMonthEndStr(ym);
-    } else {
-      expiryStr = addMonthsLocal(p.months);
-    }
+    } else expiryStr = addMonthsLocal(p.months);
 
     const res = await apiPost({
       action: 'parentReportTransfer',
@@ -2284,7 +2183,7 @@
     }
   }
 
-  /* ==================== 教練工作台主控與「工作台總覽」 ==================== */
+  /* ==================== 教練工作台主控 ==================== */
   function syncPublicSquadsFromAdmin() {
     if (!adminData || !Array.isArray(adminData.students)) return;
     try { localStorage.removeItem(PUBLIC_CACHE_KEY); } catch (_) {}
@@ -2347,7 +2246,6 @@
     document.getElementById('bnav-btn-reconcile').classList.toggle('hidden', !isHead);
     document.getElementById('coach-bottom-grid').className = `grid ${isHead ? 'grid-cols-6' : 'grid-cols-5'} gap-0.5 max-w-lg mx-auto text-[10px] font-bold`;
 
-    // 預設先顯示「工作台總覽」
     activeCoachTab = 'dash';
     applyAdminData(res.data.adminData, true);
     switchView('coach');
@@ -2373,10 +2271,7 @@
 
   async function forceFullSync() {
     const res = await apiPost({ action: 'getAdminData', passcode: coachPasscode, includeAvatars: true });
-    if (res.ok) {
-      applyAdminData(res.data, false);
-      showToast('已同步最新資料與頭像');
-    }
+    if (res.ok) { applyAdminData(res.data, false); showToast('已同步最新資料與頭像'); }
   }
 
   function logoutCoach() {
@@ -2394,12 +2289,12 @@
     document.querySelectorAll('.coach-side-btn').forEach(btn => {
       const active = btn.dataset.tab === tab;
       const isHiddenRec = btn.id === 'side-btn-reconcile' && adminData?.role !== 'head';
-      btn.className = `coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition ${active ? 'ed-accent-soft ed-accent font-bold' : 'ed-text-sub hover:opacity-80'} ${isHiddenRec ? 'hidden' : ''}`;
+      btn.className = `coach-side-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-3 text-left transition ${active ? 'ios-subtle font-bold' : 'ios-text-sub hover:opacity-80'} ${isHiddenRec ? 'hidden' : ''}`;
     });
     document.querySelectorAll('.coach-bnav').forEach(btn => {
       const active = btn.dataset.tab === tab;
       const isHiddenRec = btn.id === 'bnav-btn-reconcile' && adminData?.role !== 'head';
-      btn.className = `coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5 transition ${active ? 'ed-accent-soft' : 'ed-text-muted'} ${isHiddenRec ? 'hidden' : ''}`;
+      btn.className = `coach-bnav py-1.5 rounded-xl flex flex-col items-center gap-0.5 transition ${active ? 'font-extrabold' : 'ios-text-muted'} ${isHiddenRec ? 'hidden' : ''}`;
     });
     if (tab === 'dash') renderDashboard();
     if (tab === 'students') renderStudentsTab();
@@ -2408,10 +2303,7 @@
   }
 
   /* ==================== 工作台總覽渲染 ==================== */
-  function setDashVenue(v) {
-    dashVenue = v;
-    renderDashboard();
-  }
+  function setDashVenue(v) { dashVenue = v; renderDashboard(); }
 
   function jumpToAttSlot(venue, slot) {
     document.getElementById('att-date').value = todayStr();
@@ -2435,10 +2327,9 @@
     const todayZh = getWeekdayZh(today);
     document.getElementById('dash-today-label').textContent = `${today} ${todayZh}`;
 
-    // 1. 當日課表快切卡片
     document.querySelectorAll('.dash-vbtn').forEach(b => {
       const act = b.dataset.v === dashVenue;
-      b.className = `dash-vbtn px-2.5 py-1 rounded-md transition ${act ? 'ed-accent-bg' : 'ed-text-sub'}`;
+      b.className = `dash-vbtn px-2.5 py-0.5 rounded-full transition ${act ? 'btn-primary' : 'ios-text-sub'}`;
     });
 
     const todayVenueClasses = adminData.classes
@@ -2456,99 +2347,96 @@
       const doneCnt = todayAttAll.filter(a => a['實際球館'] === dashVenue && a['實際班別'] === slot).length;
       const safeSlot = slot.replace(/'/g, "\\'");
       return `
-        <button onclick="jumpToAttSlot('${dashVenue}','${safeSlot}')" class="p-3 rounded-xl ed-subtle hover:opacity-85 text-left transition flex flex-col justify-between gap-1.5">
+        <button onclick="jumpToAttSlot('${dashVenue}','${safeSlot}')" class="p-3 rounded-xl ios-subtle hover:opacity-80 text-left transition flex flex-col justify-between gap-1.5">
           <div>
             <div class="font-sport text-xl font-extrabold leading-none tabular-nums">${startTime}</div>
             <div class="text-xs font-bold mt-1 truncate">${c['班別名稱']}</div>
           </div>
-          <span class="inline-block w-fit text-[10px] px-1.5 py-0.5 rounded font-bold ${doneCnt > 0 ? 'tag-ok' : 'ed-accent-soft'}">${doneCnt > 0 ? `已點 ${doneCnt} 人` : '前往點名'}</span>
+          <span class="inline-block w-fit text-[10px] px-2 py-0.5 rounded-full font-bold ${doneCnt > 0 ? 'tag-ok' : 'ios-card'}">${doneCnt > 0 ? `已點 ${doneCnt} 人` : '前往點名'}</span>
         </button>
       `;
-    }).join('') || `<p class="col-span-full text-xs ed-text-muted py-4 text-center">${dashVenue} ${todayZh}無常態開課，點右上「進入點名」可補點其他班</p>`;
+    }).join('') || `<p class="col-span-full text-xs ios-text-muted py-4 text-center">${dashVenue} ${todayZh}無常態開課</p>`;
 
-    // 2. 代表梯隊快覽
+    const todaySessions = new Set(todayAttAll.map(a => `${a['實際球館']}_${a['實際班別']}`)).size;
+    const renewalCnt = adminData.students.filter(s => s.needsRenewal).length;
+    document.getElementById('dash-summary-metrics').innerHTML = `
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted">已點場次</div>
+        <div class="font-sport text-2xl font-extrabold mt-0.5">${todaySessions}</div>
+      </div>
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted">出席人次</div>
+        <div class="font-sport text-2xl font-extrabold mt-0.5">${todayAttAll.length}</div>
+      </div>
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted">待續費</div>
+        <div class="font-sport text-2xl font-extrabold mt-0.5 ${renewalCnt > 0 ? 'text-amber-500' : ''}">${renewalCnt}</div>
+      </div>
+    `;
+
     const squadMembers = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
-    const sortedPreview = sortByNumberAndName(squadMembers, s => s['背號'], s => s['姓名']).slice(0, 3);
+    const sortedPreview = sortByNumberAndName(squadMembers, s => s['背號'], s => s['姓名']).slice(0, 4);
     document.getElementById('dash-squads-preview').innerHTML = sortedPreview.map(s => `
-      <button onclick="switchCoachTab('squads')" class="p-2.5 rounded-xl ed-subtle text-center hover:opacity-85 transition space-y-1">
-        <div class="font-sport text-2xl font-extrabold ed-accent leading-none">#${s['背號'] || '-'}</div>
+      <button onclick="switchCoachTab('squads')" class="p-2 rounded-xl ios-subtle text-center hover:opacity-80 transition space-y-1">
+        <div class="w-9 h-9 mx-auto rounded-lg bg-black text-white font-sport text-base font-extrabold flex items-center justify-center">${s['背號'] || '-'}</div>
         <div class="text-xs font-bold truncate">${s['姓名']}</div>
-        <div class="text-[10px] ed-text-muted truncate">${s['梯隊']}</div>
+        <div class="text-[10px] ios-text-muted truncate">${s['常駐球館']}</div>
       </button>
-    `).join('') || '<p class="col-span-3 text-xs ed-text-muted py-4 text-center">尚無梯隊成員</p>';
+    `).join('') || '<p class="col-span-4 text-xs ios-text-muted py-4 text-center">尚無梯隊成員</p>';
 
-    // 3. 總教練顯示待核對轉帳；一般教練顯示待續費／體驗已滿提醒
     const c3Eye = document.getElementById('dash-c3-eyebrow');
     const c3Title = document.getElementById('dash-c3-title');
     const c3Act = document.getElementById('dash-c3-action');
     const c3List = document.getElementById('dash-c3-list');
 
     if (adminData.role === 'head') {
-      c3Eye.textContent = 'PENDING TRANSFERS';
-      c3Title.textContent = '待核對轉帳';
+      c3Eye.textContent = 'PENDING';
+      c3Title.textContent = '待核對項目';
       c3Act.textContent = '前往核帳';
       c3Act.onclick = () => switchCoachTab('reconcile');
       const pending = (adminData.payments || []).filter(p => p['對帳狀態'] === '待核帳').slice(0, 4);
       const pendingCashCnt = (adminData.payments || []).filter(p => p['對帳狀態'] === '已入帳' && p['付款方式'] === '現金' && p['現金繳回狀態'] === '教練代收中').length;
       c3List.innerHTML = pending.map(p => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl ed-subtle gap-2">
+        <div class="flex items-center justify-between p-2.5 rounded-xl ios-subtle gap-2">
           <div class="min-w-0">
             <div class="font-bold truncate">${p['姓名']}・${p['方案或賽事名稱']}</div>
-            <div class="text-[11px] ed-text-muted">${p['繳費日期']}・${p['經手教練或後五碼']}</div>
+            <div class="text-[11px] ios-text-muted">${p['繳費日期']}・${p['經手教練或後五碼']}</div>
           </div>
-          <span class="font-sport text-base font-extrabold ed-accent shrink-0">$${Number(p['實收金額']).toLocaleString()}</span>
+          <span class="font-sport text-base font-extrabold shrink-0">$${Number(p['實收金額']).toLocaleString()}</span>
         </div>
-      `).join('') || `<p class="ed-text-muted py-3 text-center">目前無待核對轉帳${pendingCashCnt > 0 ? `（另有 ${pendingCashCnt} 筆代收現金待收回）` : ''}</p>`;
+      `).join('') || `<p class="ios-text-muted py-3 text-center">目前無待核對轉帳${pendingCashCnt > 0 ? `（另有 ${pendingCashCnt} 筆代收現金待收回）` : ''}</p>`;
     } else {
-      c3Eye.textContent = 'RENEWAL ALERTS';
-      c3Title.textContent = '待續費／體驗已滿提醒';
+      c3Eye.textContent = 'ALERTS';
+      c3Title.textContent = '待續費／體驗已滿';
       c3Act.textContent = '查看全部';
       c3Act.onclick = () => jumpToRenewalList();
       const renewals = adminData.students.filter(s => s.needsRenewal).slice(0, 4);
       c3List.innerHTML = renewals.map(s => {
         const badge = getStudentStatusBadge(s);
         return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl ed-subtle gap-2">
+          <div class="flex items-center justify-between p-2.5 rounded-xl ios-subtle gap-2">
             <div class="min-w-0">
-              <div class="font-bold truncate">${s['姓名']} <span class="text-[10px] ed-text-muted">(${s['常駐球館']})</span></div>
-              <div class="text-[11px] ed-text-muted truncate">${formatClassSummary(s['常駐班別'], 1)}</div>
+              <div class="font-bold truncate">${s['姓名']} <span class="text-[10px] ios-text-muted">(${s['常駐球館']})</span></div>
+              <div class="text-[11px] ios-text-muted truncate">${formatClassSummary(s['常駐班別'], 1)}</div>
             </div>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${badge.cls}">${badge.txt}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${badge.cls}">${badge.txt}</span>
           </div>
         `;
-      }).join('') || '<p class="ed-text-muted py-3 text-center">目前沒有急需續費的學員</p>';
+      }).join('') || '<p class="ios-text-muted py-3 text-center">目前沒有急需續費的學員</p>';
     }
-
-    // 4. 今日點名總覽指標
-    const todaySessions = new Set(todayAttAll.map(a => `${a['實際球館']}_${a['實際班別']}`)).size;
-    const renewalCnt = adminData.students.filter(s => s.needsRenewal).length;
-    document.getElementById('dash-summary-metrics').innerHTML = `
-      <div class="p-2.5 rounded-xl ed-subtle">
-        <div class="text-[11px] ed-text-muted">今日已點場次</div>
-        <div class="font-sport text-2xl font-extrabold ed-accent mt-0.5">${todaySessions}</div>
-      </div>
-      <div class="p-2.5 rounded-xl ed-subtle">
-        <div class="text-[11px] ed-text-muted">今日出席人次</div>
-        <div class="font-sport text-2xl font-extrabold mt-0.5">${todayAttAll.length}</div>
-      </div>
-      <div class="p-2.5 rounded-xl ed-subtle">
-        <div class="text-[11px] ed-text-muted">待續費提醒</div>
-        <div class="font-sport text-2xl font-extrabold mt-0.5 ${renewalCnt > 0 ? 'text-amber-500' : ''}">${renewalCnt}</div>
-      </div>
-    `;
   }
 
-  /* ==================== 學員瀏覽（電腦雙欄：左班別／右名單；手機階層進退） ==================== */
+  /* ==================== 學員瀏覽 ==================== */
   function getStudentStatusBadge(s) {
     if (s['身分'] === '暫停') return { cls: 'tag-neutral', txt: '暫停中' };
     if (s['身分'] === '體驗') {
       if (s.trialExhausted) {
         const extra = s.remainingSessions < 0 ? `・欠${Math.abs(s.remainingSessions)}堂` : '';
-        return { cls: 'tag-danger', txt: `體驗已滿（待購課${extra}）` };
+        return { cls: 'tag-danger', txt: `體驗已滿${extra}` };
       }
       return { cls: 'tag-ok', txt: '體驗（首次免費）' };
     }
-    if (s.isMonthlyActive) return { cls: 'ed-accent-soft', txt: `月費至 ${s.monthlyExpiry.slice(5)}` };
+    if (s.isMonthlyActive) return { cls: 'tag-ok', txt: `月費至 ${s.monthlyExpiry.slice(5)}` };
     if (s.remainingSessions <= 1) return { cls: 'tag-danger', txt: `剩 ${s.remainingSessions} 堂` };
     return { cls: 'tag-neutral', txt: `剩 ${s.remainingSessions} 堂` };
   }
@@ -2557,25 +2445,25 @@
     const isPaused = s['身分'] === '暫停';
     const stBadge = getStudentStatusBadge(s);
     return `
-      <div class="p-3 rounded-xl ed-subtle flex items-center justify-between gap-2 ${isPaused ? 'opacity-65' : ''}">
+      <div class="p-3 rounded-xl ios-subtle flex items-center justify-between gap-2 ${isPaused ? 'opacity-65' : ''}">
         <div class="flex items-center gap-2.5 min-w-0">
-          ${avatarHtml(s['頭像連結'], 'w-11 h-11')}
+          ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-bold text-sm">${s['姓名']}</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${stBadge.cls}">${stBadge.txt}</span>
-              ${s['梯隊'] ? `<span class="font-sport px-1.5 py-0.5 rounded tag-warn text-[11px] font-bold">${s['梯隊']}${s['背號'] ? ' #' + s['背號'] : ''}</span>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stBadge.cls}">${stBadge.txt}</span>
+              ${s['梯隊'] ? `<span class="font-sport px-1.5 py-0.5 rounded bg-black text-white text-[10px] font-bold">${s['梯隊']}${s['背號'] ? ' #' + s['背號'] : ''}</span>` : ''}
             </div>
-            <div class="text-[11px] ed-text-muted truncate">${s['常駐球館']}｜${formatClassSummary(s['常駐班別'], 2)}</div>
-            <div class="text-[11px]"><a href="tel:${s['家長手機']}" class="ed-accent font-semibold underline tabular-nums">${s['家長手機']}</a></div>
+            <div class="text-[11px] ios-text-muted truncate">${s['常駐球館']}｜${formatClassSummary(s['常駐班別'], 2)}</div>
+            <div class="text-[11px]"><a href="tel:${s['家長手機']}" class="ios-link font-semibold underline tabular-nums">${s['家長手機']}</a></div>
           </div>
         </div>
         <div class="flex flex-col gap-1 shrink-0">
           <div class="flex gap-1">
-            <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg ed-card ed-accent font-bold text-[11px]">詳情/徽章</button>
-            <button onclick="openCoachStudentModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg ed-card ed-text-sub font-bold text-[11px]">編輯</button>
+            <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card font-bold text-[11px]">詳情</button>
+            <button onclick="openCoachStudentModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card ios-text-sub font-bold text-[11px]">編輯</button>
           </div>
-          ${s.needsRenewal ? `<button onclick="copyRenewalText('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg tag-warn font-bold text-[11px]">複製續費提醒</button>` : ''}
+          ${s.needsRenewal ? `<button onclick="copyRenewalText('${s['學生編號']}')" class="px-2.5 py-1 rounded-full tag-warn font-bold text-[11px]">複製提醒</button>` : ''}
         </div>
       </div>
     `;
@@ -2586,16 +2474,13 @@
     stuSelectedClass = isDesktop() ? '__ALL__' : '';
     renderStudentsTab();
   }
-  function openStuClass(slot) {
-    stuSelectedClass = slot;
-    renderStudentsTab();
-  }
+  function openStuClass(slot) { stuSelectedClass = slot; renderStudentsTab(); }
   function toggleRenewalFilter() {
     renewalOnly = !renewalOnly;
     const btn = document.getElementById('btn-renewal-only');
     btn.className = renewalOnly
-      ? 'px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold transition'
-      : 'px-3 py-1.5 rounded-lg ed-subtle text-xs font-bold transition';
+      ? 'px-3 py-1.5 rounded-full bg-amber-500 text-black text-xs font-bold transition'
+      : 'px-3 py-1.5 rounded-full ios-subtle text-xs font-bold transition';
     renderStudentsTab();
   }
   function clearStuFilters() {
@@ -2612,8 +2497,8 @@
     const bBanner = document.getElementById('birthday-banner');
     if (bdayList.length > 0) {
       bBanner.classList.remove('hidden');
-      bBanner.innerHTML = `<span class="font-bold ed-accent mr-1.5">${Number(thisMM)} 月壽星</span>` + bdayList.map(s =>
-        `<span class="inline-block ed-subtle px-2 py-0.5 rounded-md mr-1 mb-1 font-semibold tabular-nums">${s['姓名']} (${s.birthday4.slice(0,2)}/${s.birthday4.slice(2)})</span>`
+      bBanner.innerHTML = `<span class="font-bold mr-1.5">${Number(thisMM)} 月壽星</span>` + bdayList.map(s =>
+        `<span class="inline-block ios-subtle px-2 py-0.5 rounded-full mr-1 mb-1 font-semibold tabular-nums">${s['姓名']} (${s.birthday4.slice(0,2)}/${s.birthday4.slice(2)})</span>`
       ).join('');
     } else bBanner.classList.add('hidden');
 
@@ -2639,12 +2524,12 @@
         ? `待續費搜尋結果（${matched.length} 人）`
         : (renewalOnly ? `兩館待續費／待購課名單（${matched.length} 人）` : `跨館搜尋結果（${matched.length} 人）`);
       filterBox.innerHTML = `
-        <div class="flex items-center justify-between border-b ed-border pb-2.5">
+        <div class="flex items-center justify-between border-b ios-border pb-2.5">
           <span class="font-bold text-sm">${titleText}</span>
-          <button onclick="clearStuFilters()" class="text-xs ed-accent font-bold underline">返回球館班別</button>
+          <button onclick="clearStuFilters()" class="text-xs ios-link font-bold underline">返回球館班別</button>
         </div>
         <div class="grid md:grid-cols-2 gap-2 text-xs">
-          ${matched.map(renderStudentCardHtml).join('') || '<p class="md:col-span-2 text-center ed-text-muted py-6">找不到符合條件的學員</p>'}
+          ${matched.map(renderStudentCardHtml).join('') || '<p class="md:col-span-2 text-center ios-text-muted py-6">找不到符合條件的學員</p>'}
         </div>
       `;
       return;
@@ -2653,11 +2538,10 @@
     filterBox.classList.add('hidden');
     hierWrap.classList.remove('hidden');
 
-    // 電腦版預設顯示該館全部，讓右側永遠有名單；手機版採進退切換
     if (isDesktop() && !stuSelectedClass) stuSelectedClass = '__ALL__';
 
-    const activeBtnCls = 'p-3.5 rounded-2xl border-2 text-left transition ed-accent-bg border-transparent';
-    const idleBtnCls = 'p-3.5 rounded-2xl ed-card text-left transition hover:opacity-85';
+    const activeBtnCls = 'p-3.5 rounded-2xl border-2 text-left transition btn-primary border-transparent';
+    const idleBtnCls = 'p-3.5 rounded-2xl ios-card text-left transition hover:opacity-85';
     document.getElementById('btn-venue-pitou').className = stuSelectedVenue === '埤頭館' ? activeBtnCls : idleBtnCls;
     document.getElementById('btn-venue-yuanlin').className = stuSelectedVenue === '員林館' ? activeBtnCls : idleBtnCls;
 
@@ -2679,7 +2563,6 @@
       rightPane.classList.toggle('hidden', !stuSelectedClass);
     }
 
-    // 渲染左側班別清單
     const allBtnActive = stuSelectedClass === '__ALL__';
     const classCardsHtml = venueClasses.map(c => {
       const slot = formatClassSlot(c);
@@ -2687,60 +2570,54 @@
       const act = stuSelectedClass === slot;
       const safeSlot = slot.replace(/'/g, "\\'");
       return `
-        <button onclick="openStuClass('${safeSlot}')" class="w-full p-3 rounded-xl flex items-center justify-between gap-2 text-left transition ${act ? 'ed-accent-soft border border-sky-500/40' : 'ed-subtle hover:opacity-85'}">
+        <button onclick="openStuClass('${safeSlot}')" class="w-full p-3 rounded-xl flex items-center justify-between gap-2 text-left transition ${act ? 'btn-primary' : 'ios-subtle hover:opacity-85'}">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-1.5 py-0.5 rounded ed-card ed-accent font-bold text-[10px]">${c['星期']}</span>
-              <span class="font-bold text-xs">${c['班別名稱']}</span>
-              <span class="font-sport text-xs ed-text-muted font-bold tabular-nums">${c['時段']}</span>
+              <span class="font-bold text-xs">${c['星期']} ${c['班別名稱']}</span>
+              <span class="font-sport text-xs opacity-75 font-bold tabular-nums">${c['時段']}</span>
             </div>
           </div>
-          <span class="font-sport px-2 py-0.5 rounded text-xs font-extrabold tabular-nums shrink-0 ${cnt > 0 ? 'ed-accent-bg' : 'ed-card ed-text-muted'}">${cnt}</span>
+          <span class="font-sport px-2 py-0.5 rounded-full text-xs font-extrabold tabular-nums shrink-0 ${act ? 'bg-white/20' : 'ios-card'}">${cnt}</span>
         </button>
       `;
     }).join('');
 
     const otherBtnHtml = otherStudents.length > 0 ? `
-      <button onclick="openStuClass('__OTHER__')" class="w-full p-3 rounded-xl border border-dashed ed-border flex items-center justify-between gap-2 text-left transition ${stuSelectedClass === '__OTHER__' ? 'ed-accent-soft' : 'ed-subtle hover:opacity-85'}">
-        <span class="font-bold text-xs ed-text-sub">未分班／暫停學員</span>
-        <span class="font-sport px-2 py-0.5 rounded text-xs font-extrabold ed-card ed-text-sub tabular-nums">${otherStudents.length}</span>
+      <button onclick="openStuClass('__OTHER__')" class="w-full p-3 rounded-xl border border-dashed ios-border flex items-center justify-between gap-2 text-left transition ${stuSelectedClass === '__OTHER__' ? 'btn-primary' : 'ios-subtle hover:opacity-85'}">
+        <span class="font-bold text-xs">未分班／暫停學員</span>
+        <span class="font-sport px-2 py-0.5 rounded-full text-xs font-extrabold ios-card tabular-nums">${otherStudents.length}</span>
       </button>
     ` : '';
 
     document.getElementById('stu-class-list-box').innerHTML = `
-      <button onclick="openStuClass('__ALL__')" class="w-full p-2.5 rounded-xl flex items-center justify-between text-xs font-bold transition ${allBtnActive ? 'ed-accent-soft ed-accent' : 'ed-subtle ed-text-sub'}">
+      <button onclick="openStuClass('__ALL__')" class="w-full p-2.5 rounded-xl flex items-center justify-between text-xs font-bold transition ${allBtnActive ? 'btn-primary' : 'ios-subtle ios-text-sub'}">
         <span>檢視${stuSelectedVenue}全部學員</span>
         <span class="font-sport text-sm tabular-nums">${venueStudents.length}</span>
       </button>
       <div class="space-y-1.5 pt-1">
-        ${classCardsHtml || '<p class="text-xs ed-text-muted text-center py-3">尚無開課資料</p>'}
+        ${classCardsHtml || '<p class="text-xs ios-text-muted text-center py-3">尚無開課資料</p>'}
         ${otherBtnHtml}
       </div>
     `;
 
-    // 渲染右側名單
     let targetList = [], headingTitle = '';
-    if (stuSelectedClass === '__ALL__') {
-      targetList = venueStudents;
-      headingTitle = `${stuSelectedVenue}｜全部學員`;
-    } else if (stuSelectedClass === '__OTHER__') {
-      targetList = otherStudents;
-      headingTitle = `${stuSelectedVenue}｜未分班／暫停學員`;
-    } else if (stuSelectedClass) {
+    if (stuSelectedClass === '__ALL__') { targetList = venueStudents; headingTitle = `${stuSelectedVenue}｜全部學員`; }
+    else if (stuSelectedClass === '__OTHER__') { targetList = otherStudents; headingTitle = `${stuSelectedVenue}｜未分班／暫停學員`; }
+    else if (stuSelectedClass) {
       targetList = venueStudents.filter(s => s['身分'] !== '暫停' && matchesClassSlot(s['常駐班別'], stuSelectedClass));
       headingTitle = `${stuSelectedVenue}｜${stuSelectedClass}`;
     }
 
     rightPane.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b ed-border pb-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
         <div class="flex items-center gap-2">
-          <button onclick="openStuClass('')" class="lg:hidden text-xs ed-subtle px-2.5 py-1 rounded-lg font-bold">← 返回班別</button>
-          <h3 class="font-bold text-sm ed-accent">${headingTitle || '請選擇左側班別'}</h3>
+          <button onclick="openStuClass('')" class="lg:hidden text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">← 返回班別</button>
+          <h3 class="font-bold text-sm">${headingTitle || '請選擇左側班別'}</h3>
         </div>
-        <span class="font-sport text-xs ed-text-muted font-bold tabular-nums">${targetList.length} STUDENTS</span>
+        <span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${targetList.length} STUDENTS</span>
       </div>
       <div class="space-y-2 text-xs">
-        ${targetList.map(renderStudentCardHtml).join('') || '<p class="text-center ed-text-muted py-6">此班別目前尚無常駐學員</p>'}
+        ${targetList.map(renderStudentCardHtml).join('') || '<p class="text-center ios-text-muted py-6">此班別目前尚無常駐學員</p>'}
       </div>
     `;
   }
@@ -2765,31 +2642,30 @@
     document.getElementById('coach-squads-list').innerHTML = sortedNames.map(g => {
       const members = sortByNumberAndName(groups[g], s => s['背號'], s => s['姓名']);
       return `
-        <div class="ed-card rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-baseline justify-between border-b ed-border pb-2">
-            <h4 class="font-sport text-xl font-extrabold ed-accent">${g}</h4>
-            <span class="font-sport text-xs font-bold ed-text-muted tabular-nums">${members.length} PLAYERS</span>
+        <div class="ios-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-baseline justify-between border-b ios-border pb-2">
+            <h4 class="font-sport text-xl font-extrabold">${g}</h4>
+            <span class="font-sport text-xs font-bold ios-text-muted tabular-nums">${members.length} PLAYERS</span>
           </div>
           <div class="space-y-2 text-xs">
             ${members.map(s => {
               const isFormal = s['身分'] === '正式';
               return `
-                <div class="p-2.5 rounded-xl ed-subtle flex items-center justify-between gap-2">
+                <div class="p-2.5 rounded-xl ios-subtle flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
+                    <div class="w-9 h-9 rounded-lg bg-black text-white font-sport text-base font-extrabold flex items-center justify-center shrink-0">${s['背號'] || '-'}</div>
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="font-sport px-1.5 py-0.5 rounded ed-accent-bg font-extrabold text-xs">#${s['背號'] || '-'}</span>
                         <span class="font-bold text-sm">${s['姓名']}</span>
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ed-card ed-text-sub">${s['常駐球館']}</span>
-                        ${!isFormal ? `<span class="px-1.5 py-0.5 rounded tag-warn text-[10px] font-bold">${s['身分']}（未公開）</span>` : ''}
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ios-card ios-text-sub">${s['常駐球館']}</span>
+                        ${!isFormal ? `<span class="px-1.5 py-0.5 rounded-full tag-warn text-[10px] font-bold">${s['身分']}</span>` : ''}
                       </div>
-                      <div class="text-[11px] ed-text-muted truncate mt-0.5">${formatClassSummary(s['常駐班別'], 2)}</div>
+                      <div class="text-[11px] ios-text-muted truncate mt-0.5">${formatClassSummary(s['常駐班別'], 2)}</div>
                     </div>
                   </div>
                   <div class="flex gap-1 shrink-0">
-                    <button onclick="openSquadAssignModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg ed-card ed-accent font-bold text-[11px]">調整</button>
-                    <button onclick="quickRemoveFromSquad('${s['學生編號']}')" class="px-2 py-1 rounded-lg tag-danger font-bold text-[11px]">移出</button>
+                    <button onclick="openSquadAssignModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card font-bold text-[11px]">調整</button>
+                    <button onclick="quickRemoveFromSquad('${s['學生編號']}')" class="px-2.5 py-1 rounded-full tag-danger font-bold text-[11px]">移出</button>
                   </div>
                 </div>
               `;
@@ -2797,7 +2673,7 @@
           </div>
         </div>
       `;
-    }).join('') || '<div class="md:col-span-2 ed-card rounded-2xl p-6 text-center text-xs ed-text-muted">目前尚無梯隊成員，請點上方「＋ 加入梯隊成員」挑選。</div>';
+    }).join('') || '<div class="md:col-span-2 ios-card rounded-2xl p-6 text-center text-xs ios-text-muted">目前尚無梯隊成員，請點上方「＋ 加入梯隊成員」挑選。</div>';
   }
 
   function openSquadPickerModal() {
@@ -2810,7 +2686,7 @@
     squadPickerVenue = v;
     document.querySelectorAll('.sq-pick-vbtn').forEach(b => {
       const act = b.dataset.v === v;
-      b.className = `sq-pick-vbtn flex-1 py-1.5 rounded-lg transition ${act ? 'ed-accent-bg' : 'ed-subtle ed-text-sub'}`;
+      b.className = `sq-pick-vbtn flex-1 py-1.5 rounded-full transition ${act ? 'btn-primary' : 'ios-subtle ios-text-sub'}`;
     });
     renderSquadPickerList();
   }
@@ -2828,18 +2704,18 @@
     document.getElementById('sq-picker-list').innerHTML = list.map(s => {
       const curSquad = String(s['梯隊'] || '').trim();
       return `
-        <div class="flex items-center justify-between gap-2 p-2 rounded-xl ed-subtle">
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl ios-subtle">
           <div class="flex items-center gap-2 min-w-0">
             ${avatarHtml(s['頭像連結'], 'w-9 h-9')}
             <div class="min-w-0">
-              <div class="font-bold truncate">${s['姓名']} <span class="text-[10px] font-bold ed-accent-soft px-1.5 py-0.5 rounded ml-1">${s['常駐球館']}</span></div>
-              <div class="text-[11px] ed-text-muted truncate">${curSquad ? `目前：${curSquad}${s['背號'] ? ' #' + s['背號'] : ''}` : formatClassSummary(s['常駐班別'], 1)}${s['身分'] !== '正式' ? `（${s['身分']}）` : ''}</div>
+              <div class="font-bold truncate">${s['姓名']} <span class="text-[10px] ios-text-muted ml-1">${s['常駐球館']}</span></div>
+              <div class="text-[11px] ios-text-muted truncate">${curSquad ? `目前：${curSquad}${s['背號'] ? ' #' + s['背號'] : ''}` : formatClassSummary(s['常駐班別'], 1)}${s['身分'] !== '正式' ? `（${s['身分']}）` : ''}</div>
             </div>
           </div>
-          <button onclick="openSquadAssignModal('${s['學生編號']}', true)" class="px-2.5 py-1.5 rounded-lg font-bold shrink-0 ${curSquad ? 'ed-card ed-text-sub' : 'ed-accent-bg'}">${curSquad ? '調整' : '加入'}</button>
+          <button onclick="openSquadAssignModal('${s['學生編號']}', true)" class="px-3 py-1.5 rounded-full font-bold shrink-0 ${curSquad ? 'ios-card ios-text-sub' : 'btn-primary'}">${curSquad ? '調整' : '加入'}</button>
         </div>
       `;
-    }).join('') || '<p class="ed-text-muted text-center py-4">找不到符合的學員</p>';
+    }).join('') || '<p class="ios-text-muted text-center py-4">找不到符合的學員</p>';
   }
 
   function openSquadAssignModal(sid, fromPicker = false) {
@@ -2849,7 +2725,7 @@
     document.getElementById('sq-assign-sid').value = sid;
     document.getElementById('sq-assign-student-box').innerHTML = `
       ${avatarHtml(s['頭像連結'], 'w-11 h-11')}
-      <div class="min-w-0"><div class="font-bold text-sm">${s['姓名']}</div><div class="text-[11px] ed-text-muted">${s['常駐球館']}｜${s['身分']}</div></div>
+      <div class="min-w-0"><div class="font-bold text-sm">${s['姓名']}</div><div class="text-[11px] ios-text-muted">${s['常駐球館']}｜${s['身分']}</div></div>
     `;
     const warnEl = document.getElementById('sq-assign-status-warn');
     if (s['身分'] !== '正式') {
@@ -2860,7 +2736,7 @@
     const existingSquads = [...new Set(adminData.students.map(x => String(x['梯隊'] || '').trim()).filter(Boolean))];
     const chips = sortSquadNames([...new Set([...DEFAULT_SQUAD_CHIPS, ...existingSquads])]);
     document.getElementById('sq-quick-chips').innerHTML = chips.map(c =>
-      `<button type="button" onclick="document.getElementById('sq-assign-name').value='${c.replace(/'/g, "\\'")}'" class="px-2 py-1 rounded-lg ed-subtle hover:opacity-80 font-bold text-[11px]">${c}</button>`
+      `<button type="button" onclick="document.getElementById('sq-assign-name').value='${c.replace(/'/g, "\\'")}'" class="px-2.5 py-1 rounded-full ios-subtle hover:opacity-80 font-bold text-[11px]">${c}</button>`
     ).join('');
 
     const curSquad = String(s['梯隊'] || '').trim();
@@ -2932,14 +2808,14 @@
     const stBadge = getStudentStatusBadge(s);
     document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
     document.getElementById('detail-stu-summary').innerHTML = `
-      <div><span class="ed-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ed-accent font-bold tabular-nums">${s['家長手機']}</a></div>
-      <div><span class="ed-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div>
+      <div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div>
+      <div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div>
       <div class="col-span-2 space-y-1">
-        <span class="ed-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span>
-        <div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ed-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div>
+        <span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span>
+        <div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div>
       </div>
-      <div><span class="ed-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div>
-      <div><span class="ed-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>
+      <div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div>
+      <div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>
     `;
     renderDetailBadgePicker();
     document.getElementById('detail-stu-packages').innerHTML = renderPackagesHtml(s);
@@ -2948,7 +2824,7 @@
   function renderDetailBadgePicker() {
     document.getElementById('detail-badge-picker').innerHTML = PRESET_BADGES.map(b => {
       const on = detailBadgesDraft.includes(b);
-      return `<button type="button" onclick="toggleDraftBadge('${b}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${on ? 'ed-accent-bg' : 'ed-card ed-text-sub'}">${b}</button>`;
+      return `<button type="button" onclick="toggleDraftBadge('${b}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${on ? 'btn-primary' : 'ios-card ios-text-sub'}">${b}</button>`;
     }).join('');
   }
   function toggleDraftBadge(b) {
@@ -2994,11 +2870,11 @@
       const checked = selectedStr && matchesClassSlot(selectedStr, slot);
       return `
         <label class="flex items-center gap-2 p-1.5 rounded-lg hover:opacity-85 cursor-pointer">
-          <input type="checkbox" class="cstu-class-cb w-4 h-4 accent-sky-600 shrink-0" value="${slot}" ${checked ? 'checked' : ''} />
+          <input type="checkbox" class="cstu-class-cb w-4 h-4 accent-black shrink-0" value="${slot}" ${checked ? 'checked' : ''} />
           <span class="font-medium">${slot}</span>
         </label>
       `;
-    }).join('') || '<p class="ed-text-muted p-1">尚無開課資料</p>';
+    }).join('') || '<p class="ios-text-muted p-1">尚無開課資料</p>';
   }
   async function submitCoachStudent() {
     const name = document.getElementById('cstu-name').value.trim();
@@ -3033,7 +2909,7 @@
     } else showToast(res.error, 3500);
   }
 
-  /* ==================== 現場點名（滿版 1px 原生條列＋橫向快切） ==================== */
+  /* ==================== 現場點名（統一左對齊，不歪斜） ==================== */
   function onAttDateOrVenueChange() { makeupSelected = []; renderClassOptions(true); }
   function renderClassOptions(autoPick = false, preserveSlot = '') {
     const date = document.getElementById('att-date').value || todayStr();
@@ -3072,7 +2948,7 @@
       });
     const bar = document.getElementById('att-quick-bar');
     if (!sameDay.length) {
-      bar.innerHTML = `<div class="text-[11px] ed-text-muted py-1">${targetDay}無常態開課，可於下方選單切換</div>`;
+      bar.innerHTML = `<div class="text-[11px] ios-text-muted py-1">${targetDay}無常態開課，可於下方選單切換</div>`;
       return;
     }
     bar.innerHTML = sameDay.map(c => {
@@ -3082,8 +2958,8 @@
       const shortName = String(c['班別名稱'] || '').replace(/班$/, '');
       const safeSlot = slot.replace(/'/g, "\\'");
       return `
-        <button type="button" onclick="selectAttQuickSlot('${safeSlot}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 ${active ? 'ed-accent-bg' : 'ed-subtle ed-text-sub hover:opacity-80'}">
-          <span class="font-sport text-sm tabular-nums">${startTime}</span>
+        <button type="button" onclick="selectAttQuickSlot('${safeSlot}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 ${active ? 'btn-primary' : 'ios-subtle ios-text-sub hover:opacity-80'}">
+          <span class="font-sport text-sm leading-none tabular-nums">${startTime}</span>
           <span>${shortName}</span>
         </button>
       `;
@@ -3101,7 +2977,7 @@
     const cnt = document.querySelectorAll('.att-check:checked:not(:disabled)').length;
     const btn = document.getElementById('btn-submit-att');
     btn.textContent = `送出本場點名（已勾選 ${cnt} 人）`;
-    btn.style.opacity = cnt > 0 ? '1' : '0.6';
+    btn.style.opacity = cnt > 0 ? '1' : '0.55';
   }
 
   function renderAttList() {
@@ -3128,37 +3004,38 @@
       const isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
 
       return `
-        <label class="flex items-center justify-between px-4 py-3 cursor-pointer transition hover:opacity-90 ${already ? 'opacity-65' : ''}" style="${already ? 'border-left:3px solid #10b981' : (isTrialOver ? 'border-left:3px solid #f59e0b' : '')}">
+        <label class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer transition ${already ? 'opacity-60' : ''}">
           <div class="flex items-center gap-3 min-w-0">
-            ${s['背號'] ? `<span class="font-sport text-lg font-extrabold ed-accent w-7 text-center shrink-0">#${s['背號']}</span>` : avatarHtml(s['頭像連結'], 'w-9 h-9')}
+            ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
             <div class="min-w-0">
-              <div class="font-bold text-sm flex items-center gap-1.5 flex-wrap">
-                <span>${s['姓名']}</span>
-                ${s._makeup ? '<span class="text-[10px] tag-warn px-1.5 py-0.5 rounded font-bold">跑班</span>' : ''}
-                ${already ? '<span class="text-[10px] tag-ok px-1.5 py-0.5 rounded font-bold">已點</span>' : (todayCnt > 0 ? `<span class="text-[10px] ed-accent-soft px-1.5 py-0.5 rounded font-bold">今日${todayCnt}堂</span>` : '')}
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-sm leading-tight">${s['姓名']}</span>
+                ${s._makeup ? '<span class="text-[10px] tag-warn px-1.5 py-0.5 rounded-full font-bold leading-none">跑班</span>' : ''}
+                ${already ? '<span class="text-[10px] tag-ok px-1.5 py-0.5 rounded-full font-bold leading-none">已點</span>' : (todayCnt > 0 ? `<span class="text-[10px] tag-neutral px-1.5 py-0.5 rounded-full font-bold leading-none">今日${todayCnt}堂</span>` : '')}
               </div>
-              <div class="text-[11px] ed-text-muted truncate">${formatClassSummary(s['常駐班別'], 1)}</div>
+              <div class="mt-1 flex items-center gap-1.5">
+                <span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span>
+              </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-[11px] px-2 py-0.5 rounded-md font-bold ${stBadge.cls}">${stBadge.txt}</span>
-            <button type="button" onclick="event.preventDefault();quickPay('${s['學生編號']}')" class="font-sport px-2 py-0.5 rounded-lg ed-subtle ed-accent text-sm font-extrabold">$</button>
-            <input type="checkbox" onchange="updateAttSubmitBtn()" class="att-check w-5 h-5 accent-sky-600 shrink-0" data-id="${s['學生編號']}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${s._makeup && !already ? 'checked' : ''} ${already ? 'disabled' : ''} />
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" onclick="event.preventDefault();quickPay('${s['學生編號']}')" class="w-7 h-7 rounded-full ios-subtle flex items-center justify-center font-sport text-sm font-extrabold">$</button>
+            <input type="checkbox" onchange="updateAttSubmitBtn()" class="att-check w-5 h-5 accent-black shrink-0" data-id="${s['學生編號']}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${s._makeup && !already ? 'checked' : ''} ${already ? 'disabled' : ''} />
           </div>
         </label>
       `;
-    }).join('') || '<p class="text-xs ed-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕批次加入同館跑班或體驗生</p>';
+    }).join('') || '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>';
 
     document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => `
-      <div class="flex items-center justify-between p-2.5 rounded-xl ed-subtle gap-2">
+      <div class="flex items-center justify-between p-2.5 rounded-xl ios-subtle gap-2">
         <div class="min-w-0">
           <div class="font-bold truncate">${a['姓名']}</div>
-          <div class="text-[11px] ed-text-muted truncate">${a['實際班別']}（${a['點名教練']}）</div>
+          <div class="text-[11px] ios-text-muted truncate">${a['實際班別']}（${a['點名教練']}）</div>
         </div>
-        <button onclick="undoAttendance('${a['紀錄編號']}','${a['姓名']}')" class="px-2.5 py-1 rounded-lg tag-danger font-bold shrink-0">撤銷</button>
+        <button onclick="undoAttendance('${a['紀錄編號']}','${a['姓名']}')" class="px-2.5 py-1 rounded-full tag-danger font-bold shrink-0">撤銷</button>
       </div>
-    `).join('') || '<p class="ed-text-muted py-4 text-center">該日尚未有點名紀錄</p>';
+    `).join('') || '<p class="ios-text-muted py-4 text-center">該日尚未有點名紀錄</p>';
 
     updateAttSubmitBtn();
   }
@@ -3186,7 +3063,7 @@
     const cnt = makeupDraftIds.size;
     const btn = document.getElementById('btn-confirm-makeup');
     btn.textContent = `確認加入已選學員 (${cnt} 人)`;
-    btn.className = `flex-1 py-2.5 rounded-xl text-xs font-bold transition ${cnt > 0 ? 'ed-accent-bg' : 'ed-subtle ed-text-muted'}`;
+    btn.className = `flex-1 py-2.5 rounded-full text-xs font-bold transition ${cnt > 0 ? 'btn-primary' : 'ios-subtle ios-text-muted'}`;
   }
   function toggleMakeupDraft(sid, checked) {
     if (checked) makeupDraftIds.add(sid);
@@ -3216,16 +3093,16 @@
     document.getElementById('makeup-list').innerHTML = list.map(s => {
       const sid = s['學生編號'], cnt = todayCountMap[sid] || 0, isChecked = makeupDraftIds.has(sid), stBadge = getStudentStatusBadge(s);
       return `
-        <label class="flex items-center gap-2.5 p-2 rounded-xl cursor-pointer transition ${isChecked ? 'ed-accent-soft border border-sky-500/40' : 'ed-subtle'}">
-          <input type="checkbox" class="w-4 h-4 accent-sky-600 shrink-0" onchange="toggleMakeupDraft('${sid}', this.checked)" ${isChecked ? 'checked' : ''} />
+        <label class="flex items-center gap-2.5 p-2 rounded-xl cursor-pointer transition ios-subtle">
+          <input type="checkbox" class="w-4 h-4 accent-black shrink-0" onchange="toggleMakeupDraft('${sid}', this.checked)" ${isChecked ? 'checked' : ''} />
           ${avatarHtml(s['頭像連結'], 'w-9 h-9')}
           <div class="min-w-0 flex-1">
-            <div class="font-bold truncate">${s['姓名']} ${cnt > 0 ? `<span class="text-[10px] ed-accent-soft px-1.5 py-0.5 rounded">今日${cnt}堂</span>` : ''}</div>
-            <div class="text-[11px] ed-text-muted truncate">${formatClassSummary(s['常駐班別'], 2)}｜${stBadge.txt}</div>
+            <div class="font-bold truncate">${s['姓名']} ${cnt > 0 ? `<span class="text-[10px] ios-card px-1.5 py-0.5 rounded-full">今日${cnt}堂</span>` : ''}</div>
+            <div class="text-[11px] ios-text-muted truncate">${formatClassSummary(s['常駐班別'], 2)}｜${stBadge.txt}</div>
           </div>
         </label>
       `;
-    }).join('') || '<p class="ed-text-muted text-center py-4">找不到可加入的同館學員</p>';
+    }).join('') || '<p class="ios-text-muted text-center py-4">找不到可加入的同館學員</p>';
   }
   function confirmAddMakeups() {
     if (makeupDraftIds.size === 0) return closeModal('modal-makeup');
@@ -3407,17 +3284,17 @@
   function renderReconcile() {
     const pending = adminData.payments.filter(p => p['對帳狀態'] === '待核帳');
     document.getElementById('pending-transfers').innerHTML = pending.map(p => `
-      <div class="p-3 rounded-xl ed-subtle flex justify-between items-center gap-2">
+      <div class="p-3 rounded-xl ios-subtle flex justify-between items-center gap-2">
         <div class="min-w-0">
           <div class="font-bold truncate">${p['姓名']}｜${p['方案或賽事名稱']}</div>
-          <div class="text-[11px] ed-text-muted">${p['繳費日期']}・${p['經手教練或後五碼']}・<span class="font-sport text-sm ed-accent font-extrabold">$${p['實收金額']}</span></div>
+          <div class="text-[11px] ios-text-muted">${p['繳費日期']}・${p['經手教練或後五碼']}・<span class="font-sport text-sm font-extrabold">$${p['實收金額']}</span></div>
         </div>
         <div class="flex gap-1.5 shrink-0">
-          <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',true)" class="tag-ok px-2.5 py-1 rounded-lg font-bold">確認</button>
-          <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',false)" class="tag-danger px-2.5 py-1 rounded-lg font-bold">退回</button>
+          <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',true)" class="tag-ok px-2.5 py-1 rounded-full font-bold">確認</button>
+          <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',false)" class="tag-danger px-2.5 py-1 rounded-full font-bold">退回</button>
         </div>
       </div>
-    `).join('') || '<p class="ed-text-muted py-2">目前無待核對轉帳</p>';
+    `).join('') || '<p class="ios-text-muted py-2">目前無待核對轉帳</p>';
 
     const cashRows = adminData.payments.filter(p => p['對帳狀態'] === '已入帳' && p['付款方式'] === '現金' && p['現金繳回狀態'] === '教練代收中');
     const byCoach = {};
@@ -3431,39 +3308,39 @@
       const group = byCoach[k];
       const encodedTargets = encodeURIComponent(JSON.stringify(group.items.map(x => ({ billNo: x['帳單編號'], studentId: x['學生編號'] }))));
       return `
-        <div class="p-3 rounded-xl ed-subtle space-y-2">
-          <div class="flex justify-between items-center border-b ed-border pb-2">
-            <div><b>${k}</b>：${group.items.length} 筆・合計 <span class="font-sport text-base ed-accent font-extrabold">$${group.total.toLocaleString()}</span></div>
-            <button onclick="settleCoachCashBatch('${encodedTargets}','${k}',${group.total})" class="ed-accent-bg px-3 py-1 rounded-lg font-bold shrink-0">全部收回</button>
+        <div class="p-3 rounded-xl ios-subtle space-y-2">
+          <div class="flex justify-between items-center border-b ios-border pb-2">
+            <div><b>${k}</b>：${group.items.length} 筆・合計 <span class="font-sport text-base font-extrabold">$${group.total.toLocaleString()}</span></div>
+            <button onclick="settleCoachCashBatch('${encodedTargets}','${k}',${group.total})" class="btn-primary px-3 py-1 rounded-full font-bold shrink-0">全部收回</button>
           </div>
           <div class="space-y-1.5">
             ${group.items.map(it => `
-              <div class="flex justify-between items-center ed-card px-2.5 py-1.5 rounded-lg gap-2">
+              <div class="flex justify-between items-center ios-card px-2.5 py-1.5 rounded-lg gap-2">
                 <div class="min-w-0 truncate">
                   <span class="font-semibold tabular-nums">${it['繳費日期']}｜${it['姓名']}</span>
-                  <span class="ed-text-muted ml-1">${it['方案或賽事名稱']}</span>
+                  <span class="ios-text-muted ml-1">${it['方案或賽事名稱']}</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="font-sport text-sm font-bold tabular-nums">$${Number(it['實收金額']).toLocaleString()}</span>
-                  <button onclick="settleSingleCash('${it['帳單編號']}','${it['學生編號']}','${it['姓名']}',${Number(it['實收金額'])})" class="px-2 py-0.5 rounded tag-ok font-bold">單筆</button>
+                  <button onclick="settleSingleCash('${it['帳單編號']}','${it['學生編號']}','${it['姓名']}',${Number(it['實收金額'])})" class="px-2.5 py-0.5 rounded-full tag-ok font-bold">單筆</button>
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
       `;
-    }).join('') || '<p class="ed-text-muted py-2">目前無待繳回現金</p>';
+    }).join('') || '<p class="ios-text-muted py-2">目前無待繳回現金</p>';
 
     const recentOk = adminData.payments.filter(p => p['對帳狀態'] === '已入帳').slice(-16).reverse();
     document.getElementById('recent-confirmed-pay').innerHTML = recentOk.map(p => `
-      <div class="flex justify-between items-center p-2.5 rounded-xl ed-subtle gap-2">
+      <div class="flex justify-between items-center p-2.5 rounded-xl ios-subtle gap-2">
         <div class="min-w-0">
           <div class="font-bold truncate">${p['繳費日期']}｜${p['姓名']}・${p['方案或賽事名稱']}</div>
-          <div class="text-[11px] ed-text-muted">${p['付款方式']} $${Number(p['實收金額']).toLocaleString()}（${p['經手教練或後五碼']}）</div>
+          <div class="text-[11px] ios-text-muted">${p['付款方式']} $${Number(p['實收金額']).toLocaleString()}（${p['經手教練或後五碼']}）</div>
         </div>
-        <button onclick="voidConfirmedPay('${p['帳單編號']}','${p['學生編號']}','${p['姓名']}','${p['方案或賽事名稱']}',${Number(p['實收金額'])})" class="px-2.5 py-1 rounded-lg tag-danger font-bold shrink-0">作廢</button>
+        <button onclick="voidConfirmedPay('${p['帳單編號']}','${p['學生編號']}','${p['姓名']}','${p['方案或賽事名稱']}',${Number(p['實收金額'])})" class="px-2.5 py-1 rounded-full tag-danger font-bold shrink-0">作廢</button>
       </div>
-    `).join('') || '<p class="ed-text-muted">尚無已入帳紀錄</p>';
+    `).join('') || '<p class="ios-text-muted">尚無已入帳紀錄</p>';
   }
 
   async function approvePay(billNo, studentId, approve) {
