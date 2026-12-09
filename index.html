@@ -44,7 +44,7 @@
     <!-- ==================== 1. 首頁 ==================== -->
     <section id="view-home" class="space-y-5">
       <div class="pyfc-gradient text-white rounded-3xl p-6 shadow-lg">
-        <span class="inline-block text-xs bg-white/15 px-3 py-1 rounded-full mb-2">彰化青訓足球俱樂部｜內部測試版 v4.3</span>
+        <span class="inline-block text-xs bg-white/15 px-3 py-1 rounded-full mb-2">彰化青訓足球俱樂部｜內部測試版 v4.4</span>
         <h1 class="text-2xl font-extrabold mb-1">平原足球 PYFC</h1>
         <p class="text-blue-100 text-sm mb-5">員林館 × 埤頭館｜課堂點名、專屬球員卡與對帳查詢平台</p>
         <div class="flex flex-wrap gap-3">
@@ -76,7 +76,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. 梯隊專區（僅公開 LOGO、號碼、姓名） ==================== -->
+    <!-- ==================== 2. 梯隊專區（依年齡 U6->U8->U10 與背號排序） ==================== -->
     <section id="view-squads" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-slate-900">🏆 PYFC 梯隊陣容</h2>
@@ -96,9 +96,12 @@
           <button id="btn-parent-logout" onclick="logoutParent()" class="hidden text-xs text-slate-400 underline">切換帳號</button>
         </div>
 
-        <div class="flex gap-2">
-          <input id="parent-phone-input" type="tel" maxlength="12" placeholder="家長手機（例：0912345678）" class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <button onclick="searchParent()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-blue-700">查詢</button>
+        <div class="space-y-1.5">
+          <div class="flex gap-2">
+            <input id="parent-phone-input" type="tel" maxlength="12" oninput="hideParentPhoneError()" placeholder="家長手機（例：0912345678）" class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button onclick="searchParent()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-blue-700">查詢</button>
+          </div>
+          <p id="parent-phone-error" class="hidden text-xs text-rose-600 font-semibold pl-1"></p>
         </div>
 
         <!-- 首次設定生日 4 碼 -->
@@ -213,10 +216,11 @@
         </div>
       </div>
 
-      <!-- 功能分頁（賽事暫先反灰鎖定） -->
+      <!-- 功能分頁（新增「🛡️ 梯隊」分頁，賽事暫先反灰鎖定） -->
       <div class="flex gap-1.5 overflow-x-auto pb-1 text-xs font-bold">
         <button onclick="switchCoachTab('att')" class="coach-tab px-3.5 py-2 rounded-xl bg-blue-600 text-white whitespace-nowrap" data-tab="att">✅ 點名</button>
         <button onclick="switchCoachTab('students')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="students">👥 學員</button>
+        <button onclick="switchCoachTab('squads')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="squads">🛡️ 梯隊</button>
         <button onclick="switchCoachTab('pay')" class="coach-tab px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="pay">💳 入帳</button>
         <button type="button" disabled title="賽事功能規劃中，暫未啟用" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 opacity-60 cursor-not-allowed whitespace-nowrap">🏆 賽事（建置中）</button>
         <button id="tab-btn-reconcile" onclick="switchCoachTab('reconcile')" class="coach-tab hidden px-3.5 py-2 rounded-xl bg-white border whitespace-nowrap" data-tab="reconcile">👑 核帳</button>
@@ -248,31 +252,53 @@
         </div>
       </div>
 
-      <!-- 4-2 學員總覽 -->
+      <!-- 4-2 學員瀏覽（改為：球館兩大按鈕 ➔ 開課班別 ➔ 該班學員，移除統計圖） -->
       <div id="coach-tab-students" class="hidden space-y-4">
         <div id="birthday-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900"></div>
 
+        <!-- 快捷搜尋與操作列 -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <button onclick="setStuVenueFilter('全部')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white" data-v="全部">全部</button>
-              <button onclick="setStuVenueFilter('埤頭館')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="埤頭館">埤頭館</button>
-              <button onclick="setStuVenueFilter('員林館')" class="stu-venue-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="員林館">員林館</button>
-              <button id="btn-renewal-only" onclick="toggleRenewalFilter()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">⚠️ 待續費</button>
-            </div>
-            <button onclick="openCoachStudentModal()" class="bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold">➕ 新增學員</button>
+          <div class="flex gap-2">
+            <input id="stu-search" oninput="renderStudentsTab()" type="text" placeholder="🔍 跨館搜尋姓名、電話、班別或梯隊..." class="flex-1 border rounded-xl px-3 py-2 text-xs" />
+            <button onclick="openCoachStudentModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">➕ 新增學員</button>
           </div>
-          <div class="h-44"><canvas id="stuStatsChart"></canvas></div>
+          <div class="flex items-center justify-between gap-2">
+            <button id="btn-renewal-only" onclick="toggleRenewalFilter()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">⚠️ 待續費／待購課</button>
+            <span id="stu-total-hint" class="text-[11px] text-slate-400 font-semibold"></span>
+          </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
-          <input id="stu-search" oninput="renderStudentsTab()" type="text" placeholder="🔍 搜尋姓名、電話、班別或梯隊..." class="w-full border rounded-xl px-3 py-2 text-xs" />
-          <div id="stu-count-label" class="text-xs text-slate-500 font-semibold"></div>
-          <div id="students-overview-list" class="space-y-2 text-xs"></div>
+        <!-- 兩大球館入口按鈕（搜尋或待續費模式時自動隱藏） -->
+        <div id="stu-venue-selector" class="grid grid-cols-2 gap-3">
+          <button onclick="selectStuVenue('埤頭館')" id="btn-venue-pitou" class="p-4 rounded-2xl border-2 text-left transition shadow-sm">
+            <div class="text-xs font-bold opacity-80">🏟️ 球館班別</div>
+            <div class="text-lg font-extrabold mt-0.5">埤頭館</div>
+            <div id="venue-count-pitou" class="text-xs mt-1 font-semibold opacity-90">0 位學員</div>
+          </button>
+          <button onclick="selectStuVenue('員林館')" id="btn-venue-yuanlin" class="p-4 rounded-2xl border-2 text-left transition shadow-sm">
+            <div class="text-xs font-bold opacity-80">🏟️ 球館班別</div>
+            <div class="text-lg font-extrabold mt-0.5">員林館</div>
+            <div id="venue-count-yuanlin" class="text-xs mt-1 font-semibold opacity-90">0 位學員</div>
+          </button>
         </div>
+
+        <!-- 主內容區：依狀態顯示「開課班別清單」或「學員名單」 -->
+        <div id="stu-browse-panel" class="bg-white rounded-2xl p-4 shadow-sm border space-y-3"></div>
       </div>
 
-      <!-- 4-3 快速入帳 -->
+      <!-- 4-3 教練端：兩館共通梯隊清單 -->
+      <div id="coach-tab-squads" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-sm text-slate-900">🛡️ 兩館共通梯隊清單</h3>
+            <p id="coach-squads-summary" class="text-[11px] text-slate-500 mt-0.5">依年齡（U6 ➔ U8 ➔ U10）與背號排序，可跨館加入學員</p>
+          </div>
+          <button onclick="openSquadPickerModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold">➕ 加入梯隊成員</button>
+        </div>
+        <div id="coach-squads-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 4-4 快速入帳 -->
       <div id="coach-tab-pay" class="hidden bg-white rounded-2xl p-4 shadow-sm border space-y-3 text-sm">
         <h3 class="font-bold">快速收費／贈課入帳</h3>
         <div class="grid sm:grid-cols-2 gap-2">
@@ -335,7 +361,7 @@
         <button onclick="savePayment()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold text-sm">確認送出入帳</button>
       </div>
 
-      <!-- 4-4 總教練核帳 -->
+      <!-- 4-5 總教練核帳 -->
       <div id="coach-tab-reconcile" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-2">
           <h3 class="font-bold text-sm">🏦 待核對轉帳（按「確認」即更新學員堂數）</h3>
@@ -353,7 +379,7 @@
         </div>
       </div>
 
-      <!-- 4-5 統計 -->
+      <!-- 4-6 統計 -->
       <div id="coach-tab-stats" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -379,6 +405,54 @@
       </div>
     </section>
   </main>
+
+  <!-- 彈窗：從兩館所有學員挑選加入梯隊 -->
+  <div id="modal-squad-picker" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">🛡️ 選擇學員加入梯隊（兩館共通）</h3>
+        <button onclick="closeModal('modal-squad-picker')" class="text-slate-400 font-bold text-sm">✕</button>
+      </div>
+      <div class="flex gap-1.5 text-xs font-bold">
+        <button onclick="setSquadPickerVenue('全部')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg bg-blue-600 text-white" data-v="全部">全部</button>
+        <button onclick="setSquadPickerVenue('埤頭館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="埤頭館">埤頭館</button>
+        <button onclick="setSquadPickerVenue('員林館')" class="sq-pick-vbtn flex-1 py-1.5 rounded-lg bg-slate-100 text-slate-700" data-v="員林館">員林館</button>
+      </div>
+      <input id="sq-picker-search" oninput="renderSquadPickerList()" type="text" placeholder="🔍 搜尋姓名、班別或目前梯隊..." class="w-full border rounded-xl px-3 py-2 text-xs" />
+      <div id="sq-picker-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 pr-1"></div>
+      <button onclick="closeModal('modal-squad-picker')" class="w-full py-2 rounded-xl bg-slate-100 text-xs font-bold">關閉</button>
+    </div>
+  </div>
+
+  <!-- 彈窗：設定學員的梯隊與背號 -->
+  <div id="modal-squad-assign" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-5 w-full max-w-xs space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">🛡️ 設定梯隊與背號</h3>
+        <button onclick="closeModal('modal-squad-assign')" class="text-slate-400 font-bold text-sm">✕</button>
+      </div>
+      <input type="hidden" id="sq-assign-sid" />
+      <div id="sq-assign-student-box" class="flex items-center gap-2.5 p-2.5 bg-slate-50 rounded-xl border"></div>
+      <p id="sq-assign-status-warn" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-2 rounded-lg font-semibold"></p>
+
+      <div class="space-y-1.5">
+        <label class="block font-bold text-slate-700">梯隊名稱（點選或自行輸入）</label>
+        <div id="sq-quick-chips" class="flex flex-wrap gap-1"></div>
+        <input id="sq-assign-name" type="text" placeholder="例：U6梯隊、U8梯隊、U10梯隊" class="w-full border rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 mb-1">背號（選填，數字）</label>
+        <input id="sq-assign-number" type="tel" maxlength="3" placeholder="例：10" class="w-full border rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button id="btn-sq-remove" onclick="removeFromSquadInModal()" class="hidden px-3 py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold">移出梯隊</button>
+        <button onclick="closeModal('modal-squad-assign')" class="px-3 py-2.5 rounded-xl bg-slate-100 font-bold">取消</button>
+        <button onclick="submitSquadAssign()" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-bold">儲存設定</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 彈窗：IG 高清分享卡匯出（4:5 貼文 / 9:16 限動） -->
   <div id="modal-card-export" class="hidden fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4">
@@ -563,12 +637,14 @@
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
   const API_URL = 'https://script.google.com/macros/s/AKfycbzPAMvW_U5I_VQJk_76aktGdfkvuatWDQSAhfhvJvv-NZtmTgGrtgZGNirC0-8gw-Ba/exec';
-  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v43';
+  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v44';
 
   const PRESET_BADGES = [
     '🔥 練習超認真', '⚡ 盤帶小旋風', '🛡️ 防守鐵壁', '🤝 團隊好夥伴',
     '🎯 射門神準', '💪 永不放棄', '🧠 戰術小達人', '🌟 進步神速'
   ];
+
+  const DEFAULT_SQUAD_CHIPS = ['U6梯隊', 'U8梯隊', 'U10梯隊', 'U12梯隊', 'U15梯隊'];
 
   const PLANS = {
     pitou_char:    { name: '埤頭館品格班 8堂', sessions: 8,  months: 6,  amount: 1800, isMonth: false, isGift: false, venue: '埤頭館' },
@@ -593,8 +669,15 @@
   let activeCoachName = '';
   let makeupSelected = [];
   let makeupDraftIds = new Set();
-  let stuVenueFilter = '全部';
+
+  // 學員頁階層瀏覽狀態（球館 ➔ 班別 ➔ 學員）
+  let stuSelectedVenue = '埤頭館';
+  let stuSelectedClass = ''; // '' = 顯示班別列表；'__ALL__' = 顯示該館全部；'__OTHER__' = 未分班/暫停；其他 = 指定班別時段
   let renewalOnly = false;
+
+  // 梯隊選員彈窗球館篩選
+  let squadPickerVenue = '全部';
+
   let detailStudentId = '';
   let detailBadgesDraft = [];
   let coachAvatarChanged = false;
@@ -602,17 +685,46 @@
   let exportFormat = '4:5';
   let exportDataUrl = '';
   let chartInstance = null;
-  let stuChartInstance = null;
 
   const showLoader = (show) => document.getElementById('loader').classList.toggle('hidden', !show);
   const closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-  /* ==================== 手機驗證、日期與常駐班精簡工具 ==================== */
+  /* ==================== 手機驗證、梯隊數值排序、日期與常駐班工具 ==================== */
   function normalizePhone(raw) {
     return String(raw || '').replace(/[\s\-()]/g, '');
   }
   function isValidTwMobile(raw) {
     return /^09\d{8}$/.test(normalizePhone(raw));
+  }
+
+  function showParentPhoneError(msg) {
+    const el = document.getElementById('parent-phone-error');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+  function hideParentPhoneError() {
+    document.getElementById('parent-phone-error').classList.add('hidden');
+  }
+
+  function parseSquadAge(name) {
+    const m = String(name || '').match(/U\s*(\d+)/i);
+    return m ? Number(m[1]) : 9999;
+  }
+  function parseJerseyNumber(num) {
+    const clean = String(num ?? '').replace(/[^0-9]/g, '');
+    return clean ? Number(clean) : 999999;
+  }
+  function sortSquadNames(names) {
+    return [...names].sort((a, b) => {
+      const diff = parseSquadAge(a) - parseSquadAge(b);
+      return diff !== 0 ? diff : String(a).localeCompare(String(b), 'zh-Hant');
+    });
+  }
+  function sortByNumberAndName(list, getNum, getName) {
+    return [...list].sort((a, b) => {
+      const diff = parseJerseyNumber(getNum(a)) - parseJerseyNumber(getNum(b));
+      return diff !== 0 ? diff : String(getName(a) || '').localeCompare(String(getName(b) || ''), 'zh-Hant');
+    });
   }
 
   function formatLocalYMD(d) {
@@ -655,7 +767,6 @@
     return String(str || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean);
   }
 
-  // 精簡化單堂班別文字（例：週六 10:30-11:50 品格班 ➔ 週六10:30品格）
   function formatShortClassTag(slot) {
     return String(slot || '')
       .replace(/(\d{2}:\d{2})-\d{2}:\d{2}/, '$1')
@@ -663,7 +774,6 @@
       .trim();
   }
 
-  // 最多列出前 2 堂常駐班，超出部分以 +N 堂收合
   function formatClassSummary(classStr, maxShow = 2) {
     const list = parseClassList(classStr).map(formatShortClassTag);
     if (list.length === 0) return '未設定常駐班';
@@ -796,8 +906,15 @@
       document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
     });
     if (name === 'parent') {
+      hideParentPhoneError();
       const savedP = localStorage.getItem('pyfc_parent_phone');
       const savedB = localStorage.getItem('pyfc_parent_bday');
+      if (savedP && !isValidTwMobile(savedP)) {
+        // 舊測試紀錄格式不合時靜默清掉，絕不跳警告彈窗
+        localStorage.removeItem('pyfc_parent_phone');
+        localStorage.removeItem('pyfc_parent_bday');
+        return;
+      }
       if (savedP && savedB && !parentData) {
         document.getElementById('parent-phone-input').value = savedP;
         document.getElementById('parent-verify-bday-input').value = savedB;
@@ -836,7 +953,7 @@
     renderSquads();
   }
 
-  /* ==================== 首頁與公開梯隊 ==================== */
+  /* ==================== 首頁與公開梯隊（年齡＋背號排序） ==================== */
   function renderHome() {
     document.getElementById('home-content-list').innerHTML = publicData.home.map(h => {
       const text = String(h['內文或社群連結'] || '').trim();
@@ -897,27 +1014,36 @@
   function renderSquads() {
     const groups = {};
     (publicData?.squads || []).forEach(s => {
-      if (!groups[s.squad]) groups[s.squad] = [];
-      groups[s.squad].push(s);
+      const key = String(s.squad || '').trim();
+      if (!key) return;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(s);
     });
-    document.getElementById('squads-container').innerHTML = Object.keys(groups).map(g => `
-      <div class="bg-white rounded-2xl p-4 shadow-sm border">
-        <h3 class="font-bold text-blue-800 mb-3">${g}</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          ${groups[g].map(m => `
-            <div class="p-3 rounded-xl bg-slate-50 border flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-full bg-white border border-blue-200 flex items-center justify-center overflow-hidden shrink-0">
-                <img src="logo.png" onerror="this.outerHTML='⚽'" class="w-7 h-7 object-contain" />
+    const sortedNames = sortSquadNames(Object.keys(groups));
+    document.getElementById('squads-container').innerHTML = sortedNames.map(g => {
+      const members = sortByNumberAndName(groups[g], m => m.number, m => m.name);
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-blue-800">${g}</h3>
+            <span class="text-xs text-slate-400 font-semibold">${members.length} 位球員</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            ${members.map(m => `
+              <div class="p-3 rounded-xl bg-slate-50 border flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-white border border-blue-200 flex items-center justify-center overflow-hidden shrink-0">
+                  <img src="logo.png" onerror="this.outerHTML='⚽'" class="w-7 h-7 object-contain" />
+                </div>
+                <div>
+                  <div class="font-bold text-sm text-slate-900"><span class="text-blue-600 mr-1">#${m.number || '-'}</span>${m.name}</div>
+                  <div class="text-[11px] text-slate-500">${m.venue}</div>
+                </div>
               </div>
-              <div>
-                <div class="font-bold text-sm text-slate-900"><span class="text-blue-600 mr-1">#${m.number || '-'}</span>${m.name}</div>
-                <div class="text-[11px] text-slate-500">${m.venue}</div>
-              </div>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
         </div>
-      </div>
-    `).join('') || '<p class="text-sm text-slate-500">尚無梯隊名單</p>';
+      `;
+    }).join('') || '<p class="text-sm text-slate-500">尚無梯隊名單</p>';
   }
 
   /* ==================== 購課方案分組對帳 HTML 產生器 ==================== */
@@ -1048,7 +1174,6 @@
     const ctx = canvas.getContext('2d');
     const fontFamily = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif';
 
-    // 1. 深藍運動漸層背景
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
     bgGrad.addColorStop(0, '#091124');
     bgGrad.addColorStop(0.52, '#163580');
@@ -1056,7 +1181,6 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // 幾何光束與球場裝飾線
     ctx.save();
     ctx.strokeStyle = 'rgba(255,255,255,0.06)';
     ctx.lineWidth = 3;
@@ -1068,14 +1192,12 @@
     ctx.stroke();
     ctx.restore();
 
-    // 頂部安全邊距（9:16 避開 IG 限動帳號列）
     let y = isStory ? 235 : 88;
 
     const logoImg = allowExternalLogo ? await loadImageSafe('logo.png') : null;
     const avUrl = String(student['頭像連結'] || '').trim();
     const avatarImg = avUrl ? await loadImageSafe(avUrl) : null;
 
-    // 2. 頂部俱樂部標誌列
     const logoSize = 68;
     const headerTitle = '平原足球 PYFC';
     ctx.font = `800 36px ${fontFamily}`;
@@ -1112,7 +1234,6 @@
 
     y += logoSize + (isStory ? 95 : 58);
 
-    // 3. 大頭照主視覺＋光環
     const avR = isStory ? 175 : 155;
     const avCx = W / 2;
     const avCy = y + avR;
@@ -1125,7 +1246,6 @@
     ctx.arc(avCx, avCy, avR * 1.45, 0, Math.PI * 2);
     ctx.fill();
 
-    // 外環邊框
     ctx.beginPath();
     ctx.arc(avCx, avCy, avR + 10, 0, Math.PI * 2);
     const ringGrad = ctx.createLinearGradient(avCx - avR, avCy - avR, avCx + avR, avCy + avR);
@@ -1165,7 +1285,6 @@
 
     y = avCy + avR + (isStory ? 64 : 46);
 
-    // 4. 梯隊／身分金色膠囊
     const squadText = student['梯隊']
       ? `${student['梯隊']}${student['背號'] ? '  #' + student['背號'] : ''}`
       : `${student['常駐球館']} • PYFC ${student['身分'] === '體驗' ? '體驗球員' : '青訓球員'}`;
@@ -1186,7 +1305,6 @@
 
     y += pillH + (isStory ? 44 : 32);
 
-    // 5. 球員姓名
     const nameStr = String(student['姓名'] || '');
     const nameSize = nameStr.length > 4 ? 66 : 82;
     ctx.fillStyle = '#ffffff';
@@ -1197,7 +1315,6 @@
 
     y += nameSize + 20;
 
-    // 球館與精簡常駐班（最多 2 堂）
     const metaLine = `${student['常駐球館']}｜${formatClassSummary(student['常駐班別'], 2)}`;
     ctx.fillStyle = 'rgba(219,234,254,0.92)';
     ctx.font = `600 28px ${fontFamily}`;
@@ -1205,7 +1322,6 @@
 
     y += isStory ? 84 : 62;
 
-    // 6. 純訓練成就數據卡（不含剩餘堂數與到期日，保護隱私）
     const allBadges = getStudentAllBadges(student);
     const boxX = 88;
     const boxW = W - 176;
@@ -1247,7 +1363,6 @@
 
     y += boxH + (isStory ? 68 : 48);
 
-    // 7. 榮譽徽章牆（自動置中換行，絕不重疊）
     if (allBadges.length > 0) {
       ctx.fillStyle = 'rgba(191,219,254,0.85)';
       ctx.font = `700 26px ${fontFamily}`;
@@ -1297,7 +1412,6 @@
       });
     }
 
-    // 8. 底部品牌標語（9:16 避開 IG 下方回覆欄）
     const footY = H - (isStory ? 215 : 58);
     ctx.strokeStyle = 'rgba(255,255,255,0.16)';
     ctx.lineWidth = 2;
@@ -1348,11 +1462,13 @@
     link.click();
   }
 
-  /* ==================== 家長端 ==================== */
+  /* ==================== 家長端（柔和紅字提示，無突兀彈窗） ==================== */
   async function searchParent(withBirthday = false) {
+    hideParentPhoneError();
     const rawPhone = document.getElementById('parent-phone-input').value;
     if (!isValidTwMobile(rawPhone)) {
-      return alert('請輸入正確的台灣手機號碼（09 開頭，共 10 碼數字，例：0912345678）');
+      showParentPhoneError('請輸入正確的台灣手機號碼（09 開頭，共 10 碼數字，例：0912345678）');
+      return;
     }
     const phone = normalizePhone(rawPhone);
     document.getElementById('parent-phone-input').value = phone;
@@ -1366,7 +1482,11 @@
     document.getElementById('parent-bday-verify').classList.add('hidden');
     document.getElementById('parent-bday-error').classList.add('hidden');
 
-    if (!d.found) return alert('查無此手機號碼對應的學員資料，請確認號碼是否正確。');
+    if (!d.found) {
+      showParentPhoneError('查無此手機號碼對應的學員資料，請確認號碼是否正確。');
+      document.getElementById('parent-result').classList.add('hidden');
+      return;
+    }
 
     if (d.needsBirthdaySetup) {
       document.getElementById('parent-bday-setup').classList.remove('hidden');
@@ -1395,7 +1515,7 @@
   async function submitParentBirthdaySetup() {
     const phone = normalizePhone(document.getElementById('parent-phone-input').value);
     const bday = document.getElementById('parent-setup-bday-input').value.trim();
-    if (!isValidTwMobile(phone)) return alert('請確認手機號碼格式');
+    if (!isValidTwMobile(phone)) return showParentPhoneError('請確認手機號碼格式（09 開頭 10 碼）');
     if (!/^\d{4}$/.test(bday)) return alert('請輸入 4 碼數字（例如 5 月 18 日請輸入 0518）');
 
     const res = await apiPost({ action: 'bindParentBirthday', phone, birthday: bday });
@@ -1418,6 +1538,7 @@
     localStorage.removeItem('pyfc_parent_phone');
     localStorage.removeItem('pyfc_parent_bday');
     parentData = null; parentPhone = ''; parentBirthday = '';
+    hideParentPhoneError();
     document.getElementById('parent-phone-input').value = '';
     document.getElementById('parent-verify-bday-input').value = '';
     document.getElementById('parent-result').classList.add('hidden');
@@ -1564,7 +1685,7 @@
     }
   }
 
-  /* ==================== 教練端（含公開梯隊即時同步） ==================== */
+  /* ==================== 教練端主控與資料同步 ==================== */
   function syncPublicSquadsFromAdmin() {
     if (!adminData || !Array.isArray(adminData.students)) return;
     try { localStorage.removeItem(PUBLIC_CACHE_KEY); } catch (_) {}
@@ -1602,6 +1723,7 @@
     syncPublicSquadsFromAdmin();
     renderClassOptions(autoPickSlot, prevClass);
     renderStudentsTab();
+    renderCoachSquadsTab();
     renderPayStudents(prevPayStu1, prevPayStu2);
     if (adminData.role === 'head') renderReconcile();
     renderStats();
@@ -1638,7 +1760,7 @@
 
   function switchCoachTab(tab) {
     if (tab === 'tour') return;
-    ['att', 'students', 'pay', 'reconcile', 'stats'].forEach(t => {
+    ['att', 'students', 'squads', 'pay', 'reconcile', 'stats'].forEach(t => {
       document.getElementById('coach-tab-' + t).classList.toggle('hidden', t !== tab);
     });
     document.querySelectorAll('.coach-tab').forEach(btn => {
@@ -1646,10 +1768,11 @@
       btn.className = `coach-tab px-3.5 py-2 rounded-xl whitespace-nowrap ${active ? 'bg-blue-600 text-white' : 'bg-white border text-slate-700'} ${btn.id === 'tab-btn-reconcile' && adminData?.role !== 'head' ? 'hidden' : ''}`;
     });
     if (tab === 'students') renderStudentsTab();
+    if (tab === 'squads') renderCoachSquadsTab();
     if (tab === 'stats') renderStats();
   }
 
-  /* ==================== 學員總覽（精簡顯示前 2 堂＋體驗已滿標記） ==================== */
+  /* ==================== 學員瀏覽：球館兩大按鈕 ➔ 開課班別 ➔ 該班學員 ==================== */
   function getStudentStatusBadge(s) {
     if (s['身分'] === '暫停') return { cls: 'bg-slate-200 text-slate-600', txt: '暫停中' };
     if (s['身分'] === '體驗') {
@@ -1664,12 +1787,42 @@
     return { cls: 'bg-slate-100 text-slate-700', txt: `剩 ${s.remainingSessions} 堂` };
   }
 
-  function setStuVenueFilter(v) {
-    stuVenueFilter = v;
-    document.querySelectorAll('.stu-venue-btn').forEach(b => {
-      const active = b.dataset.v === v;
-      b.className = `stu-venue-btn px-3 py-1.5 rounded-lg ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}`;
-    });
+  function renderStudentCardHtml(s) {
+    const isPaused = s['身分'] === '暫停';
+    const stBadge = getStudentStatusBadge(s);
+    return `
+      <div class="p-3 border rounded-xl flex items-center justify-between gap-2 ${isPaused ? 'bg-slate-100/70 opacity-75' : 'bg-slate-50/50'}">
+        <div class="flex items-center gap-2.5 min-w-0">
+          ${avatarHtml(s['頭像連結'], 'w-11 h-11')}
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-bold text-sm text-slate-900">${s['姓名']}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stBadge.cls}">${stBadge.txt}</span>
+              ${s['梯隊'] ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${s['梯隊']}${s['背號'] ? ' #' + s['背號'] : ''}</span>` : ''}
+            </div>
+            <div class="text-[11px] text-slate-500 truncate">${s['常駐球館']}｜${formatClassSummary(s['常駐班別'], 2)}</div>
+            <div class="text-[11px]"><a href="tel:${s['家長手機']}" class="text-blue-600 font-semibold underline">📞 ${s['家長手機']}</a></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 shrink-0">
+          <div class="flex gap-1">
+            <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-[11px]">詳情/徽章</button>
+            <button onclick="openCoachStudentModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold text-[11px]">編輯</button>
+          </div>
+          ${s.needsRenewal ? `<button onclick="copyRenewalText('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px]">📋 複製提醒</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function selectStuVenue(venue) {
+    stuSelectedVenue = venue;
+    stuSelectedClass = '';
+    renderStudentsTab();
+  }
+
+  function openStuClass(slot) {
+    stuSelectedClass = slot;
     renderStudentsTab();
   }
 
@@ -1677,14 +1830,21 @@
     renewalOnly = !renewalOnly;
     const btn = document.getElementById('btn-renewal-only');
     btn.className = renewalOnly
-      ? 'px-3 py-1.5 rounded-lg bg-amber-500 text-white border border-amber-500'
-      : 'px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200';
+      ? 'px-3 py-1.5 rounded-lg bg-amber-500 text-white border border-amber-500 text-xs font-bold'
+      : 'px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold';
     renderStudentsTab();
+  }
+
+  function clearStuFilters() {
+    document.getElementById('stu-search').value = '';
+    if (renewalOnly) toggleRenewalFilter();
+    else renderStudentsTab();
   }
 
   function renderStudentsTab() {
     if (!adminData) return;
 
+    // 🎂 本月壽星橫幅
     const thisMM = todayStr().slice(5, 7);
     const bdayList = adminData.students.filter(s => s['身分'] !== '暫停' && s.birthday4 && s.birthday4.startsWith(thisMM));
     const bBanner = document.getElementById('birthday-banner');
@@ -1695,57 +1855,331 @@
       ).join('');
     } else bBanner.classList.add('hidden');
 
+    const pitouAll = adminData.students.filter(s => s['常駐球館'] === '埤頭館');
+    const yuanlinAll = adminData.students.filter(s => s['常駐球館'] === '員林館');
+    document.getElementById('venue-count-pitou').textContent = `${pitouAll.length} 位學員`;
+    document.getElementById('venue-count-yuanlin').textContent = `${yuanlinAll.length} 位學員`;
+    document.getElementById('stu-total-hint').textContent = `全俱樂部共 ${adminData.students.length} 位`;
+
     const q = (document.getElementById('stu-search')?.value || '').trim().toLowerCase();
-    const byVenue = adminData.students.filter(s => stuVenueFilter === '全部' || s['常駐球館'] === stuVenueFilter);
-    const filtered = byVenue.filter(s => {
-      if (renewalOnly && !s.needsRenewal) return false;
-      return !q || [s['姓名'], s['家長手機'], s['常駐班別'], s['梯隊']].some(x => String(x || '').toLowerCase().includes(q));
-    });
+    const isFilterMode = q !== '' || renewalOnly;
+    const venueSelector = document.getElementById('stu-venue-selector');
+    const panel = document.getElementById('stu-browse-panel');
 
-    const sessionCnt = byVenue.filter(s => s['身分'] === '正式' && !s.isMonthlyActive).length;
-    const monthCnt = byVenue.filter(s => s['身分'] === '正式' && s.isMonthlyActive).length;
-    const trialCnt = byVenue.filter(s => s['身分'] === '體驗').length;
-    const pausedCnt = byVenue.filter(s => s['身分'] === '暫停').length;
+    // 模式 A：正在搜尋或篩選待續費 ➔ 直接跨館列出結果
+    if (isFilterMode) {
+      venueSelector.classList.add('hidden');
+      const matched = adminData.students.filter(s => {
+        if (renewalOnly && !s.needsRenewal) return false;
+        return !q || [s['姓名'], s['家長手機'], s['常駐班別'], s['梯隊'], s['常駐球館']].some(x => String(x || '').toLowerCase().includes(q));
+      });
+      const titleText = renewalOnly && q
+        ? `⚠️ 待續費搜尋結果（${matched.length} 人）`
+        : (renewalOnly ? `⚠️ 兩館待續費／待購課名單（${matched.length} 人）` : `🔍 搜尋結果（${matched.length} 人）`);
+      panel.innerHTML = `
+        <div class="flex items-center justify-between border-b pb-2.5">
+          <span class="font-bold text-sm text-slate-800">${titleText}</span>
+          <button onclick="clearStuFilters()" class="text-xs text-blue-600 font-bold underline">返回球館班別</button>
+        </div>
+        <div class="space-y-2 text-xs">
+          ${matched.map(renderStudentCardHtml).join('') || '<p class="text-center text-slate-400 py-6">找不到符合條件的學員</p>'}
+        </div>
+      `;
+      return;
+    }
 
-    if (stuChartInstance) stuChartInstance.destroy();
-    stuChartInstance = new Chart(document.getElementById('stuStatsChart'), {
-      type: 'bar',
-      data: {
-        labels: ['堂數制', '月費吃到飽', '體驗生', '暫停'],
-        datasets: [{ label: `${stuVenueFilter}人數`, data: [sessionCnt, monthCnt, trialCnt, pausedCnt], backgroundColor: ['#1d4ed8', '#0ea5e9', '#10b981', '#94a3b8'], borderRadius: 8 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
-    });
+    // 模式 B：球館 ➔ 開課班別 ➔ 該班學員
+    venueSelector.classList.remove('hidden');
+    const activeBtnCls = 'p-4 rounded-2xl border-2 border-blue-600 bg-blue-600 text-white text-left transition shadow-md';
+    const idleBtnCls = 'p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-blue-300 text-left transition shadow-sm';
+    document.getElementById('btn-venue-pitou').className = stuSelectedVenue === '埤頭館' ? activeBtnCls : idleBtnCls;
+    document.getElementById('btn-venue-yuanlin').className = stuSelectedVenue === '員林館' ? activeBtnCls : idleBtnCls;
 
-    document.getElementById('stu-count-label').textContent = `共 ${filtered.length} 位學員（${stuVenueFilter}${renewalOnly ? '・僅顯示待續費/待購課' : ''}）`;
-    document.getElementById('students-overview-list').innerHTML = filtered.map(s => {
-      const isPaused = s['身分'] === '暫停';
-      const stBadge = getStudentStatusBadge(s);
-      return `
-        <div class="p-3 border rounded-xl flex items-center justify-between gap-2 ${isPaused ? 'bg-slate-100/70 opacity-75' : 'bg-slate-50/50'}">
-          <div class="flex items-center gap-2.5 min-w-0">
-            ${avatarHtml(s['頭像連結'], 'w-11 h-11')}
-            <div class="min-w-0 space-y-0.5">
+    const venueStudents = adminData.students.filter(s => s['常駐球館'] === stuSelectedVenue);
+    const venueClasses = adminData.classes.filter(c => c['球館'] === stuSelectedVenue);
+    const venueSlots = venueClasses.map(c => formatClassSlot(c));
+
+    // 歸類「未分班或暫停」學員，避免遺漏
+    const otherStudents = venueStudents.filter(s =>
+      s['身分'] === '暫停' || !venueSlots.some(slot => matchesClassSlot(s['常駐班別'], slot))
+    );
+
+    // 尚未點選特定班別 ➔ 顯示該館所有開課班別卡片
+    if (!stuSelectedClass) {
+      const classCardsHtml = venueClasses.map(c => {
+        const slot = formatClassSlot(c);
+        const cnt = venueStudents.filter(s => s['身分'] !== '暫停' && matchesClassSlot(s['常駐班別'], slot)).length;
+        const safeSlot = slot.replace(/'/g, "\\'");
+        return `
+          <button onclick="openStuClass('${safeSlot}')" class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50 hover:border-blue-300 flex items-center justify-between gap-2 text-left transition">
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-bold text-sm text-slate-900">${s['姓名']}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stBadge.cls}">${stBadge.txt}</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[11px]">${c['星期']}</span>
+                <span class="font-bold text-sm text-slate-900">${c['班別名稱']}</span>
+                <span class="text-xs text-slate-500 font-medium">${c['時段']}</span>
               </div>
-              <div class="text-[11px] text-slate-500 truncate">${s['常駐球館']}｜${formatClassSummary(s['常駐班別'], 2)}</div>
-              <div class="text-[11px]"><a href="tel:${s['家長手機']}" class="text-blue-600 font-semibold underline">📞 ${s['家長手機']}</a></div>
+              ${c['適合學員'] ? `<div class="text-[11px] text-slate-400 mt-1 truncate">${c['適合學員']}</div>` : ''}
             </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${cnt > 0 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'}">${cnt} 人</span>
+              <span class="text-slate-400 font-bold">›</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const otherCardHtml = otherStudents.length > 0 ? `
+        <button onclick="openStuClass('__OTHER__')" class="w-full p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-2 text-left transition">
+          <div>
+            <div class="font-bold text-sm text-slate-700">📂 未分班／暫停學員</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">尚未指定常駐時段，或目前為暫停狀態的學員</div>
           </div>
-          <div class="flex flex-col gap-1 shrink-0">
-            <div class="flex gap-1">
-              <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-[11px]">詳情/徽章</button>
-              <button onclick="openCoachStudentModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold text-[11px]">編輯</button>
-            </div>
-            ${s.needsRenewal ? `<button onclick="copyRenewalText('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px]">📋 複製提醒</button>` : ''}
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">${otherStudents.length} 人</span>
+            <span class="text-slate-400 font-bold">›</span>
+          </div>
+        </button>
+      ` : '';
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between border-b pb-2.5">
+          <h3 class="font-bold text-sm text-slate-900">📋 ${stuSelectedVenue}｜請選擇班別查看學員</h3>
+          <button onclick="openStuClass('__ALL__')" class="text-xs text-blue-600 font-bold underline">查看本館全部 (${venueStudents.length})</button>
+        </div>
+        <div class="space-y-2">
+          ${classCardsHtml || '<p class="text-xs text-slate-400 text-center py-4">此球館尚無開課資料</p>'}
+          ${otherCardHtml}
+        </div>
+      `;
+      return;
+    }
+
+    // 已點開某一班別 ➔ 顯示返回按鈕與該班學員列表
+    let targetList = [];
+    let headingTitle = '';
+    if (stuSelectedClass === '__ALL__') {
+      targetList = venueStudents;
+      headingTitle = `${stuSelectedVenue}｜全部學員`;
+    } else if (stuSelectedClass === '__OTHER__') {
+      targetList = otherStudents;
+      headingTitle = `${stuSelectedVenue}｜未分班／暫停學員`;
+    } else {
+      targetList = venueStudents.filter(s => s['身分'] !== '暫停' && matchesClassSlot(s['常駐班別'], stuSelectedClass));
+      headingTitle = `${stuSelectedVenue}｜${stuSelectedClass}`;
+    }
+
+    panel.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
+        <button onclick="openStuClass('')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-bold">← 返回${stuSelectedVenue}所有班別</button>
+        <span class="text-xs text-slate-500 font-bold">共 ${targetList.length} 位學員</span>
+      </div>
+      <h3 class="font-bold text-sm text-blue-900">${headingTitle}</h3>
+      <div class="space-y-2 text-xs">
+        ${targetList.map(renderStudentCardHtml).join('') || '<p class="text-center text-slate-400 py-6">此班別目前尚無常駐學員</p>'}
+      </div>
+    `;
+  }
+
+  /* ==================== 教練端：兩館共通梯隊清單與管理 ==================== */
+  function renderCoachSquadsTab() {
+    if (!adminData) return;
+    const squadStudents = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
+    const groups = {};
+    squadStudents.forEach(s => {
+      const k = String(s['梯隊']).trim();
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(s);
+    });
+    const sortedNames = sortSquadNames(Object.keys(groups));
+    const pitouCnt = squadStudents.filter(s => s['常駐球館'] === '埤頭館').length;
+    const yuanlinCnt = squadStudents.filter(s => s['常駐球館'] === '員林館').length;
+
+    document.getElementById('coach-squads-summary').textContent =
+      `共 ${sortedNames.length} 個梯隊、${squadStudents.length} 位成員（埤頭館 ${pitouCnt} 人・員林館 ${yuanlinCnt} 人）`;
+
+    document.getElementById('coach-squads-list').innerHTML = sortedNames.map(g => {
+      const members = sortByNumberAndName(groups[g], s => s['背號'], s => s['姓名']);
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border space-y-2.5">
+          <div class="flex items-center justify-between border-b pb-2">
+            <h4 class="font-bold text-sm text-blue-800">${g}</h4>
+            <span class="text-xs font-bold text-slate-500">${members.length} 人</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            ${members.map(s => {
+              const isFormal = s['身分'] === '正式';
+              const venueCls = s['常駐球館'] === '埤頭館' ? 'bg-indigo-50 text-indigo-700' : 'bg-sky-50 text-sky-700';
+              return `
+                <div class="p-2.5 rounded-xl border bg-slate-50/70 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-extrabold text-[11px]">#${s['背號'] || '-'}</span>
+                        <span class="font-bold text-sm text-slate-900">${s['姓名']}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${venueCls}">${s['常駐球館']}</span>
+                        ${!isFormal ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${s['身分']}（未公開）</span>` : ''}
+                      </div>
+                      <div class="text-[11px] text-slate-500 truncate mt-0.5">${formatClassSummary(s['常駐班別'], 2)}</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-1 shrink-0">
+                    <button onclick="openSquadAssignModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 font-bold text-[11px]">調整</button>
+                    <button onclick="quickRemoveFromSquad('${s['學生編號']}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[11px]">移出</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
-    }).join('') || '<p class="text-center text-slate-400 py-4">找不到符合的學員</p>';
+    }).join('') || '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border">目前尚無任何梯隊成員，請點上方「➕ 加入梯隊成員」從兩館學員挑選。</div>';
   }
 
+  function openSquadPickerModal() {
+    squadPickerVenue = '全部';
+    document.getElementById('sq-picker-search').value = '';
+    setSquadPickerVenue('全部');
+    document.getElementById('modal-squad-picker').classList.remove('hidden');
+  }
+
+  function setSquadPickerVenue(v) {
+    squadPickerVenue = v;
+    document.querySelectorAll('.sq-pick-vbtn').forEach(b => {
+      const act = b.dataset.v === v;
+      b.className = `sq-pick-vbtn flex-1 py-1.5 rounded-lg ${act ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+    });
+    renderSquadPickerList();
+  }
+
+  function renderSquadPickerList() {
+    const q = (document.getElementById('sq-picker-search').value || '').trim().toLowerCase();
+    const list = adminData.students.filter(s => {
+      if (squadPickerVenue !== '全部' && s['常駐球館'] !== squadPickerVenue) return false;
+      return !q || [s['姓名'], s['常駐班別'], s['梯隊'], s['常駐球館']].some(x => String(x || '').toLowerCase().includes(q));
+    }).sort((a, b) => {
+      // 尚未加入梯隊且為正式生優先排前面，方便挑選
+      const aHas = String(a['梯隊'] || '').trim() ? 1 : 0;
+      const bHas = String(b['梯隊'] || '').trim() ? 1 : 0;
+      if (aHas !== bHas) return aHas - bHas;
+      return String(a['姓名']).localeCompare(String(b['姓名']), 'zh-Hant');
+    });
+
+    document.getElementById('sq-picker-list').innerHTML = list.map(s => {
+      const curSquad = String(s['梯隊'] || '').trim();
+      return `
+        <div class="flex items-center justify-between gap-2 p-2 border rounded-xl bg-slate-50/70">
+          <div class="flex items-center gap-2 min-w-0">
+            ${avatarHtml(s['頭像連結'], 'w-9 h-9')}
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 truncate">
+                ${s['姓名']}
+                <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded ml-1">${s['常駐球館']}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">
+                ${curSquad ? `目前：${curSquad}${s['背號'] ? ' #' + s['背號'] : ''}` : formatClassSummary(s['常駐班別'], 1)}
+                ${s['身分'] !== '正式' ? `（${s['身分']}）` : ''}
+              </div>
+            </div>
+          </div>
+          <button onclick="openSquadAssignModal('${s['學生編號']}', true)" class="px-2.5 py-1.5 rounded-lg font-bold shrink-0 ${curSquad ? 'bg-slate-200 text-slate-700' : 'bg-blue-600 text-white'}">${curSquad ? '調整' : '加入'}</button>
+        </div>
+      `;
+    }).join('') || '<p class="text-slate-400 text-center py-4">找不到符合的學員</p>';
+  }
+
+  function openSquadAssignModal(sid, fromPicker = false) {
+    const s = adminData.students.find(x => x['學生編號'] === sid);
+    if (!s) return;
+    if (fromPicker) closeModal('modal-squad-picker');
+
+    document.getElementById('sq-assign-sid').value = sid;
+    document.getElementById('sq-assign-student-box').innerHTML = `
+      ${avatarHtml(s['頭像連結'], 'w-11 h-11')}
+      <div class="min-w-0">
+        <div class="font-bold text-sm text-slate-900">${s['姓名']}</div>
+        <div class="text-[11px] text-slate-500">${s['常駐球館']}｜${s['身分']}</div>
+      </div>
+    `;
+
+    const warnEl = document.getElementById('sq-assign-status-warn');
+    if (s['身分'] !== '正式') {
+      warnEl.textContent = `⚠️ 此學員目前為「${s['身分']}」身分；對外公開的梯隊專區只會顯示「正式」學員。`;
+      warnEl.classList.remove('hidden');
+    } else warnEl.classList.add('hidden');
+
+    const existingSquads = [...new Set(adminData.students.map(x => String(x['梯隊'] || '').trim()).filter(Boolean))];
+    const chips = sortSquadNames([...new Set([...DEFAULT_SQUAD_CHIPS, ...existingSquads])]);
+    document.getElementById('sq-quick-chips').innerHTML = chips.map(c =>
+      `<button type="button" onclick="document.getElementById('sq-assign-name').value='${c.replace(/'/g, "\\'")}'" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-blue-700 font-bold text-[11px]">${c}</button>`
+    ).join('');
+
+    const curSquad = String(s['梯隊'] || '').trim();
+    document.getElementById('sq-assign-name').value = curSquad;
+    document.getElementById('sq-assign-number').value = String(s['背號'] || '').trim();
+    document.getElementById('btn-sq-remove').classList.toggle('hidden', !curSquad);
+    document.getElementById('modal-squad-assign').classList.remove('hidden');
+  }
+
+  async function saveStudentSquadUpdate(sid, newSquad, newNumber) {
+    const s = adminData.students.find(x => x['學生編號'] === sid);
+    if (!s) return false;
+    const res = await apiPost({
+      action: 'saveStudent',
+      passcode: coachPasscode,
+      student: {
+        studentId: s['學生編號'],
+        trialDate: s['首次體驗日'] || '',
+        badgesStr: s['獲得徽章'] || '',
+        name: s['姓名'],
+        phone: s['家長手機'],
+        status: s['身分'],
+        plan: s['目前方案'],
+        birthday4: s.birthday4 || '',
+        venue: s['常駐球館'],
+        className: s['常駐班別'] || '',
+        squad: newSquad,
+        number: newNumber,
+        avatarChanged: false,
+        avatar: '',
+        note: s['備註'] || ''
+      }
+    });
+    if (res.ok) {
+      applyAdminData(res.data.adminData, false);
+      return true;
+    }
+    alert(res.error);
+    return false;
+  }
+
+  async function submitSquadAssign() {
+    const sid = document.getElementById('sq-assign-sid').value;
+    const squadName = document.getElementById('sq-assign-name').value.trim();
+    const numVal = document.getElementById('sq-assign-number').value.trim();
+    if (!squadName) return alert('請輸入或點選一個梯隊名稱（如 U10梯隊）');
+    const ok = await saveStudentSquadUpdate(sid, squadName, numVal);
+    if (ok) {
+      closeModal('modal-squad-assign');
+      alert('梯隊名單已更新！');
+    }
+  }
+
+  async function removeFromSquadInModal() {
+    const sid = document.getElementById('sq-assign-sid').value;
+    const s = adminData.students.find(x => x['學生編號'] === sid);
+    if (!s || !confirm(`確定將「${s['姓名']}」移出「${s['梯隊']}」嗎？（不會刪除學員資料）`)) return;
+    const ok = await saveStudentSquadUpdate(sid, '', s['背號'] || '');
+    if (ok) closeModal('modal-squad-assign');
+  }
+
+  async function quickRemoveFromSquad(sid) {
+    const s = adminData.students.find(x => x['學生編號'] === sid);
+    if (!s || !confirm(`確定將「${s['姓名']}」移出「${s['梯隊']}」嗎？（不會刪除學員資料）`)) return;
+    await saveStudentSquadUpdate(sid, '', s['背號'] || '');
+  }
+
+  /* ==================== 提醒文案、學員詳情與徽章 ==================== */
   function copyRenewalText(sid) {
     const s = adminData.students.find(x => x['學生編號'] === sid);
     if (!s) return;
@@ -1824,8 +2258,12 @@
     document.getElementById('cstu-status').value = s ? s['身分'] : '正式';
     document.getElementById('cstu-plan').value = s ? s['目前方案'] : '堂數制';
     document.getElementById('cstu-bday').value = s ? (s.birthday4 || '') : '';
-    document.getElementById('cstu-venue').value = s ? s['常駐球館'] : '埤頭館';
-    renderCoachStuClasses(s ? s['常駐班別'] : '');
+    const defaultVenue = s ? s['常駐球館'] : (stuSelectedVenue || '埤頭館');
+    document.getElementById('cstu-venue').value = defaultVenue;
+    const defaultClass = s
+      ? s['常駐班別']
+      : (stuSelectedClass && !stuSelectedClass.startsWith('__') ? stuSelectedClass : '');
+    renderCoachStuClasses(defaultClass);
     document.getElementById('cstu-squad').value = s ? (s['梯隊'] || '') : '';
     document.getElementById('cstu-number').value = s ? (s['背號'] || '') : '';
     document.getElementById('cstu-note').value = s ? (s['備註'] || '') : '';
@@ -1886,7 +2324,7 @@
     } else alert(res.error);
   }
 
-  /* ==================== 點名（含體驗限 1 次控管＋自動時段＋批次跑班） ==================== */
+  /* ==================== 點名（體驗限 1 次＋自動時段＋批次跑班） ==================== */
   function onAttDateOrVenueChange() {
     makeupSelected = [];
     renderClassOptions(true);
@@ -1938,7 +2376,6 @@
       const already = doneThisSessionIds.has(s['學生編號']);
       const todayCnt = todayCountMap[s['學生編號']] || 0;
       const stBadge = getStudentStatusBadge(s);
-      // 體驗生第 1 次扣 0 堂；體驗已滿（>=1次）則改扣 1 堂記為欠堂
       const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !s.trialExhausted ? 0 : 1);
       const isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
 
@@ -2087,7 +2524,6 @@
     const checks = [...document.querySelectorAll('.att-check:checked:not(:disabled)')];
     if (!checks.length) return alert('請至少勾選一位本場尚未點名的出席學員');
 
-    // 體驗生已用完免費 1 次時跳出明確提醒
     const overTrialNames = checks.filter(el => el.dataset.trialOver === 'true').map(el => el.dataset.name);
     if (overTrialNames.length > 0) {
       const ok = confirm(`⚠️ 以下學員已完成過「1 次免費體驗」：\n${overTrialNames.join('、')}\n\n本次點名將先扣 1 堂（記為欠堂，待購課後自動扣抵），確定送出嗎？`);
