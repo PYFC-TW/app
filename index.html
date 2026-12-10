@@ -800,11 +800,11 @@
 
   <div id="modal-makeup" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
     <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-2.5 max-h-[84vh] flex flex-col">
-      <h3 id="makeup-modal-title" class="font-bold text-sm">批次加入同館跑班／連上學員</h3>
-      <input id="makeup-search" oninput="renderMakeupList()" type="text" placeholder="輸入姓名或班別搜尋（已勾選會保留）..." class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
-      <select id="makeup-class-filter" onchange="renderMakeupList()" class="ios-input w-full rounded-xl px-3 py-2 text-xs"></select>
-      <div id="makeup-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 pr-1"></div>
-      <div class="flex gap-2 pt-1">
+      <h3 id="makeup-modal-title" class="font-bold text-sm shrink-0">批次加入同館跑班／連上學員</h3>
+      <input id="makeup-search" oninput="renderMakeupList()" type="text" placeholder="輸入姓名或班別搜尋（已勾選會保留）..." class="ios-input w-full rounded-xl px-3 py-2 text-xs shrink-0" />
+      <select id="makeup-class-filter" onchange="renderMakeupList()" class="ios-input w-full rounded-xl px-3 py-2.5 text-xs shrink-0 min-h-[38px]"></select>
+      <div id="makeup-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 min-h-0 pr-1"></div>
+      <div class="flex gap-2 pt-1 shrink-0">
         <button onclick="closeModal('modal-makeup')" class="px-4 py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
         <button id="btn-confirm-makeup" onclick="confirmAddMakeups()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">確認加入已選學員 (0 人)</button>
       </div>
@@ -2205,7 +2205,8 @@
     const cnt = document.querySelectorAll('.att-check:checked:not(:disabled)').length, btn = document.getElementById('btn-submit-att');
     btn.textContent = `送出本場點名（已勾選 ${cnt} 人）`; btn.style.opacity = cnt > 0 ? '1' : '0.55';
   }
-  function renderAttList() {
+  function renderAttList(preserveChecked = false) {
+    const prevCheckedIds = preserveChecked ? new Set([...document.querySelectorAll('.att-check:checked:not(:disabled)')].map(el => el.dataset.id)) : new Set();
     const date = document.getElementById('att-date').value || todayStr(), venue = document.getElementById('att-venue').value, cls = document.getElementById('att-class').value;
     const combined = [...adminData.students.filter(s => s['身分'] !== '暫停' && s['常駐球館'] === venue && matchesClassSlot(s['常駐班別'], cls)).map(s => ({ ...s, _makeup: false })), ...makeupSelected];
     const doneTodayVenue = adminData.attendance.filter(a => String(a['上課日期']) === date && a['實際球館'] === venue);
@@ -2215,7 +2216,7 @@
     document.getElementById('att-student-list').innerHTML = combined.map(s => {
       const sid = s['學生編號'], already = doneIds.has(sid), todayCnt = todayCntMap[sid] || 0, stBadge = getStudentStatusBadge(s);
       const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !s.trialExhausted ? 0 : 1), isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
-      const defaultChecked = s._makeup && !already;
+      const defaultChecked = (s._makeup || prevCheckedIds.has(sid)) && !already;
       const selectedPraises = attPraiseDraft[sid] || new Set();
       return `
         <div class="${already ? 'opacity-60' : ''}">
@@ -2279,7 +2280,7 @@
   }
   function confirmAddMakeups() {
     makeupDraftIds.forEach(sid => { const stu = adminData.students.find(s => s['學生編號'] === sid); if (stu && !makeupSelected.find(x => x['學生編號'] === sid)) makeupSelected.push({ ...stu, _makeup: true }); });
-    renderAttList(); closeModal('modal-makeup');
+    renderAttList(true); closeModal('modal-makeup');
   }
   function openTrialModal() { document.getElementById('modal-trial').classList.remove('hidden'); }
   async function saveTrialStudent() {
