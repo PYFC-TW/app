@@ -20,6 +20,7 @@
     :root,[data-theme="home"]{color-scheme:light;--bg-page:#f5f5f7;--bg-card:#ffffff;--bg-subtle:#f2f2f7;--bg-header:rgba(255,255,255,0.86);--border-line:#e5e5ea;--border-strong:#d1d1d6;--text-main:#1d1d1f;--text-sub:#515154;--text-muted:#86868b;--accent:#000000;--accent-inv:#ffffff;--link-blue:#0066cc;--toast-bg:#1d1d1f;--toast-text:#ffffff;}
     [data-theme="away"]{color-scheme:dark;--bg-page:#000000;--bg-card:#1c1c1e;--bg-subtle:#2c2c2e;--bg-header:rgba(28,28,30,0.86);--border-line:#2c2c2e;--border-strong:#3a3a3c;--text-main:#f5f5f7;--text-sub:#c7c7cc;--text-muted:#8e8e93;--accent:#ffffff;--accent-inv:#000000;--link-blue:#2997ff;--toast-bg:#ffffff;--toast-text:#000000;}
     *{-webkit-tap-highlight-color:transparent;}
+    html,body{overflow-x:hidden;max-width:100%;}
     body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans TC","Segoe UI",sans-serif;background-color:var(--bg-page);color:var(--text-main);transition:background-color .2s,color .2s;}
     .font-sport{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
     .tabular-nums{font-variant-numeric:tabular-nums;}
@@ -526,7 +527,7 @@
             </div>
           </div>
 
-          <div id="stu-filter-results" class="hidden ios-card rounded-2xl p-4 space-y-3"></div>
+          <div id="stu-filter-results" class="hidden ios-card rounded-2xl p-4 space-y-3 overflow-hidden"></div>
 
           <div id="stu-hierarchy-wrap">
             <div class="lg:grid lg:grid-cols-12 lg:gap-4 items-start space-y-4 lg:space-y-0">
@@ -1866,8 +1867,8 @@
   function renderStudentCardHtml(s) {
     const stBadge = getStudentStatusBadge(s);
     return `
-      <div class="p-3 rounded-xl ios-subtle flex items-center justify-between gap-2 ${s['身分'] === '暫停' ? 'opacity-65' : ''}">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="p-3 rounded-xl ios-subtle flex items-center justify-between gap-2 min-w-0 max-w-full overflow-hidden ${s['身分'] === '暫停' ? 'opacity-65' : ''}">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -1917,7 +1918,7 @@
     if (q !== '' || renewalOnly) {
       hierWrap.classList.add('hidden'); filterBox.classList.remove('hidden');
       const matched = adminData.students.filter(s => (!renewalOnly || s.needsRenewal) && (!q || [s['姓名'],s['家長手機'],s['常駐班別'],s['梯隊'],s['常駐球館']].some(x => String(x || '').toLowerCase().includes(q))));
-      filterBox.innerHTML = `<div class="flex items-center justify-between border-b ios-border pb-2.5"><span class="font-bold text-sm">${renewalOnly ? '待續費／待購課名單' : '跨館搜尋結果'}（${matched.length} 人）</span><button onclick="clearStuFilters()" class="text-xs ios-link font-bold underline">返回球館班別</button></div><div class="grid md:grid-cols-2 gap-2 text-xs">${matched.map(renderStudentCardHtml).join('') || '<p class="md:col-span-2 text-center ios-text-muted py-6">找不到符合條件的學員</p>'}</div>`;
+      filterBox.innerHTML = `<div class="flex items-center justify-between border-b ios-border pb-2.5"><span class="font-bold text-sm">${renewalOnly ? '待續費／待購課名單' : '跨館搜尋結果'}（${matched.length} 人）</span><button onclick="clearStuFilters()" class="text-xs ios-link font-bold underline">返回球館班別</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs min-w-0">${matched.map(renderStudentCardHtml).join('') || '<p class="md:col-span-2 text-center ios-text-muted py-6">找不到符合條件的學員</p>'}</div>`;
       return;
     }
 
