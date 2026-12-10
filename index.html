@@ -1160,9 +1160,10 @@
     document.getElementById('home-content-list').innerHTML = publicData.home.map(h => {
       const text = String(h['內文或社群連結'] || h['內容或連結'] || '').trim();
       const isUrl = text.startsWith('http://') || text.startsWith('https://');
+      const linkedText = escapeHtml(text).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener" class="ios-link underline font-bold break-all">$1 ↗</a>');
       const contentHtml = isUrl
-        ? `<a href="${text}" target="_blank" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full btn-primary text-xs font-bold">前往觀看 ↗</a>`
-        : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${escapeHtml(text)}</p>`;
+        ? `<a href="${text}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full btn-primary text-xs font-bold">前往觀看 ↗</a>`
+        : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${linkedText}</p>`;
       return `
         <div class="py-3.5 first:pt-0 last:pb-0">
           <div class="flex items-center justify-between gap-2">
