@@ -36,6 +36,7 @@
     .ios-input{background-color:var(--bg-card);border:1px solid var(--border-strong);color:var(--text-main);}
     .ios-input:focus{outline:none;border-color:var(--accent);}
     .ios-input::placeholder{color:var(--text-muted);}
+    input.ios-input,select.ios-input{max-width:100%;min-width:0;box-sizing:border-box;}
     .theme-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:999px;border:1px solid var(--border-strong);background:var(--bg-subtle);cursor:pointer;}
     .theme-track{width:24px;height:14px;border-radius:999px;background:#1d1d1f;position:relative;transition:background .2s;}
     [data-theme="away"] .theme-track{background:#ffffff;}
@@ -280,7 +281,7 @@
         <div id="parent-bank-info" class="text-xs ios-text-sub ios-subtle p-3 rounded-xl leading-relaxed"></div>
 
         <div class="grid sm:grid-cols-2 gap-2">
-          <select id="transfer-plan" onchange="onParentPlanChange()" class="ios-input rounded-xl px-3 py-2 text-xs font-semibold">
+          <select id="transfer-plan" onchange="onParentPlanChange()" class="ios-input w-full min-w-0 rounded-xl px-3 py-2 text-xs font-semibold">
             <optgroup label="埤頭館方案">
               <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
               <option value="pitou_lead">埤頭館｜領袖班 8堂 ($2,000)</option>
@@ -293,9 +294,9 @@
               <option value="yuanlin_month">員林館｜包月吃到飽 ($2,400)</option>
             </optgroup>
           </select>
-          <div class="flex gap-2">
-            <input id="transfer-amount" type="number" placeholder="實轉金額" class="ios-input w-28 rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
-            <input id="transfer-last5" type="tel" maxlength="5" placeholder="後五碼(5位數)" class="ios-input flex-1 rounded-xl px-3 py-2 text-xs tabular-nums" />
+          <div class="grid grid-cols-2 gap-2 min-w-0">
+            <input id="transfer-amount" type="number" placeholder="實轉金額" class="ios-input w-full min-w-0 rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
+            <input id="transfer-last5" type="tel" maxlength="5" placeholder="後五碼(5位數)" class="ios-input w-full min-w-0 rounded-xl px-3 py-2 text-xs tabular-nums" />
           </div>
         </div>
 
