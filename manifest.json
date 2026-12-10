@@ -1,0 +1,17 @@
+{
+  "name": "平原足球 PYFC｜數位平台",
+  "short_name": "平原足球 PYFC",
+  "description": "平原足球俱樂部 PYFC 線上點名、專屬球員卡與對帳平台",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
