@@ -569,12 +569,30 @@
         <!-- 4-4 快速入帳 -->
         <div id="coach-tab-pay" class="hidden px-4 sm:px-0">
           <div class="ios-card rounded-2xl p-5 max-w-2xl space-y-3.5 text-sm">
-            <div class="border-b ios-border pb-2.5">
-              <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PAYMENT ENTRY</div>
-              <h3 class="font-bold text-base">快速收費與贈課入帳</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
+              <div>
+                <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PAYMENT ENTRY</div>
+                <h3 class="font-bold text-base">快速收費與贈課入帳</h3>
+              </div>
+              <div class="flex p-0.5 rounded-full ios-subtle text-[11px] font-bold">
+                <button type="button" onclick="setPayVenueFilter('全部')" data-pv="全部" class="pay-vbtn px-2.5 py-0.5 rounded-full transition btn-primary">全部</button>
+                <button type="button" onclick="setPayVenueFilter('埤頭館')" data-pv="埤頭館" class="pay-vbtn px-2.5 py-0.5 rounded-full transition ios-text-sub">埤頭館</button>
+                <button type="button" onclick="setPayVenueFilter('員林館')" data-pv="員林館" class="pay-vbtn px-2.5 py-0.5 rounded-full transition ios-text-sub">員林館</button>
+              </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-2.5">
-              <select id="pay-student" onchange="onPayStudentChange()" class="ios-input rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+              <!-- 主學員即時搜尋選單 -->
+              <div class="relative" id="pay-picker-1">
+                <div class="relative">
+                  <input id="pay-stu-search-1" type="text" autocomplete="off" placeholder="搜尋學員姓名、編號或手機..."
+                         oninput="filterPayPicker(1)" onfocus="filterPayPicker(1)"
+                         class="ios-input w-full rounded-xl pl-3 pr-8 py-2.5 text-xs font-semibold" />
+                  <button type="button" id="pay-stu-clear-1" onclick="clearPayPicker(1)"
+                          class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full ios-subtle flex items-center justify-center text-[10px] ios-text-sub font-bold">✕</button>
+                </div>
+                <input type="hidden" id="pay-student" value="" />
+                <div id="pay-stu-dropdown-1" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto rounded-xl ios-card shadow-xl divide-y ios-border"></div>
+              </div>
               <select id="pay-plan" onchange="autoCalcPrice()" class="ios-input rounded-xl px-3 py-2.5 text-xs font-semibold">
                 <optgroup label="埤頭館方案">
                   <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
@@ -606,7 +624,18 @@
             <div id="pay-sibling-box" class="hidden p-3 rounded-xl ios-subtle space-y-2">
               <div class="text-xs font-bold ios-text-sub">第 2 位手足與方案（可跨班選擇）</div>
               <div class="grid sm:grid-cols-2 gap-2">
-                <select id="pay-student2" onchange="onPayStudent2Change()" class="ios-input rounded-xl px-3 py-2 text-xs"></select>
+                <!-- 第 2 位手足即時搜尋選單 -->
+                <div class="relative" id="pay-picker-2">
+                  <div class="relative">
+                    <input id="pay-stu-search-2" type="text" autocomplete="off" placeholder="搜尋第 2 位手足姓名..."
+                           oninput="filterPayPicker(2)" onfocus="filterPayPicker(2)"
+                           class="ios-input w-full rounded-xl pl-3 pr-8 py-2 text-xs font-semibold" />
+                    <button type="button" id="pay-stu-clear-2" onclick="clearPayPicker(2)"
+                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full ios-subtle flex items-center justify-center text-[10px] ios-text-sub font-bold">✕</button>
+                  </div>
+                  <input type="hidden" id="pay-student2" value="" />
+                  <div id="pay-stu-dropdown-2" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-xl ios-card shadow-xl divide-y ios-border"></div>
+                </div>
                 <select id="pay-plan2" onchange="autoCalcPrice()" class="ios-input rounded-xl px-3 py-2 text-xs">
                   <optgroup label="埤頭館方案">
                     <option value="pitou_char">埤頭館｜品格班 8堂 ($1,800)</option>
@@ -924,7 +953,7 @@
   let currentTheme = 'home', publicData = null, homeScheduleVenue = '埤頭館';
   let parentData = null, parentPhone = '', parentBirthday = '', activeChildIdx = 0, activeParentSubTab = 'ledger';
   let adminData = null, avatarMap = {}, coachPasscode = '', activeCoachName = '', activeCoachTab = 'dash', dashVenue = '埤頭館';
-  let lbPeriod = 'week', lbVenue = '全部';
+  let lbPeriod = 'week', lbVenue = '全部', payVenueFilter = '全部';
   let attPraiseDraft = {}; // { studentId: Set<string> }
   let makeupSelected = [], makeupDraftIds = new Set(), stuSelectedVenue = '埤頭館', stuSelectedClass = '', renewalOnly = false, squadPickerVenue = '全部';
   let detailStudentId = '', detailBadgesDraft = [], coachAvatarChanged = false, parentAvatarChanged = false;
@@ -2257,23 +2286,124 @@
     }
   }
 
-  /* ==================== 入帳與核帳 ==================== */
+  /* ==================== 入帳與核帳（即時搜尋選單） ==================== */
   function defaultPlanKeyForStudent(stu) {
     if (!stu) return 'pitou_char';
     const isCharOnly = String(stu['常駐班別'] || '').includes('品格') && !String(stu['常駐班別'] || '').includes('領袖');
     return stu['常駐球館'] === '員林館' ? (isCharOnly ? 'yuanlin_char' : 'yuanlin_lead') : (isCharOnly ? 'pitou_char' : 'pitou_lead');
   }
-  function renderPayStudents(prev1 = '', prev2 = '') {
-    const opts = adminData.students.map(s => `<option value="${s['學生編號']}">${s['姓名']} (${s['常駐球館']})</option>`).join('');
-    const s1 = document.getElementById('pay-student'), s2 = document.getElementById('pay-student2');
-    s1.innerHTML = opts; s2.innerHTML = opts;
-    if (prev1 && adminData.students.some(s => s['學生編號'] === prev1)) s1.value = prev1;
-    if (prev2 && adminData.students.some(s => s['學生編號'] === prev2)) s2.value = prev2;
-    onPayStudentChange(); onPayStudent2Change();
+  function setPayVenueFilter(v) {
+    payVenueFilter = v;
+    document.querySelectorAll('.pay-vbtn').forEach(b => {
+      b.className = `pay-vbtn px-2.5 py-0.5 rounded-full transition ${b.dataset.pv === v ? 'btn-primary' : 'ios-text-sub'}`;
+    });
+    if (!document.getElementById('pay-stu-dropdown-1').classList.contains('hidden')) filterPayPicker(1);
+    if (!document.getElementById('pay-stu-dropdown-2').classList.contains('hidden')) filterPayPicker(2);
   }
-  function quickPay(sid) { switchCoachTab('pay'); document.getElementById('pay-student').value = sid; onPayStudentChange(); }
-  function onPayStudentChange() { document.getElementById('pay-plan').value = defaultPlanKeyForStudent(adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student').value)); autoCalcPrice(); }
-  function onPayStudent2Change() { document.getElementById('pay-plan2').value = defaultPlanKeyForStudent(adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student2').value)); autoCalcPrice(); }
+  function getPayHiddenId(slot) { return slot === 2 ? 'pay-student2' : 'pay-student'; }
+  function filterPayPicker(slot) {
+    if (!adminData?.students) return;
+    const input = document.getElementById(`pay-stu-search-${slot}`);
+    const box = document.getElementById(`pay-stu-dropdown-${slot}`);
+    const clearBtn = document.getElementById(`pay-stu-clear-${slot}`);
+    const hidden = document.getElementById(getPayHiddenId(slot));
+    const kw = (input.value || '').trim().toLowerCase();
+    clearBtn.classList.toggle('hidden', !kw && !hidden.value);
+
+    // 若使用者重新打字且與已選標籤不同，先清空 hidden 避免誤送前一位
+    const curStu = hidden.value ? adminData.students.find(s => s['學生編號'] === hidden.value) : null;
+    const curLabel = curStu ? `${curStu['姓名']} (${curStu['常駐球館']})` : '';
+    if (curStu && input.value.trim() !== curLabel) hidden.value = '';
+
+    const searchKw = (curStu && input.value.trim() === curLabel) ? '' : kw;
+    const list = adminData.students
+      .filter(s => {
+        if (payVenueFilter !== '全部' && s['常駐球館'] !== payVenueFilter) return false;
+        if (!searchKw) return s['身分'] !== '暫停';
+        const hay = `${s['姓名'] || ''} ${s['學生編號'] || ''} ${s['家長手機'] || ''}`.toLowerCase();
+        return hay.includes(searchKw);
+      })
+      .sort((a, b) => ((a['身分'] === '暫停' ? 1 : 0) - (b['身分'] === '暫停' ? 1 : 0)) || String(a['姓名'] || '').localeCompare(String(b['姓名'] || ''), 'zh-Hant'))
+      .slice(0, 25);
+
+    if (!list.length) {
+      box.innerHTML = '<div class="p-3 text-xs ios-text-muted text-center">找不到符合的學員</div>';
+    } else {
+      box.innerHTML = list.map(s => {
+        const stBadge = getStudentStatusBadge(s);
+        return `
+          <button type="button" onclick="selectPayPicker(${slot}, '${s['學生編號']}')"
+                  class="w-full text-left px-3 py-2 text-xs hover:opacity-80 flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="font-bold truncate">${escapeHtml(s['姓名'])} <span class="font-sport font-normal ios-text-muted">${escapeHtml(s['學生編號'])}</span></div>
+              <div class="text-[10px] ios-text-muted truncate">${escapeHtml(s['常駐球館'] || '')}｜${escapeHtml(formatClassSummary(s['常駐班別'], 1))}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${stBadge.cls}">${stBadge.txt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+    box.classList.remove('hidden');
+  }
+  function selectPayPicker(slot, sid) {
+    const stu = (adminData?.students || []).find(s => s['學生編號'] === sid);
+    const hidden = document.getElementById(getPayHiddenId(slot));
+    const input = document.getElementById(`pay-stu-search-${slot}`);
+    const box = document.getElementById(`pay-stu-dropdown-${slot}`);
+    const clearBtn = document.getElementById(`pay-stu-clear-${slot}`);
+    if (stu) {
+      hidden.value = stu['學生編號'];
+      input.value = `${stu['姓名']} (${stu['常駐球館']})`;
+      clearBtn.classList.remove('hidden');
+    } else {
+      hidden.value = '';
+      input.value = '';
+      clearBtn.classList.add('hidden');
+    }
+    box.classList.add('hidden');
+    if (slot === 2) onPayStudent2Change(); else onPayStudentChange();
+  }
+  function clearPayPicker(slot) {
+    document.getElementById(getPayHiddenId(slot)).value = '';
+    const input = document.getElementById(`pay-stu-search-${slot}`);
+    input.value = '';
+    document.getElementById(`pay-stu-clear-${slot}`).classList.add('hidden');
+    input.focus();
+    filterPayPicker(slot);
+  }
+  document.addEventListener('click', e => {
+    [1, 2].forEach(slot => {
+      const wrap = document.getElementById(`pay-picker-${slot}`);
+      if (wrap && !wrap.contains(e.target)) document.getElementById(`pay-stu-dropdown-${slot}`)?.classList.add('hidden');
+    });
+  });
+
+  function renderPayStudents(prev1 = '', prev2 = '') {
+    if (prev1 && adminData.students.some(s => s['學生編號'] === prev1)) selectPayPicker(1, prev1);
+    else {
+      document.getElementById('pay-student').value = '';
+      document.getElementById('pay-stu-search-1').value = '';
+      document.getElementById('pay-stu-clear-1').classList.add('hidden');
+    }
+    if (prev2 && adminData.students.some(s => s['學生編號'] === prev2)) selectPayPicker(2, prev2);
+    else {
+      document.getElementById('pay-student2').value = '';
+      document.getElementById('pay-stu-search-2').value = '';
+      document.getElementById('pay-stu-clear-2').classList.add('hidden');
+    }
+    autoCalcPrice();
+  }
+  function quickPay(sid) { switchCoachTab('pay'); selectPayPicker(1, sid); }
+  function onPayStudentChange() {
+    const stu = adminData?.students?.find(s => s['學生編號'] === document.getElementById('pay-student').value);
+    if (stu) document.getElementById('pay-plan').value = defaultPlanKeyForStudent(stu);
+    autoCalcPrice();
+  }
+  function onPayStudent2Change() {
+    const stu = adminData?.students?.find(s => s['學生編號'] === document.getElementById('pay-student2').value);
+    if (stu) document.getElementById('pay-plan2').value = defaultPlanKeyForStudent(stu);
+    autoCalcPrice();
+  }
   function toggleSibling() { const on = document.getElementById('pay-sibling').checked; document.getElementById('pay-sibling-box').classList.toggle('hidden', !on); if (on) onPayStudent2Change(); else autoCalcPrice(); }
   function togglePayMethod() { document.getElementById('pay-last5').classList.toggle('hidden', document.getElementById('pay-method').value !== '轉帳'); }
   function autoCalcPrice() {
@@ -2295,7 +2425,9 @@
     document.getElementById('pay-amount').value = price;
   }
   async function savePayment() {
-    const stu1 = adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student').value), p1 = PLANS[document.getElementById('pay-plan').value];
+    const stu1 = adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student').value);
+    if (!stu1) return showToast('請先搜尋並選擇要入帳的學員');
+    const p1 = PLANS[document.getElementById('pay-plan').value];
     const isSib = document.getElementById('pay-sibling').checked, useCpn = document.getElementById('pay-coupon').checked;
     const method = p1.isGift ? '贈課' : document.getElementById('pay-method').value, last5 = document.getElementById('pay-last5').value.trim();
     if (method === '轉帳' && !/^\d{5}$/.test(last5)) return showToast('銀行轉帳必須填寫完整的 5 位數字後五碼', 3000);
@@ -2305,6 +2437,7 @@
     const items = [];
     if (isSib && !p1.isGift) {
       const stu2 = adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student2').value);
+      if (!stu2) return showToast('請搜尋並選擇第 2 位手足學員');
       if (stu2['學生編號'] === stu1['學生編號']) return showToast('手足優惠請選擇兩位不同學員');
       const p2 = PLANS[document.getElementById('pay-plan2').value] || p1, gross = totalAmt + (useCpn ? 300 : 0), amt2 = Math.round(gross * (p2.amount / (p1.amount + p2.amount)));
       items.push({ studentId: stu1['學生編號'], name: stu1['姓名'], planName: planName1, sessions: p1.sessions, expiry: expiry1, isSibling: true, lineDiscount: useCpn ? -300 : 0, amount: totalAmt - amt2, method, handlerOrLast5: handler });
