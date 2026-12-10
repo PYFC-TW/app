@@ -298,10 +298,29 @@
               <option value="yuanlin_14">員林館｜14堂方案 ($4,800)</option>
               <option value="yuanlin_month">員林館｜包月吃到飽 ($2,400)</option>
             </optgroup>
+            <optgroup label="其他">
+              <option value="custom">其他／專案方案（請填寫說明）</option>
+            </optgroup>
           </select>
           <div class="grid grid-cols-2 gap-2 min-w-0">
             <input id="transfer-amount" type="number" placeholder="實轉金額" class="ios-input w-full min-w-0 rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
             <input id="transfer-last5" type="tel" maxlength="5" placeholder="後五碼(5位數)" class="ios-input w-full min-w-0 rounded-xl px-3 py-2 text-xs tabular-nums" />
+          </div>
+        </div>
+
+        <div id="transfer-custom-box" class="hidden p-3 rounded-xl ios-subtle space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold ios-text-sub">專案方案說明（必填）</span>
+            <div class="flex p-0.5 rounded-full ios-card text-[11px] font-bold">
+              <button type="button" onclick="setParentCustomKind('session')" data-pck="session" class="pck-btn px-2.5 py-0.5 rounded-full transition btn-primary">堂數制</button>
+              <button type="button" onclick="setParentCustomKind('monthly')" data-pck="monthly" class="pck-btn px-2.5 py-0.5 rounded-full transition ios-text-sub">包月制</button>
+            </div>
+          </div>
+          <input id="transfer-custom-note" type="text" placeholder="請填寫方案內容（例：與教練確認之專案、多堂數調整等）" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+          <div id="transfer-custom-sess-row" class="flex items-center gap-2">
+            <span class="font-bold ios-text-sub whitespace-nowrap">本次堂數：</span>
+            <input id="transfer-custom-sessions" type="number" min="1" max="100" placeholder="例：8" class="ios-input w-24 rounded-lg px-2.5 py-1 text-xs font-bold tabular-nums" />
+            <span class="text-[11px] ios-text-muted">堂（不確定可留空，由總教練核定）</span>
           </div>
         </div>
 
@@ -614,7 +633,37 @@
                 <optgroup label="優惠贈課">
                   <option value="gift_1">推薦贈課 (+1堂 / $0)</option>
                 </optgroup>
+                <optgroup label="特殊／專案方案">
+                  <option value="custom">特殊／專案方案（自訂堂數與金額）</option>
+                </optgroup>
               </select>
+            </div>
+
+            <div id="pay-custom-box" class="hidden p-3 rounded-xl ios-subtle space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold ios-text-sub">專案方案設定</span>
+                <div class="flex flex-wrap gap-1">
+                  <button type="button" onclick="applyCoachCustomPreset('彰化舊生專案', 'session', 8)" class="px-2 py-0.5 rounded-full ios-card font-bold text-[11px] hover:opacity-80">彰化舊生專案</button>
+                  <button type="button" onclick="applyCoachCustomPreset('客製堂數專案', 'session', 8)" class="px-2 py-0.5 rounded-full ios-card font-bold text-[11px] hover:opacity-80">客製堂數</button>
+                  <button type="button" onclick="applyCoachCustomPreset('專案包月吃到飽', 'monthly', 0)" class="px-2 py-0.5 rounded-full ios-card font-bold text-[11px] hover:opacity-80">專案包月</button>
+                </div>
+              </div>
+              <input id="pay-custom-name" type="text" placeholder="方案名稱（例：彰化舊生 8堂、專案客製）" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-semibold" />
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex p-0.5 rounded-full ios-card text-[11px] font-bold">
+                  <button type="button" onclick="setCoachCustomKind('session')" data-cck="session" class="cck-btn px-2.5 py-0.5 rounded-full transition btn-primary">堂數制</button>
+                  <button type="button" onclick="setCoachCustomKind('monthly')" data-cck="monthly" class="cck-btn px-2.5 py-0.5 rounded-full transition ios-text-sub">包月制</button>
+                </div>
+                <div id="pay-custom-sess-wrap" class="flex items-center gap-2">
+                  <input id="pay-custom-sessions" type="number" min="1" max="100" value="8" placeholder="堂數" class="ios-input w-20 rounded-lg px-2.5 py-1 text-xs font-bold tabular-nums" />
+                  <span class="ios-text-sub font-bold">堂</span>
+                  <select id="pay-custom-months" class="ios-input rounded-lg px-2 py-1 text-xs font-semibold">
+                    <option value="3">效期 3 個月</option>
+                    <option value="6" selected>效期 6 個月</option>
+                    <option value="12">效期 12 個月</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div id="pay-month-box" class="hidden flex items-center gap-2 ios-subtle rounded-xl px-3 py-2 text-xs">
@@ -987,7 +1036,8 @@
     yuanlin_lead:  { name: '員林館領袖班 7堂', sessions: 7,  months: 6,  amount: 2400, isMonth: false, isGift: false },
     yuanlin_14:    { name: '員林館 14堂方案',  sessions: 14, months: 12, amount: 4800, isMonth: false, isGift: false },
     yuanlin_month: { name: '員林館包月吃到飽', sessions: 0,  months: 0,  amount: 2400, isMonth: true,  isGift: false },
-    gift_1:        { name: '推薦贈課 1堂',     sessions: 1,  months: 6,  amount: 0,    isMonth: false, isGift: true }
+    gift_1:        { name: '推薦贈課 1堂',     sessions: 1,  months: 6,  amount: 0,    isMonth: false, isGift: true },
+    custom:        { name: '專案方案',         sessions: 0,  months: 6,  amount: 0,    isMonth: false, isGift: false, isCustom: true }
   };
 
   let currentTheme = 'home', publicData = null, homeScheduleVenue = '埤頭館';
@@ -1702,11 +1752,26 @@
     const res = await apiPost({ action: 'parentUpdateStudent', phone: parentPhone, birthday: parentBirthday, studentId: c['學生編號'], name, avatarChanged: parentAvatarChanged, avatar: document.getElementById('pedit-avatar-data').value, parentNote: document.getElementById('pedit-note').value.trim() });
     if (res.ok) { parentData = res.data; closeModal('modal-parent-edit'); renderParentCard(); showToast('學員資料已更新'); } else showToast(res.error, 3500);
   }
+  let parentCustomKind = 'session', coachCustomKind = 'session';
+  function setParentCustomKind(kind) {
+    parentCustomKind = kind;
+    document.querySelectorAll('.pck-btn').forEach(b => b.className = `pck-btn px-2.5 py-0.5 rounded-full transition ${b.dataset.pck === kind ? 'btn-primary' : 'ios-text-sub'}`);
+    document.getElementById('transfer-custom-sess-row').classList.toggle('hidden', kind !== 'session');
+    document.getElementById('transfer-month-box').classList.toggle('hidden', kind !== 'monthly');
+    if (kind === 'monthly' && !document.getElementById('transfer-month').value) document.getElementById('transfer-month').value = defaultMonthlyTargetYM();
+  }
   function onParentPlanChange() {
-    const p = PLANS[document.getElementById('transfer-plan').value]; if (!p) return;
-    document.getElementById('transfer-amount').value = p.amount;
-    document.getElementById('transfer-month-box').classList.toggle('hidden', !p.isMonth);
-    if (p.isMonth && !document.getElementById('transfer-month').value) document.getElementById('transfer-month').value = defaultMonthlyTargetYM();
+    const key = document.getElementById('transfer-plan').value, p = PLANS[key]; if (!p) return;
+    const isCustom = !!p.isCustom;
+    document.getElementById('transfer-custom-box').classList.toggle('hidden', !isCustom);
+    if (isCustom) {
+      document.getElementById('transfer-amount').value = '';
+      setParentCustomKind(parentCustomKind);
+    } else {
+      document.getElementById('transfer-amount').value = p.amount;
+      document.getElementById('transfer-month-box').classList.toggle('hidden', !p.isMonth);
+      if (p.isMonth && !document.getElementById('transfer-month').value) document.getElementById('transfer-month').value = defaultMonthlyTargetYM();
+    }
   }
   function copyBankInfo() { navigator.clipboard.writeText(parentData.bankInfo); showToast('已複製匯款帳號資訊'); }
   async function submitParentTransfer() {
@@ -1714,12 +1779,30 @@
     const last5 = document.getElementById('transfer-last5').value.trim(), amount = Number(document.getElementById('transfer-amount').value);
     if (!/^\d{5}$/.test(last5)) return showToast('請輸入完整的 5 位數字帳號後五碼');
     if (!amount || amount <= 0) return showToast('請確認實轉金額');
-    let planName = p.name, expiryStr = '';
-    if (p.isMonth) { const ym = document.getElementById('transfer-month').value || defaultMonthlyTargetYM(); planName = `${p.name} (${ym})`; expiryStr = getMonthEndStr(ym); }
-    else expiryStr = addMonthsLocal(p.months);
-    const res = await apiPost({ action: 'parentReportTransfer', phone: parentPhone, birthday: parentBirthday, studentId: c['學生編號'], name: c['姓名'], category: '課程', planName, sessions: p.sessions, expiry: expiryStr, amount, last5 });
+    let planName = p.name, sessions = p.sessions, expiryStr = '', customNote = '';
+    if (p.isCustom) {
+      customNote = document.getElementById('transfer-custom-note').value.trim();
+      if (!customNote) return showToast('請填寫專案方案說明（例：與教練確認之專案內容）', 3000);
+      if (parentCustomKind === 'monthly') {
+        const ym = document.getElementById('transfer-month').value || defaultMonthlyTargetYM();
+        planName = `專案包月｜${customNote} (${ym})`;
+        sessions = 0;
+        expiryStr = getMonthEndStr(ym);
+      } else {
+        sessions = Math.max(0, Number(document.getElementById('transfer-custom-sessions').value || 0));
+        planName = `專案方案｜${customNote}`;
+        expiryStr = addMonthsLocal(6);
+      }
+    } else if (p.isMonth) {
+      const ym = document.getElementById('transfer-month').value || defaultMonthlyTargetYM();
+      planName = `${p.name} (${ym})`; expiryStr = getMonthEndStr(ym);
+    } else {
+      expiryStr = addMonthsLocal(p.months);
+    }
+    const res = await apiPost({ action: 'parentReportTransfer', phone: parentPhone, birthday: parentBirthday, studentId: c['學生編號'], name: c['姓名'], category: '課程', planName, sessions, expiry: expiryStr, amount, last5, note: customNote });
     if (res.ok) {
       document.getElementById('transfer-last5').value = '';
+      if (p.isCustom) { document.getElementById('transfer-custom-note').value = ''; document.getElementById('transfer-custom-sessions').value = ''; }
       if (res.data.parentData) { parentData = res.data.parentData; renderParentCard(); }
       switchParentSubTab('ledger');
       showToast('已送出轉帳回報！總教練確認後將更新堂數', 3500);
@@ -2537,9 +2620,32 @@
   }
   function toggleSibling() { const on = document.getElementById('pay-sibling').checked; document.getElementById('pay-sibling-box').classList.toggle('hidden', !on); if (on) onPayStudent2Change(); else autoCalcPrice(); }
   function togglePayMethod() { document.getElementById('pay-last5').classList.toggle('hidden', document.getElementById('pay-method').value !== '轉帳'); }
+  function setCoachCustomKind(kind) {
+    coachCustomKind = kind;
+    document.querySelectorAll('.cck-btn').forEach(b => b.className = `cck-btn px-2.5 py-0.5 rounded-full transition ${b.dataset.cck === kind ? 'btn-primary' : 'ios-text-sub'}`);
+    document.getElementById('pay-custom-sess-wrap').classList.toggle('hidden', kind !== 'session');
+    document.getElementById('pay-month-box').classList.toggle('hidden', kind !== 'monthly');
+    if (kind === 'monthly' && !document.getElementById('pay-month').value) document.getElementById('pay-month').value = defaultMonthlyTargetYM();
+  }
+  function applyCoachCustomPreset(name, kind, sessions) {
+    document.getElementById('pay-custom-name').value = name;
+    setCoachCustomKind(kind);
+    if (kind === 'session' && sessions > 0) document.getElementById('pay-custom-sessions').value = sessions;
+  }
   function autoCalcPrice() {
     const p1Key = document.getElementById('pay-plan').value, p1 = PLANS[p1Key]; if (!p1) return;
     const sib = document.getElementById('pay-sibling'), cpn = document.getElementById('pay-coupon');
+    const isCustom = !!p1.isCustom;
+    document.getElementById('pay-custom-box').classList.toggle('hidden', !isCustom);
+    if (isCustom) {
+      sib.checked = false; sib.disabled = true;
+      document.getElementById('pay-sibling-box').classList.add('hidden');
+      document.getElementById('pay-options-row').classList.remove('hidden');
+      document.getElementById('coupon-warn').classList.toggle('hidden', !cpn.checked);
+      setCoachCustomKind(coachCustomKind);
+      if (document.getElementById('pay-amount').value === '0') document.getElementById('pay-amount').value = '';
+      return;
+    }
     document.getElementById('pay-month-box').classList.toggle('hidden', !p1.isMonth);
     if (p1.isMonth && !document.getElementById('pay-month').value) document.getElementById('pay-month').value = defaultMonthlyTargetYM();
     if (p1.isGift) { sib.checked = false; cpn.checked = false; document.getElementById('pay-options-row').classList.add('hidden'); document.getElementById('pay-sibling-box').classList.add('hidden'); document.getElementById('coupon-warn').classList.add('hidden'); document.getElementById('pay-amount').value = 0; return; }
@@ -2563,23 +2669,62 @@
     const method = p1.isGift ? '贈課' : document.getElementById('pay-method').value, last5 = document.getElementById('pay-last5').value.trim();
     if (method === '轉帳' && !/^\d{5}$/.test(last5)) return showToast('銀行轉帳必須填寫完整的 5 位數字後五碼', 3000);
     const handler = method === '轉帳' ? '後五碼 ' + last5 : activeCoachName, totalAmt = p1.isGift ? 0 : Number(document.getElementById('pay-amount').value);
-    let planName1 = p1.name, expiry1 = p1.isMonth ? getMonthEndStr(document.getElementById('pay-month').value || defaultMonthlyTargetYM()) : addMonthsLocal(p1.months);
-    if (p1.isMonth) planName1 = `${p1.name} (${document.getElementById('pay-month').value || defaultMonthlyTargetYM()})`;
+    let planName1 = p1.name, sessions1 = p1.sessions, expiry1 = '';
+    if (p1.isCustom) {
+      const cname = document.getElementById('pay-custom-name').value.trim();
+      if (!cname) return showToast('請填寫特殊／專案方案名稱');
+      if (isNaN(totalAmt) || totalAmt < 0) return showToast('請填寫實收金額');
+      if (coachCustomKind === 'monthly') {
+        const ym = document.getElementById('pay-month').value || defaultMonthlyTargetYM();
+        planName1 = `${cname.includes('包月') || cname.includes('月費') ? cname : '專案包月｜' + cname} (${ym})`;
+        sessions1 = 0;
+        expiry1 = getMonthEndStr(ym);
+      } else {
+        sessions1 = Number(document.getElementById('pay-custom-sessions').value || 0);
+        if (!sessions1 || sessions1 <= 0) return showToast('請輸入正確的購買堂數');
+        const months = Number(document.getElementById('pay-custom-months').value || 6);
+        planName1 = `${cname} ${sessions1}堂`;
+        expiry1 = addMonthsLocal(months);
+      }
+    } else if (p1.isMonth) {
+      const ym = document.getElementById('pay-month').value || defaultMonthlyTargetYM();
+      planName1 = `${p1.name} (${ym})`; expiry1 = getMonthEndStr(ym);
+    } else {
+      expiry1 = addMonthsLocal(p1.months);
+    }
     const items = [];
-    if (isSib && !p1.isGift) {
+    if (isSib && !p1.isGift && !p1.isCustom) {
       const stu2 = adminData.students.find(s => s['學生編號'] === document.getElementById('pay-student2').value);
       if (!stu2) return showToast('請搜尋並選擇第 2 位手足學員');
       if (stu2['學生編號'] === stu1['學生編號']) return showToast('手足優惠請選擇兩位不同學員');
       const p2 = PLANS[document.getElementById('pay-plan2').value] || p1, gross = totalAmt + (useCpn ? 300 : 0), amt2 = Math.round(gross * (p2.amount / (p1.amount + p2.amount)));
-      items.push({ studentId: stu1['學生編號'], name: stu1['姓名'], planName: planName1, sessions: p1.sessions, expiry: expiry1, isSibling: true, lineDiscount: useCpn ? -300 : 0, amount: totalAmt - amt2, method, handlerOrLast5: handler });
+      items.push({ studentId: stu1['學生編號'], name: stu1['姓名'], planName: planName1, sessions: sessions1, expiry: expiry1, isSibling: true, lineDiscount: useCpn ? -300 : 0, amount: totalAmt - amt2, method, handlerOrLast5: handler });
       items.push({ studentId: stu2['學生編號'], name: stu2['姓名'], planName: p2.name, sessions: p2.sessions, expiry: addMonthsLocal(p2.months), isSibling: true, lineDiscount: 0, amount: amt2, method, handlerOrLast5: handler });
-    } else items.push({ studentId: stu1['學生編號'], name: stu1['姓名'], planName: planName1, sessions: p1.sessions, expiry: expiry1, isSibling: false, lineDiscount: useCpn ? -300 : 0, amount: totalAmt, method, handlerOrLast5: handler });
+    } else items.push({ studentId: stu1['學生編號'], name: stu1['姓名'], planName: planName1, sessions: sessions1, expiry: expiry1, isSibling: false, lineDiscount: useCpn ? -300 : 0, amount: totalAmt, method, handlerOrLast5: handler });
     const res = await apiPost({ action: 'submitPayment', passcode: coachPasscode, items });
-    if (res.ok) { document.getElementById('pay-last5').value = ''; applyAdminData(res.data.adminData, false); showToast(method === '轉帳' ? `轉帳已登記（${res.data.billNo}），待總教練核帳` : `入帳成功（${res.data.billNo}），堂數已更新`, 3500); }
+    if (res.ok) { document.getElementById('pay-last5').value = ''; if (p1.isCustom) document.getElementById('pay-custom-name').value = ''; applyAdminData(res.data.adminData, false); showToast(method === '轉帳' ? `轉帳已登記（${res.data.billNo}），待總教練核帳` : `入帳成功（${res.data.billNo}），堂數已更新`, 3500); }
   }
   function renderReconcile() {
     const pending = adminData.payments.filter(p => p['對帳狀態'] === '待核帳');
-    document.getElementById('pending-transfers').innerHTML = pending.map(p => `<div class="p-3 rounded-xl ios-subtle flex justify-between items-center gap-2"><div class="min-w-0"><div class="font-bold truncate">${p['姓名']}｜${p['方案或賽事名稱']}</div><div class="text-[11px] ios-text-muted">${p['繳費日期']}・${p['經手教練或後五碼']}・<span class="font-sport text-sm font-extrabold">$${p['實收金額']}</span></div></div><div class="flex gap-1.5 shrink-0"><button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',true)" class="tag-ok px-2.5 py-1 rounded-full font-bold">確認</button><button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',false)" class="tag-danger px-2.5 py-1 rounded-full font-bold">退回</button></div></div>`).join('') || '<p class="ios-text-muted py-2">目前無待核對轉帳</p>';
+    document.getElementById('pending-transfers').innerHTML = pending.map((p, idx) => {
+      const planStr = String(p['方案或賽事名稱'] || '');
+      const isMonthly = planStr.includes('包月') || planStr.includes('月費');
+      const curSess = Number(p['購買堂數'] || 0);
+      const sessInputId = `rec-sess-${idx}`;
+      return `<div class="p-3 rounded-xl ios-subtle space-y-2">
+        <div class="flex justify-between items-start gap-2">
+          <div class="min-w-0">
+            <div class="font-bold break-words">${escapeHtml(p['姓名'])}｜${escapeHtml(planStr)}</div>
+            <div class="text-[11px] ios-text-muted mt-0.5">${p['繳費日期']}・${escapeHtml(p['經手教練或後五碼'])}・<span class="font-sport text-sm font-extrabold">$${Number(p['實收金額']).toLocaleString()}</span></div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',true,'${isMonthly ? '' : sessInputId}')" class="tag-ok px-2.5 py-1 rounded-full font-bold">確認</button>
+            <button onclick="approvePay('${p['帳單編號']}','${p['學生編號']}',false,'')" class="tag-danger px-2.5 py-1 rounded-full font-bold">退回</button>
+          </div>
+        </div>
+        ${!isMonthly ? `<div class="flex items-center gap-2 pt-1.5 border-t ios-border text-[11px]"><span class="ios-text-sub font-bold">核定堂數：</span><input id="${sessInputId}" type="number" min="0" max="100" value="${curSess}" class="ios-input w-16 rounded-lg px-2 py-0.5 text-xs font-bold tabular-nums text-center" /><span class="ios-text-muted">堂（可微調後按確認）</span></div>` : ''}
+      </div>`;
+    }).join('') || '<p class="ios-text-muted py-2">目前無待核對轉帳</p>';
     const cashRows = adminData.payments.filter(p => p['對帳狀態'] === '已入帳' && p['付款方式'] === '現金' && p['現金繳回狀態'] === '教練代收中'), byCoach = {};
     cashRows.forEach(r => { const k = r['經手教練或後五碼'] || '未標記教練'; (byCoach[k] ||= { total: 0, items: [] }).items.push(r); byCoach[k].total += Number(r['實收金額'] || 0); });
     document.getElementById('pending-cash').innerHTML = Object.keys(byCoach).map(k => {
@@ -2588,7 +2733,7 @@
     }).join('') || '<p class="ios-text-muted py-2">目前無待繳回現金</p>';
     document.getElementById('recent-confirmed-pay').innerHTML = adminData.payments.filter(p => p['對帳狀態'] === '已入帳').slice(-16).reverse().map(p => `<div class="flex justify-between items-center p-2.5 rounded-xl ios-subtle gap-2"><div class="min-w-0"><div class="font-bold truncate">${p['繳費日期']}｜${p['姓名']}・${p['方案或賽事名稱']}</div><div class="text-[11px] ios-text-muted">${p['付款方式']} $${Number(p['實收金額']).toLocaleString()}（${p['經手教練或後五碼']}）</div></div><button onclick="voidConfirmedPay('${p['帳單編號']}','${p['學生編號']}','${p['姓名']}','${p['方案或賽事名稱']}',${Number(p['實收金額'])})" class="px-2.5 py-1 rounded-full tag-danger font-bold shrink-0">作廢</button></div>`).join('') || '<p class="ios-text-muted">尚無已入帳紀錄</p>';
   }
-  async function approvePay(billNo, studentId, approve) { const res = await apiPost({ action: 'approvePayment', passcode: coachPasscode, billNo, studentId, approve }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast(approve ? '已確認入帳並更新堂數' : '已退回該筆轉帳'); } else showToast(res.error, 3500); }
+  async function approvePay(billNo, studentId, approve, sessInputId = '') { const payload = { action: 'approvePayment', passcode: coachPasscode, billNo, studentId, approve }; if (approve && sessInputId) { const el = document.getElementById(sessInputId); if (el && el.value !== '') payload.overrideSessions = Number(el.value); } const res = await apiPost(payload); if (res.ok) { applyAdminData(res.data.adminData, false); showToast(approve ? '已確認入帳並更新堂數' : '已退回該筆轉帳'); } else showToast(res.error, 3500); }
   async function settleSingleCash(billNo, studentId, name, amt) { if (!confirm(`確認已收回「${name}」這筆現金 $${amt} 嗎？`)) return; const res = await apiPost({ action: 'settleCash', passcode: coachPasscode, targets: [{ billNo, studentId }] }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast('已標記單筆現金收回'); } }
   async function settleCoachCashBatch(enc, coachName, total) { if (!confirm(`確認已收回「${coachName}」全部待繳現金 $${total.toLocaleString()} 嗎？`)) return; const res = await apiPost({ action: 'settleCash', passcode: coachPasscode, targets: JSON.parse(decodeURIComponent(enc)) }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast(`已收回 ${coachName} 全部現金`); } }
   async function voidConfirmedPay(billNo, studentId, name, planName, amt) { if (!confirm(`確定要將「${name}｜${planName} ($${amt})」標記為異常作廢嗎？\n作廢後該筆堂數將立即扣除。`)) return; const res = await apiPost({ action: 'voidPayment', passcode: coachPasscode, billNo, studentId }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast('已作廢該筆入帳紀錄'); } else showToast(res.error, 3500); }
