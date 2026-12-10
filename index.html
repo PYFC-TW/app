@@ -2,9 +2,16 @@
 <html lang="zh-Hant" data-theme="home">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>平原足球 PYFC｜數位平台（測試版）</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>平原足球 PYFC｜數位平台</title>
+  <!-- PWA 與手機桌面專屬黑底白線 LOGO 設定 -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="平原足球 PYFC" />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -17,7 +24,7 @@
     .font-sport{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
     .tabular-nums{font-variant-numeric:tabular-nums;}
     .ios-header{background-color:var(--bg-header);border-bottom:1px solid var(--border-line);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);}
-    .ios-bottom-nav{background-color:var(--bg-header);border-top:1px solid var(--border-line);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);}
+    .ios-bottom-nav{background-color:var(--bg-header);border-top:1px solid var(--border-line);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding-bottom:env(safe-area-inset-bottom);}
     .ios-card{background-color:var(--bg-card);border:1px solid var(--border-line);}
     .ios-subtle{background-color:var(--bg-subtle);border:1px solid var(--border-line);}
     .ios-border{border-color:var(--border-line);}
@@ -49,7 +56,7 @@
     .tag-neutral{background:var(--bg-subtle);color:var(--text-sub);}
   </style>
 </head>
-<body class="pb-20 lg:pb-12 min-h-screen overflow-x-hidden">
+<body class="pb-24 lg:pb-12 min-h-screen overflow-x-hidden">
 
   <!-- 頂部全域導覽列 -->
   <header class="ios-header sticky top-0 z-40">
@@ -89,7 +96,7 @@
     <div class="bg-black text-white border-b border-white/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
         <div class="space-y-4 max-w-xl">
-          <div class="font-sport text-xs uppercase tracking-[0.22em] text-neutral-400 font-bold">PINGYUAN FOOTBALL CLUB • YUANLIN × PITOU • v4.8</div>
+          <div class="font-sport text-xs uppercase tracking-[0.22em] text-neutral-400 font-bold">PINGYUAN FOOTBALL CLUB • YUANLIN × PITOU • v4.9</div>
           <h1 class="font-sport italic font-extrabold text-6xl sm:text-7xl tracking-tight leading-[0.92]">KEEP ON GOING</h1>
           <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">彰化青訓足球俱樂部｜線上點名、專屬球員卡與購課對帳平台。</p>
           <div class="flex flex-wrap gap-3 pt-1">
@@ -231,8 +238,19 @@
 
         <div id="card-stats" class="grid grid-cols-3 divide-x divide-white/15 bg-white/[0.06] border border-white/10 rounded-2xl py-3 text-center"></div>
 
-        <div id="card-badges-wrap" class="hidden pt-1">
-          <div id="card-badges" class="flex flex-wrap gap-1.5"></div>
+        <!-- 永久累計：課堂表現稱讚 -->
+        <div id="card-praises-wrap" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-sport text-[11px] uppercase tracking-[0.14em] text-neutral-400 font-bold">TRAINING PRAISES 課堂表現累計</span>
+            <span id="card-praises-total" class="font-sport text-xs text-neutral-300 font-bold tabular-nums"></span>
+          </div>
+          <div id="card-praises-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- 榮譽徽章（支援週／月／年小字時間標記） -->
+        <div id="card-badges-wrap" class="hidden pt-1 space-y-2">
+          <div class="font-sport text-[11px] uppercase tracking-[0.14em] text-neutral-400 font-bold">HONOR BADGES 榮譽徽章</div>
+          <div id="card-badges" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs font-bold">
@@ -394,6 +412,32 @@
               </div>
             </div>
 
+            <!-- 週／月／年課堂表現排行榜 ＋ 一鍵頒發最佳徽章 -->
+            <div class="md:col-span-2 ios-card rounded-2xl p-4 space-y-3 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
+                <div>
+                  <div class="flex items-baseline gap-2">
+                    <h3 class="font-bold text-sm">課堂表現排行榜與最佳評選</h3>
+                    <span id="lb-period-tag" class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold"></span>
+                  </div>
+                  <p class="text-[11px] ios-text-muted mt-0.5">依點名時發放的稱讚次數自動排行，可一鍵頒發帶期別小字的最佳徽章</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <div class="flex p-0.5 rounded-full ios-subtle text-[11px] font-bold">
+                    <button onclick="setLbPeriod('week')" class="lb-pbtn px-2.5 py-0.5 rounded-full transition" data-p="week">本週</button>
+                    <button onclick="setLbPeriod('month')" class="lb-pbtn px-2.5 py-0.5 rounded-full transition" data-p="month">本月</button>
+                    <button onclick="setLbPeriod('year')" class="lb-pbtn px-2.5 py-0.5 rounded-full transition" data-p="year">今年</button>
+                  </div>
+                  <div class="flex p-0.5 rounded-full ios-subtle text-[11px] font-bold">
+                    <button onclick="setLbVenue('全部')" class="lb-vbtn px-2 py-0.5 rounded-full transition" data-v="全部">全部</button>
+                    <button onclick="setLbVenue('埤頭館')" class="lb-vbtn px-2 py-0.5 rounded-full transition" data-v="埤頭館">埤頭</button>
+                    <button onclick="setLbVenue('員林館')" class="lb-vbtn px-2 py-0.5 rounded-full transition" data-v="員林館">員林</button>
+                  </div>
+                </div>
+              </div>
+              <div id="dash-leaderboard-list" class="grid sm:grid-cols-2 gap-2 text-xs"></div>
+            </div>
+
             <div class="ios-card rounded-2xl p-4 space-y-3 min-w-0">
               <div class="flex items-center justify-between border-b ios-border pb-2.5">
                 <div class="flex items-baseline gap-2">
@@ -426,9 +470,9 @@
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <h3 class="font-bold text-base leading-tight">現場點名</h3>
-                    <div class="font-sport text-[11px] uppercase tracking-wider ios-text-muted">ATTENDANCE</div>
+                    <div class="text-[11px] ios-text-muted">勾選出席後可順手點擊課堂稱讚（選填）</div>
                   </div>
-                  <span id="att-session-done-badge" class="text-xs px-2.5 py-1 rounded-full ios-subtle font-bold tabular-nums">本場已點 0 人</span>
+                  <span id="att-session-done-badge" class="text-xs px-2.5 py-1 rounded-full ios-subtle font-bold tabular-nums shrink-0">本場已點 0 人</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <select id="att-venue" onchange="onAttDateOrVenueChange()" class="ios-input rounded-xl px-3 py-2 text-xs font-bold">
@@ -510,7 +554,7 @@
           </div>
         </div>
 
-        <!-- 4-3 兩館共通梯隊清單（修正手機版寬度溢出對齊） -->
+        <!-- 4-3 兩館共通梯隊清單 -->
         <div id="coach-tab-squads" class="hidden px-4 sm:px-0 space-y-4">
           <div class="ios-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0">
@@ -748,14 +792,45 @@
     </div>
   </div>
 
+  <!-- 學員詳情＋自訂新增／移除徽章管理 -->
   <div id="modal-stu-detail" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
-    <div class="ios-card rounded-2xl p-5 w-full max-w-md space-y-3 max-h-[86vh] overflow-y-auto text-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-md space-y-3.5 max-h-[88vh] overflow-y-auto text-xs">
       <div class="flex items-center justify-between border-b ios-border pb-2"><h3 id="detail-stu-title" class="font-bold text-base"></h3><button onclick="closeModal('modal-stu-detail')" class="ios-text-muted font-bold text-sm px-1">✕</button></div>
       <div id="detail-stu-summary" class="grid grid-cols-2 gap-2 ios-subtle p-3 rounded-xl"></div>
-      <div class="p-3 rounded-xl ios-subtle space-y-2">
-        <div class="flex items-center justify-between"><h4 class="font-bold">發放球員卡徽章（點選即切換）</h4><button onclick="saveDetailBadges()" class="btn-primary px-3 py-1 rounded-full font-bold text-[11px]">儲存徽章</button></div>
-        <div id="detail-badge-picker" class="flex flex-wrap gap-1.5"></div>
+      <div id="detail-stu-praises" class="grid grid-cols-4 gap-1.5 text-center"></div>
+
+      <!-- 升級版徽章管理：已頒發（可 × 移除）、週月年最佳快發、常用快選、自訂新增 -->
+      <div class="p-3.5 rounded-xl ios-subtle space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-sm">球員卡徽章管理</h4>
+          <button onclick="saveDetailBadges()" class="btn-primary px-3.5 py-1.5 rounded-full font-bold text-[11px]">儲存徽章</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] ios-text-muted font-bold">已獲得徽章（點 × 移除）</div>
+          <div id="detail-assigned-badges" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t ios-border">
+          <div class="text-[11px] ios-text-muted font-bold">快速頒發當期最佳（自動帶入期別小字）</div>
+          <div id="detail-mvp-quick" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t ios-border">
+          <div class="text-[11px] ios-text-muted font-bold">自訂新增徽章</div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <input id="custom-badge-title" type="text" placeholder="稱號（如 🥈 縣長盃）" class="col-span-6 ios-input rounded-xl px-2.5 py-1.5 text-xs" />
+            <input id="custom-badge-sub" type="text" placeholder="小字（如 亞軍）" class="col-span-4 ios-input rounded-xl px-2.5 py-1.5 text-xs" />
+            <button type="button" onclick="addCustomDetailBadge()" class="col-span-2 btn-primary rounded-xl font-bold text-xs">＋</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t ios-border">
+          <div class="text-[11px] ios-text-muted font-bold">常用稱號快選（點擊加入／移除）</div>
+          <div id="detail-badge-picker" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
+
       <div><h4 class="font-bold ios-text-sub mb-1.5">購課方案與點名對帳</h4><div id="detail-stu-packages" class="space-y-2"></div></div>
       <button onclick="closeModal('modal-stu-detail')" class="w-full py-2.5 rounded-full ios-subtle font-bold">關閉</button>
     </div>
@@ -821,12 +896,18 @@
 
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzPAMvW_U5I_VQJk_76aktGdfkvuatWDQSAhfhvJvv-NZtmTgGrtgZGNirC0-8gw-Ba/exec';
-  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v48';
-  const THEME_KEY = 'pyfc_theme_v48';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbysPBfkYkEVpwFOB1e9cLcn_u-kTeldVl853GAcZDK1EmZlmlWk0JMhZQjDZA2fXcw/exec';
+  const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v49';
+  const THEME_KEY = 'pyfc_theme_v49';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
   const LAST_VIEW_KEY = 'pyfc_last_view';
 
+  const PRESET_PRAISES = [
+    { key: '🔥 火熱表現', icon: '🔥', short: '火熱表現' },
+    { key: '🎯 非常專注', icon: '🎯', short: '非常專注' },
+    { key: '💪 態度積極', icon: '💪', short: '態度積極' },
+    { key: '⚡ 技術突破', icon: '⚡', short: '技術突破' }
+  ];
   const PRESET_BADGES = ['🔥 練習超認真','⚡ 盤帶小旋風','🛡️ 防守鐵壁','🤝 團隊好夥伴','🎯 射門神準','💪 永不放棄','🧠 戰術小達人','🌟 進步神速'];
   const DEFAULT_SQUAD_CHIPS = ['U6梯隊','U8梯隊','U10梯隊','U12梯隊','U15梯隊'];
   const PLANS = {
@@ -843,6 +924,8 @@
   let currentTheme = 'home', publicData = null, homeScheduleVenue = '埤頭館';
   let parentData = null, parentPhone = '', parentBirthday = '', activeChildIdx = 0, activeParentSubTab = 'ledger';
   let adminData = null, avatarMap = {}, coachPasscode = '', activeCoachName = '', activeCoachTab = 'dash', dashVenue = '埤頭館';
+  let lbPeriod = 'week', lbVenue = '全部';
+  let attPraiseDraft = {}; // { studentId: Set<string> }
   let makeupSelected = [], makeupDraftIds = new Set(), stuSelectedVenue = '埤頭館', stuSelectedClass = '', renewalOnly = false, squadPickerVenue = '全部';
   let detailStudentId = '', detailBadgesDraft = [], coachAvatarChanged = false, parentAvatarChanged = false;
   let exportFormat = '4:5', exportStyle = 'dark', exportDataUrl = '', toastTimer = null;
@@ -878,6 +961,7 @@
   }
   window.addEventListener('resize', () => { applyTheme(currentTheme); if (adminData && activeCoachTab === 'students') renderStudentsTab(); });
 
+  function escapeHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function normalizePhone(raw) { return String(raw || '').replace(/[\s\-()]/g, ''); }
   function isValidTwMobile(raw) { return /^09\d{8}$/.test(normalizePhone(raw)); }
   function showParentPhoneError(msg) { const el = document.getElementById('parent-phone-error'); el.textContent = msg; el.classList.remove('hidden'); }
@@ -914,6 +998,56 @@
     const upcoming = sameDay.find(c => { const r = parseTimeRangeMins(c['時段']); return r && r.start > nowM; });
     return formatClassSlot(upcoming || sameDay[sameDay.length - 1]);
   }
+
+  /* ==================== 週／月／年計算與徽章小字解析 ==================== */
+  function getISOWeekInfo(dateStr) {
+    const [y, m, d] = (dateStr || todayStr()).split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+    return { year: dt.getUTCFullYear(), week: weekNo, label: `${dt.getUTCFullYear()} W${String(weekNo).padStart(2, '0')}` };
+  }
+  function getPeriodMeta(period) {
+    const today = todayStr();
+    if (period === 'week') {
+      const w = getISOWeekInfo(today);
+      return { tag: w.label, badge: `🏆 本週最佳|${w.label}`, btnLabel: `頒發 ${w.label} 最佳` };
+    }
+    if (period === 'month') {
+      const ymDot = today.slice(0, 7).replace('-', '.');
+      return { tag: ymDot, badge: `🏅 本月最佳|${ymDot}`, btnLabel: `頒發 ${ymDot} 最佳` };
+    }
+    const yr = today.slice(0, 4);
+    return { tag: `${yr} 年度`, badge: `👑 年度最佳|${yr} 年度`, btnLabel: `頒發 ${yr} 年度最佳` };
+  }
+  function isDateInPeriod(dateStr, period) {
+    if (!dateStr) return false;
+    const today = todayStr();
+    if (period === 'week') return getISOWeekInfo(dateStr).label === getISOWeekInfo(today).label;
+    if (period === 'month') return String(dateStr).slice(0, 7) === today.slice(0, 7);
+    return String(dateStr).slice(0, 4) === today.slice(0, 4);
+  }
+  function parseBadge(raw) {
+    const parts = String(raw || '').split('|');
+    return { title: (parts[0] || '').trim(), sub: (parts[1] || '').trim() };
+  }
+  function formatBadgePlain(raw) {
+    const b = parseBadge(raw);
+    return b.sub ? `${b.title} (${b.sub})` : b.title;
+  }
+  function renderBadgeChipDark(raw) {
+    const b = parseBadge(raw);
+    const isMvp = b.title.includes('最佳');
+    if (b.sub) {
+      return `<div class="px-3 py-1.5 rounded-2xl ${isMvp ? 'bg-amber-400/15 border border-amber-400/50' : 'bg-white/10 border border-white/20'} flex flex-col items-center leading-tight">
+        <span class="text-[11px] font-extrabold ${isMvp ? 'text-amber-300' : 'text-white'}">${escapeHtml(b.title)}</span>
+        <span class="font-sport text-[10px] tracking-wider ${isMvp ? 'text-amber-200/85' : 'text-neutral-400'} mt-0.5">${escapeHtml(b.sub)}</span>
+      </div>`;
+    }
+    return `<span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-bold flex items-center">${escapeHtml(b.title)}</span>`;
+  }
   function getStudentAllBadges(c) {
     const auto = [];
     if (c.totalAttCount >= 50) auto.push('🥇 累積50堂');
@@ -922,6 +1056,7 @@
     if (c.matchCount >= 1) auto.push('🏆 賽事戰將');
     return [...auto, ...(c.badges || [])];
   }
+
   function defaultLogoImg(cls = 'w-3/4 h-3/4') { return `<img src="logo.png" alt="PYFC" onerror="this.outerHTML='<span class=\\'font-sport font-extrabold text-xs\\'>PYFC</span>'" class="${cls} object-contain" />`; }
   function avatarHtml(url, sizeCls = 'w-10 h-10') { const clean = String(url || '').trim(); return `<div class="${sizeCls} rounded-full ios-subtle overflow-hidden flex items-center justify-center shrink-0">${clean ? `<img src="${clean}" class="w-full h-full object-cover" />` : defaultLogoImg('w-3/4 h-3/4 opacity-85')}</div>`; }
 
@@ -1027,15 +1162,15 @@
       const isUrl = text.startsWith('http://') || text.startsWith('https://');
       const contentHtml = isUrl
         ? `<a href="${text}" target="_blank" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full btn-primary text-xs font-bold">前往觀看 ↗</a>`
-        : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${text}</p>`;
+        : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${escapeHtml(text)}</p>`;
       return `
         <div class="py-3.5 first:pt-0 last:pb-0">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-[10px] px-2 py-0.5 rounded-full ios-subtle font-bold shrink-0">${h['類型']}</span>
-              <span class="font-bold text-sm truncate">${h['標題']}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ios-subtle font-bold shrink-0">${escapeHtml(h['類型'])}</span>
+              <span class="font-bold text-sm truncate">${escapeHtml(h['標題'])}</span>
             </div>
-            <span class="font-sport text-xs ios-text-muted shrink-0 tabular-nums">${h['發布日期'] || ''}</span>
+            <span class="font-sport text-xs ios-text-muted shrink-0 tabular-nums">${escapeHtml(h['發布日期'] || '')}</span>
           </div>
           ${contentHtml}
         </div>
@@ -1047,12 +1182,12 @@
     document.getElementById('home-venues').innerHTML = `
       <div class="space-y-2">
         <div class="flex items-baseline justify-between"><span class="font-bold text-sm">埤頭館</span><span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PITOU</span></div>
-        <div class="text-xs ios-text-sub leading-relaxed">${publicData.venues.pitou}</div>
+        <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.pitou)}</div>
         <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy" src="https://maps.google.com/maps?q=平原足球埤頭館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
       <div class="space-y-2">
         <div class="flex items-baseline justify-between"><span class="font-bold text-sm">員林館</span><span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">YUANLIN</span></div>
-        <div class="text-xs ios-text-sub leading-relaxed">${publicData.venues.yuanlin}</div>
+        <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.yuanlin)}</div>
         <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy" src="https://maps.google.com/maps?q=平原足球員林館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
     `;
@@ -1099,7 +1234,11 @@
     }).join('') || '<p class="text-sm ios-text-muted">尚無梯隊名單</p>';
   }
 
-  /* ==================== 購課方案對帳產生器 ==================== */
+  /* ==================== 購課方案對帳產生器（含當堂課稱讚標籤） ==================== */
+  function renderUsagePraisesHtml(praises) {
+    if (!praises || !praises.length) return '';
+    return `<div class="flex flex-wrap gap-1 mt-1">${praises.map(p => `<span class="text-[10px] px-2 py-0.5 rounded-full tag-warn font-bold">${escapeHtml(p)}</span>`).join('')}</div>`;
+  }
   function renderPackagesHtml(student) {
     let html = '';
     if (student.pendingPayments?.length) {
@@ -1114,7 +1253,7 @@
       html += `
         <div class="p-3 rounded-xl tag-danger space-y-1.5">
           <div class="font-bold">待抵扣欠堂（共 ${student.overdraftUsages.reduce((s, u) => s + u.deduct, 0)} 堂）</div>
-          ${student.overdraftUsages.map((u, i) => `<div class="flex justify-between text-[11px] ios-card px-2.5 py-1.5 rounded-lg"><span>#${i + 1}・${u.date}｜${u.className}${u.isMakeup ? ' (跑班)' : ''}</span><span class="font-sport font-bold text-rose-500">-${u.deduct}</span></div>`).join('')}
+          ${student.overdraftUsages.map((u, i) => `<div class="ios-card px-2.5 py-1.5 rounded-lg"><div class="flex justify-between text-[11px]"><span>#${i + 1}・${u.date}｜${u.className}${u.isMakeup ? ' (跑班)' : ''}</span><span class="font-sport font-bold text-rose-500">-${u.deduct}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}
         </div>
       `;
     }
@@ -1128,7 +1267,7 @@
           : (isUpcoming ? `已預繳完成，將於 <b>${pkg.monthStart}</b> 啟用` : `該月已上 <b class="tabular-nums">${usedCount}</b> 堂（包月吃到飽）`);
         const pct = pkg.kind === 'session' && pkg.total > 0 ? Math.min(100, Math.round((usedCount / pkg.total) * 100)) : 100;
         const usagesHtml = pkg.usages.length
-          ? pkg.usages.map((u, idx) => `<div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg ios-card border ios-border"><span class="font-medium"><span class="font-sport inline-block w-6 font-bold">#${idx + 1}</span><span class="tabular-nums">${u.date}</span>｜${u.className}${u.isMakeup ? ' <span class="text-[10px] tag-warn px-1 rounded">跑班</span>' : ''}</span><span class="text-[11px] ios-text-muted shrink-0">${u.coach}</span></div>`).join('')
+          ? pkg.usages.map((u, idx) => `<div class="py-1.5 px-2.5 rounded-lg ios-card border ios-border"><div class="flex items-center justify-between gap-2"><span class="font-medium"><span class="font-sport inline-block w-6 font-bold">#${idx + 1}</span><span class="tabular-nums">${u.date}</span>｜${u.className}${u.isMakeup ? ' <span class="text-[10px] tag-warn px-1 rounded">跑班</span>' : ''}</span><span class="text-[11px] ios-text-muted shrink-0">${u.coach}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')
           : '<p class="text-[11px] ios-text-muted py-1">此方案尚未開始扣堂</p>';
         return `
           <div class="rounded-xl p-3 space-y-2 ios-subtle">
@@ -1152,14 +1291,14 @@
       html += `
         <details class="rounded-xl ios-subtle p-3">
           <summary class="cursor-pointer font-bold ios-text-sub text-xs">體驗／不扣堂紀錄（${student.otherZeroUsages.length} 筆）</summary>
-          <div class="mt-2 space-y-1">${student.otherZeroUsages.map(u => `<div class="flex justify-between py-1 text-[11px] ios-text-sub border-b ios-border"><span>${u.date}｜${u.className}</span><span>${u.coach}</span></div>`).join('')}</div>
+          <div class="mt-2 space-y-1.5">${student.otherZeroUsages.map(u => `<div class="py-1 text-[11px] ios-text-sub border-b ios-border"><div class="flex justify-between"><span>${u.date}｜${u.className}</span><span>${u.coach}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}</div>
         </details>
       `;
     }
     return html || '<p class="ios-text-muted text-center py-3">尚無購課或上課紀錄</p>';
   }
 
-  /* ==================== Nike 黑白高對比 IG 分享卡繪圖引擎（DARK / LIGHT） ==================== */
+  /* ==================== Nike 黑白高對比 IG 分享卡（含課堂稱讚與期別小字徽章） ==================== */
   function drawRoundRect(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -1196,22 +1335,15 @@
     const line = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)';
     const boxBg = isDark ? 'rgba(255,255,255,0.06)' : '#f5f5f7';
 
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    // 外框極細線
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 3;
-    drawRoundRect(ctx, 44, 44, W - 88, H - 88, 42);
-    ctx.stroke();
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = line; ctx.lineWidth = 3;
+    drawRoundRect(ctx, 44, 44, W - 88, H - 88, 42); ctx.stroke();
 
     const logoImg = allowExternal ? await loadImageSafe(isDark ? 'logo-white.png' : 'logo.png') : null;
     const avUrl = String(student['頭像連結'] || '').trim();
     const avatarImg = avUrl ? await loadImageSafe(avUrl) : null;
 
-    let y = isStory ? 190 : 96;
-
-    // 1. 頂部俱樂部識別列
+    let y = isStory ? 175 : 88;
     const logoSize = 72;
     if (logoImg) {
       ctx.save();
@@ -1219,13 +1351,9 @@
       ctx.drawImage(logoImg, 96, y, logoSize, logoSize);
       ctx.restore();
     }
-    ctx.fillStyle = fg;
-    ctx.font = `800 32px ${fontFamily}`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
+    ctx.fillStyle = fg; ctx.font = `800 32px ${fontFamily}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText('平原足球 PYFC', 96 + (logoImg ? logoSize + 20 : 0), y + 22);
-    ctx.fillStyle = sub;
-    ctx.font = `700 22px ${sportFont}`;
+    ctx.fillStyle = sub; ctx.font = `700 22px ${sportFont}`;
     ctx.fillText('PLAYER PASS  •  YUANLIN × PITOU', 96 + (logoImg ? logoSize + 20 : 0), y + 54);
 
     if (student['梯隊']) {
@@ -1233,43 +1361,32 @@
       ctx.font = `800 28px ${sportFont}`;
       const sw = ctx.measureText(sqTxt).width + 44;
       drawRoundRect(ctx, W - 96 - sw, y + 10, sw, 52, 26);
-      ctx.fillStyle = fg;
-      ctx.fill();
-      ctx.fillStyle = bg;
-      ctx.textAlign = 'center';
+      ctx.fillStyle = fg; ctx.fill();
+      ctx.fillStyle = bg; ctx.textAlign = 'center';
       ctx.fillText(sqTxt, W - 96 - sw / 2, y + 37);
     }
 
-    y += logoSize + (isStory ? 64 : 36);
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 2;
+    y += logoSize + (isStory ? 56 : 32);
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
 
-    // 2. 巨型 KEEP ON GOING 與背號
-    y += isStory ? 72 : 48;
-    ctx.fillStyle = sub;
-    ctx.font = `italic 800 44px ${sportFont}`;
-    ctx.textAlign = 'center';
+    y += isStory ? 66 : 44;
+    ctx.fillStyle = sub; ctx.font = `italic 800 42px ${sportFont}`; ctx.textAlign = 'center';
     ctx.fillText('KEEP ON GOING', W / 2, y);
 
-    y += isStory ? 130 : 108;
-    const bigNum = student['背號'] ? `#${student['背號']}` : 'PYFC';
-    ctx.fillStyle = fg;
-    ctx.font = `italic 800 ${isStory ? 210 : 184}px ${sportFont}`;
-    ctx.fillText(bigNum, W / 2, y);
+    y += isStory ? 124 : 98;
+    ctx.fillStyle = fg; ctx.font = `italic 800 ${isStory ? 200 : 172}px ${sportFont}`;
+    ctx.fillText(student['背號'] ? `#${student['背號']}` : 'PYFC', W / 2, y);
 
-    y += isStory ? 115 : 88;
+    y += isStory ? 105 : 80;
     ctx.strokeStyle = line;
     ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(W - 96, y); ctx.stroke();
 
-    // 3. 球員圓形頭像與姓名
-    y += isStory ? 96 : 64;
-    const avR = isStory ? 118 : 98;
-    const avCx = W / 2, avCy = y + avR;
+    y += isStory ? 84 : 52;
+    const avR = isStory ? 112 : 92, avCx = W / 2, avCy = y + avR;
     ctx.save();
     ctx.beginPath(); ctx.arc(avCx, avCy, avR, 0, Math.PI * 2);
-    ctx.fillStyle = isDark ? '#171717' : '#e5e5ea';
-    ctx.fill(); ctx.clip();
+    ctx.fillStyle = isDark ? '#171717' : '#e5e5ea'; ctx.fill(); ctx.clip();
     if (avatarImg) {
       const side = Math.min(avatarImg.width, avatarImg.height);
       ctx.drawImage(avatarImg, (avatarImg.width - side) / 2, (avatarImg.height - side) / 2, side, side, avCx - avR, avCy - avR, avR * 2, avR * 2);
@@ -1281,73 +1398,76 @@
     ctx.beginPath(); ctx.arc(avCx, avCy, avR, 0, Math.PI * 2);
     ctx.strokeStyle = fg; ctx.lineWidth = 6; ctx.stroke();
 
-    y = avCy + avR + (isStory ? 60 : 44);
-    ctx.fillStyle = fg;
-    ctx.font = `900 68px ${fontFamily}`;
-    ctx.textAlign = 'center';
+    y = avCy + avR + (isStory ? 54 : 40);
+    ctx.fillStyle = fg; ctx.font = `900 64px ${fontFamily}`; ctx.textAlign = 'center';
     ctx.fillText(String(student['姓名'] || ''), W / 2, y);
 
-    y += 50;
-    ctx.fillStyle = sub;
-    ctx.font = `600 26px ${fontFamily}`;
+    y += 46;
+    ctx.fillStyle = sub; ctx.font = `600 25px ${fontFamily}`;
     ctx.fillText(`${student['常駐球館']}｜${formatClassSummary(student['常駐班別'], 2)}`, W / 2, y);
 
-    // 4. 三欄純訓練成就數據（不露餘額與效期）
-    y += isStory ? 64 : 44;
+    // 三欄數據
+    y += isStory ? 56 : 36;
     const allBadges = getStudentAllBadges(student);
-    const boxX = 96, boxW = W - 192, boxH = isStory ? 176 : 156;
+    const boxX = 96, boxW = W - 192, boxH = isStory ? 168 : 148;
     drawRoundRect(ctx, boxX, y, boxW, boxH, 28);
-    ctx.fillStyle = boxBg; ctx.fill();
-    ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = boxBg; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
 
     const stats = [
       { label: '累積訓練', val: `${student.totalAttCount} 堂` },
       { label: '本月出席', val: `${student.monthAttCount} 堂` },
-      { label: '榮譽徽章', val: `${allBadges.length} 枚` }
+      { label: '獲得稱讚', val: `${student.totalPraiseCount || 0} 次` }
     ];
     const colW = boxW / 3;
     stats.forEach((st, i) => {
       const cx = boxX + colW * i + colW / 2;
       if (i > 0) {
         ctx.strokeStyle = line; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(boxX + colW * i, y + 34); ctx.lineTo(boxX + colW * i, y + boxH - 34); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(boxX + colW * i, y + 32); ctx.lineTo(boxX + colW * i, y + boxH - 32); ctx.stroke();
       }
-      ctx.fillStyle = sub; ctx.font = `600 24px ${fontFamily}`;
-      ctx.fillText(st.label, cx, y + boxH * 0.32);
-      ctx.fillStyle = fg; ctx.font = `800 52px ${sportFont}`;
-      ctx.fillText(st.val, cx, y + boxH * 0.68);
+      ctx.fillStyle = sub; ctx.font = `600 23px ${fontFamily}`; ctx.fillText(st.label, cx, y + boxH * 0.32);
+      ctx.fillStyle = fg; ctx.font = `800 50px ${sportFont}`; ctx.fillText(st.val, cx, y + boxH * 0.68);
     });
 
-    // 5. 榮譽徽章
-    y += boxH + (isStory ? 56 : 38);
+    y += boxH + (isStory ? 34 : 24);
+
+    // 4 項稱讚精簡累計條
+    const pc = student.praiseCounts || {};
+    const praiseLine = PRESET_PRAISES.map(p => `${p.icon} ${p.short} ×${pc[p.key] || 0}`).join('   ');
+    ctx.fillStyle = sub; ctx.font = `700 24px ${fontFamily}`; ctx.textAlign = 'center';
+    ctx.fillText(praiseLine, W / 2, y + 14);
+    y += isStory ? 56 : 42;
+
+    // 榮譽徽章（支援主稱號＋小字副標）
     if (allBadges.length > 0) {
-      ctx.font = `700 26px ${fontFamily}`;
-      const maxRowW = W - 180, gapX = 16, gapY = 16, chipH = 52;
+      ctx.font = `700 25px ${fontFamily}`;
+      const maxRowW = W - 180, gapX = 16, gapY = 16, chipH = 56;
       const rows = []; let curRow = [], curW = 0;
-      allBadges.slice(0, isStory ? 9 : 6).forEach(b => {
-        const bw = ctx.measureText(b).width + 48;
-        if (curRow.length && curW + gapX + bw > maxRowW) { rows.push({ items: curRow, totalW: curW }); curRow = [{ text: b, w: bw }]; curW = bw; }
-        else { curRow.push({ text: b, w: bw }); curW += (curRow.length > 1 ? gapX : 0) + bw; }
+      allBadges.slice(0, isStory ? 9 : 6).forEach(raw => {
+        const display = formatBadgePlain(raw);
+        const bw = ctx.measureText(display).width + 48;
+        if (curRow.length && curW + gapX + bw > maxRowW) { rows.push({ items: curRow, totalW: curW }); curRow = [{ raw, display, w: bw }]; curW = bw; }
+        else { curRow.push({ raw, display, w: bw }); curW += (curRow.length > 1 ? gapX : 0) + bw; }
       });
       if (curRow.length) rows.push({ items: curRow, totalW: curW });
       rows.forEach((row, rIdx) => {
         let rx = (W - row.totalW) / 2, ry = y + rIdx * (chipH + gapY);
         row.items.forEach(item => {
-          drawRoundRect(ctx, rx, ry, item.w, chipH, 26);
-          ctx.fillStyle = boxBg; ctx.fill();
-          ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(item.text, rx + item.w / 2, ry + chipH / 2 + 1);
+          const isMvp = item.display.includes('最佳');
+          drawRoundRect(ctx, rx, ry, item.w, chipH, 28);
+          ctx.fillStyle = isMvp && isDark ? 'rgba(251,191,36,0.16)' : boxBg; ctx.fill();
+          ctx.strokeStyle = isMvp ? (isDark ? 'rgba(251,191,36,0.65)' : '#d97706') : line;
+          ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = isMvp && isDark ? '#fde68a' : fg;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(item.display, rx + item.w / 2, ry + chipH / 2 + 1);
           rx += item.w + gapX;
         });
       });
     }
 
-    // 6. 頁尾標語
-    const footY = H - (isStory ? 180 : 88);
-    ctx.fillStyle = sub;
-    ctx.font = `700 24px ${sportFont}`;
-    ctx.textAlign = 'center';
+    const footY = H - (isStory ? 160 : 84);
+    ctx.fillStyle = sub; ctx.font = `700 24px ${sportFont}`; ctx.textAlign = 'center';
     ctx.fillText('PING YUAN FOOTBALL CLUB  •  KEEP ON GOING', W / 2, footY);
 
     try { return canvas.toDataURL('image/png'); }
@@ -1372,8 +1492,7 @@
     const c = parentData.children[activeChildIdx];
     const link = document.createElement('a');
     link.download = `PYFC_${c['姓名']}_${exportStyle === 'dark' ? '純黑' : '純白'}_${exportFormat === '9:16' ? 'IG限動' : 'IG貼文'}.png`;
-    link.href = exportDataUrl;
-    link.click();
+    link.href = exportDataUrl; link.click();
     showToast('已開始下載高清球員卡');
   }
 
@@ -1386,7 +1505,6 @@
       btn.className = `parent-sub-tab py-2.5 rounded-full transition ${btn.dataset.ptab === tab ? 'bg-white text-black' : 'bg-white/10 text-neutral-300 hover:bg-white/15'}`;
     });
   }
-
   async function searchParent(withBirthday = false) {
     hideParentPhoneError();
     const rawPhone = document.getElementById('parent-phone-input').value;
@@ -1410,7 +1528,6 @@
     document.getElementById('parent-result').classList.remove('hidden');
     renderParentCard();
   }
-
   async function submitParentBirthdaySetup() {
     const phone = normalizePhone(document.getElementById('parent-phone-input').value);
     const bday = document.getElementById('parent-setup-bday-input').value.trim();
@@ -1427,7 +1544,6 @@
     showToast('生日綁定完成！以後用此 4 碼即可查詢');
     renderParentCard();
   }
-
   function logoutParent() {
     localStorage.removeItem('pyfc_parent_phone'); localStorage.removeItem('pyfc_parent_bday');
     parentData = null; parentPhone = ''; parentBirthday = ''; hideParentPhoneError();
@@ -1436,7 +1552,6 @@
     document.getElementById('parent-result').classList.add('hidden');
     document.getElementById('btn-parent-logout').classList.add('hidden');
   }
-
   function renderParentCard() {
     document.getElementById('sibling-tabs').innerHTML = parentData.children.map((c, idx) => `<button onclick="activeChildIdx=${idx};renderParentCard()" class="px-4 py-1.5 rounded-full text-xs font-bold transition ${idx === activeChildIdx ? 'btn-primary' : 'ios-card ios-text-sub'}">${c['姓名']}</button>`).join('');
     const c = parentData.children[activeChildIdx];
@@ -1455,11 +1570,24 @@
       <div class="px-2"><div class="text-[11px] text-neutral-400">累積訓練</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${c.totalAttCount} 堂</div></div>
       <div class="px-2"><div class="text-[11px] text-neutral-400">本月出席</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${c.monthAttCount} 堂</div></div>
     `;
+
+    // 永久累計課堂稱讚
+    const pc = c.praiseCounts || {};
+    document.getElementById('card-praises-total').textContent = `TOTAL ${c.totalPraiseCount || 0}`;
+    document.getElementById('card-praises-grid').innerHTML = PRESET_PRAISES.map(p => {
+      const cnt = pc[p.key] || 0;
+      return `<div class="bg-white/[0.06] border border-white/10 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1">
+        <span class="text-[11px] text-neutral-300 font-bold truncate">${p.icon} ${p.short}</span>
+        <span class="font-sport text-base font-extrabold ${cnt > 0 ? 'text-white' : 'text-neutral-500'} tabular-nums">×${cnt}</span>
+      </div>`;
+    }).join('');
+
     const allBadges = getStudentAllBadges(c), bWrap = document.getElementById('card-badges-wrap');
     if (allBadges.length) {
       bWrap.classList.remove('hidden');
-      document.getElementById('card-badges').innerHTML = allBadges.map(b => `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-bold">${b}</span>`).join('');
+      document.getElementById('card-badges').innerHTML = allBadges.map(renderBadgeChipDark).join('');
     } else bWrap.classList.add('hidden');
+
     document.getElementById('parent-packages-container').innerHTML = renderPackagesHtml(c);
     const alertEl = document.getElementById('parent-alert-text');
     if (c.alertText) { alertEl.textContent = c.alertText; alertEl.classList.remove('hidden'); } else alertEl.classList.add('hidden');
@@ -1467,7 +1595,6 @@
     document.getElementById('transfer-plan').value = defaultPlanKeyForStudent(c);
     onParentPlanChange();
   }
-
   function openParentEditModal() {
     parentAvatarChanged = false;
     const c = parentData.children[activeChildIdx];
@@ -1583,16 +1710,75 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  /* ==================== 工作台總覽 ==================== */
+  /* ==================== 工作台總覽與表現排行榜 ==================== */
   function setDashVenue(v) { dashVenue = v; renderDashboard(); }
+  function setLbPeriod(p) { lbPeriod = p; renderLeaderboard(); }
+  function setLbVenue(v) { lbVenue = v; renderLeaderboard(); }
   function jumpToAttSlot(venue, slot) {
     document.getElementById('att-date').value = todayStr();
     document.getElementById('att-venue').value = venue;
-    makeupSelected = []; renderClassOptions(false, slot);
+    makeupSelected = []; attPraiseDraft = {}; renderClassOptions(false, slot);
     document.getElementById('att-class').value = slot;
     renderAttQuickBar(); renderAttList(); switchCoachTab('att');
   }
   function jumpToRenewalList() { if (!renewalOnly) toggleRenewalFilter(); switchCoachTab('students'); }
+
+  function renderLeaderboard() {
+    if (!adminData) return;
+    const meta = getPeriodMeta(lbPeriod);
+    document.getElementById('lb-period-tag').textContent = meta.tag;
+    document.querySelectorAll('.lb-pbtn').forEach(b => b.className = `lb-pbtn px-2.5 py-0.5 rounded-full transition ${b.dataset.p === lbPeriod ? 'btn-primary' : 'ios-text-sub'}`);
+    document.querySelectorAll('.lb-vbtn').forEach(b => b.className = `lb-vbtn px-2 py-0.5 rounded-full transition ${b.dataset.v === lbVenue ? 'btn-primary' : 'ios-text-sub'}`);
+
+    const stuMap = {};
+    adminData.students.forEach(s => stuMap[s['學生編號']] = s);
+
+    const tallies = {};
+    (adminData.attendance || []).forEach(a => {
+      if (!isDateInPeriod(a['上課日期'], lbPeriod)) return;
+      const praises = Array.isArray(a.praises) ? a.praises : parseClassList(a['課堂評價']);
+      if (!praises.length) return;
+      const sid = a['學生編號'], stu = stuMap[sid];
+      if (!stu) return;
+      if (lbVenue !== '全部' && stu['常駐球館'] !== lbVenue) return;
+      if (!tallies[sid]) tallies[sid] = { stu, total: 0, counts: {} };
+      praises.forEach(p => { tallies[sid].total++; tallies[sid].counts[p] = (tallies[sid].counts[p] || 0) + 1; });
+    });
+
+    const ranked = Object.values(tallies).sort((a, b) => b.total - a.total).slice(0, 6);
+    document.getElementById('dash-leaderboard-list').innerHTML = ranked.map((r, idx) => {
+      const s = r.stu;
+      const alreadyHas = (s.badges || []).includes(meta.badge);
+      const breakdown = PRESET_PRAISES.filter(p => r.counts[p.key] > 0).map(p => `${p.icon}${r.counts[p.key]}`).join(' ');
+      return `
+        <div class="p-2.5 rounded-xl ios-subtle flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-sport text-lg font-extrabold w-6 text-center shrink-0 ${idx === 0 ? 'text-amber-500' : 'ios-text-muted'}">#${idx + 1}</span>
+            ${avatarHtml(s['頭像連結'], 'w-9 h-9')}
+            <div class="min-w-0">
+              <div class="font-bold truncate">${s['姓名']} <span class="text-[10px] ios-text-muted font-normal">${s['常駐球館']}</span></div>
+              <div class="text-[11px] ios-text-muted truncate">${breakdown}（共 ${r.total} 次）</div>
+            </div>
+          </div>
+          ${alreadyHas
+            ? `<span class="px-2.5 py-1 rounded-full tag-ok font-bold text-[11px] shrink-0">已頒發 ✓</span>`
+            : `<button onclick="awardPeriodMvp('${s['學生編號']}','${meta.badge.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full btn-primary font-bold text-[11px] shrink-0">頒發最佳</button>`}
+        </div>
+      `;
+    }).join('') || `<p class="sm:col-span-2 ios-text-muted text-center py-4">此期間尚無課堂稱讚紀錄（點名時勾選學員即可順手給讚）</p>`;
+  }
+
+  async function awardPeriodMvp(sid, badgeStr) {
+    const s = adminData.students.find(x => x['學生編號'] === sid); if (!s) return;
+    const cur = [...(s.badges || [])];
+    if (cur.includes(badgeStr)) return showToast('此學員已獲得該期最佳徽章');
+    cur.unshift(badgeStr);
+    const res = await apiPost({ action: 'saveStudentBadges', passcode: coachPasscode, studentId: sid, badges: cur });
+    if (res.ok) {
+      applyAdminData(res.data.adminData, false);
+      showToast(`已頒發「${formatBadgePlain(badgeStr)}」給 ${s['姓名']}！`);
+    }
+  }
 
   function renderDashboard() {
     if (!adminData) return;
@@ -1614,6 +1800,8 @@
       <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] ios-text-muted">出席人次</div><div class="font-sport text-2xl font-extrabold mt-0.5">${todayAttAll.length}</div></div>
       <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] ios-text-muted">待續費</div><div class="font-sport text-2xl font-extrabold mt-0.5 ${renewalCnt > 0 ? 'text-amber-500' : ''}">${renewalCnt}</div></div>
     `;
+
+    renderLeaderboard();
 
     const squadMembers = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
     document.getElementById('dash-squads-preview').innerHTML = sortByNumberAndName(squadMembers, s => s['背號'], s => s['姓名']).slice(0, 4).map(s => `
@@ -1662,7 +1850,7 @@
         </div>
         <div class="flex flex-col gap-1 shrink-0">
           <div class="flex gap-1">
-            <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card font-bold text-[11px]">詳情</button>
+            <button onclick="openStuDetail('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card font-bold text-[11px]">詳情/徽章</button>
             <button onclick="openCoachStudentModal('${s['學生編號']}')" class="px-2.5 py-1 rounded-full ios-card ios-text-sub font-bold text-[11px]">編輯</button>
           </div>
           ${s.needsRenewal ? `<button onclick="copyRenewalText('${s['學生編號']}')" class="px-2.5 py-1 rounded-full tag-warn font-bold text-[11px]">複製提醒</button>` : ''}
@@ -1735,7 +1923,7 @@
     rightPane.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5"><div class="flex items-center gap-2"><button onclick="openStuClass('')" class="lg:hidden text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">← 返回班別</button><h3 class="font-bold text-sm">${headingTitle || '請選擇左側班別'}</h3></div><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${targetList.length} STUDENTS</span></div><div class="space-y-2 text-xs">${targetList.map(renderStudentCardHtml).join('') || '<p class="text-center ios-text-muted py-6">此班別目前尚無常駐學員</p>'}</div>`;
   }
 
-  /* ==================== 兩館共通梯隊清單（修正手機版卡片切齊） ==================== */
+  /* ==================== 兩館共通梯隊清單 ==================== */
   function renderCoachSquadsTab() {
     if (!adminData) return;
     const squadStudents = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
@@ -1776,7 +1964,6 @@
       `;
     }).join('') || '<div class="md:col-span-2 ios-card rounded-2xl p-6 text-center text-xs ios-text-muted">目前尚無梯隊成員，請點上方「＋ 加入梯隊成員」挑選。</div>';
   }
-
   function openSquadPickerModal() { squadPickerVenue = '全部'; document.getElementById('sq-picker-search').value = ''; setSquadPickerVenue('全部'); document.getElementById('modal-squad-picker').classList.remove('hidden'); }
   function setSquadPickerVenue(v) { squadPickerVenue = v; document.querySelectorAll('.sq-pick-vbtn').forEach(b => b.className = `sq-pick-vbtn flex-1 py-1.5 rounded-full transition ${b.dataset.v === v ? 'btn-primary' : 'ios-subtle ios-text-sub'}`); renderSquadPickerList(); }
   function renderSquadPickerList() {
@@ -1824,7 +2011,7 @@
     if (await saveStudentSquadUpdate(sid, '', s['背號'] || '')) showToast('已移出梯隊');
   }
 
-  /* ==================== 詳情、徽章、學員編輯 ==================== */
+  /* ==================== 詳情、自訂新增／移除徽章、學員編輯 ==================== */
   function copyRenewalText(sid) {
     const s = adminData.students.find(x => x['學生編號'] === sid); if (!s) return;
     const statusDesc = s.trialExhausted ? '已完成首次免費體驗，歡迎挑選課程方案正式加入我們' : (s.isMonthlyActive ? `月費方案將於 ${s.monthlyExpiry} 到期` : (s.remainingSessions <= 0 ? `目前堂數已用完（${s.remainingSessions} 堂）` : `目前剩餘 ${s.remainingSessions} 堂`));
@@ -1837,18 +2024,54 @@
     const allCls = parseClassList(s['常駐班別']), stBadge = getStudentStatusBadge(s);
     document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
     document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>`;
-    renderDetailBadgePicker();
+    const pc = s.praiseCounts || {};
+    document.getElementById('detail-stu-praises').innerHTML = PRESET_PRAISES.map(p => `<div class="p-2 rounded-xl ios-subtle"><div class="text-sm leading-none">${p.icon}</div><div class="text-[10px] ios-text-muted mt-1">${p.short}</div><div class="font-sport text-base font-extrabold tabular-nums">×${pc[p.key] || 0}</div></div>`).join('');
+    document.getElementById('custom-badge-title').value = '';
+    document.getElementById('custom-badge-sub').value = '';
+    renderDetailBadgeEditor();
     document.getElementById('detail-stu-packages').innerHTML = renderPackagesHtml(s);
     document.getElementById('modal-stu-detail').classList.remove('hidden');
   }
-  function renderDetailBadgePicker() {
-    document.getElementById('detail-badge-picker').innerHTML = PRESET_BADGES.map(b => `<button type="button" onclick="toggleDraftBadge('${b}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${detailBadgesDraft.includes(b) ? 'btn-primary' : 'ios-card ios-text-sub'}">${b}</button>`).join('');
+  function renderDetailBadgeEditor() {
+    // 1. 已獲得徽章（點 × 移除）
+    document.getElementById('detail-assigned-badges').innerHTML = detailBadgesDraft.map((raw, idx) => {
+      const b = parseBadge(raw);
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full btn-primary text-[11px] font-bold">
+        <span>${escapeHtml(b.title)}${b.sub ? `<span class="opacity-75 font-sport ml-1">${escapeHtml(b.sub)}</span>` : ''}</span>
+        <button type="button" onclick="removeDraftBadgeAt(${idx})" class="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px] leading-none hover:bg-white/35">×</button>
+      </span>`;
+    }).join('') || '<span class="text-[11px] ios-text-muted">尚未發放手動徽章</span>';
+
+    // 2. 快速頒發當期週／月／年最佳
+    const mvpList = ['week','month','year'].map(p => getPeriodMeta(p));
+    document.getElementById('detail-mvp-quick').innerHTML = mvpList.map(m => {
+      const on = detailBadgesDraft.includes(m.badge);
+      return `<button type="button" onclick="toggleDraftBadge('${m.badge.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${on ? 'tag-ok' : 'ios-card ios-text-sub hover:opacity-80'}">${on ? '✓ ' : '＋ '}${formatBadgePlain(m.badge)}</button>`;
+    }).join('');
+
+    // 3. 常用稱號快選
+    document.getElementById('detail-badge-picker').innerHTML = PRESET_BADGES.map(b => {
+      const on = detailBadgesDraft.includes(b);
+      return `<button type="button" onclick="toggleDraftBadge('${b}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${on ? 'btn-primary' : 'ios-card ios-text-sub'}">${b}</button>`;
+    }).join('');
   }
-  function toggleDraftBadge(b) { const i = detailBadgesDraft.indexOf(b); if (i >= 0) detailBadgesDraft.splice(i, 1); else detailBadgesDraft.push(b); renderDetailBadgePicker(); }
+  function toggleDraftBadge(b) { const i = detailBadgesDraft.indexOf(b); if (i >= 0) detailBadgesDraft.splice(i, 1); else detailBadgesDraft.unshift(b); renderDetailBadgeEditor(); }
+  function removeDraftBadgeAt(idx) { detailBadgesDraft.splice(idx, 1); renderDetailBadgeEditor(); }
+  function addCustomDetailBadge() {
+    const title = document.getElementById('custom-badge-title').value.trim().replace(/[,，、|]/g, '');
+    const sub = document.getElementById('custom-badge-sub').value.trim().replace(/[,，、|]/g, '');
+    if (!title) return showToast('請輸入徽章稱號');
+    const full = sub ? `${title}|${sub}` : title;
+    if (!detailBadgesDraft.includes(full)) detailBadgesDraft.unshift(full);
+    document.getElementById('custom-badge-title').value = '';
+    document.getElementById('custom-badge-sub').value = '';
+    renderDetailBadgeEditor();
+  }
   async function saveDetailBadges() {
     const res = await apiPost({ action: 'saveStudentBadges', passcode: coachPasscode, studentId: detailStudentId, badges: detailBadgesDraft });
     if (res.ok) { applyAdminData(res.data.adminData, false); showToast('徽章已更新至球員卡'); }
   }
+
   function openCoachStudentModal(sid = '') {
     coachAvatarChanged = false;
     const s = sid ? adminData.students.find(x => x['學生編號'] === sid) : null;
@@ -1886,8 +2109,8 @@
     if (res.ok) { closeModal('modal-coach-student'); applyAdminData(res.data.adminData, false, res.data); showToast('學員資料已儲存'); } else showToast(res.error, 3500);
   }
 
-  /* ==================== 現場點名 ==================== */
-  function onAttDateOrVenueChange() { makeupSelected = []; renderClassOptions(true); }
+  /* ==================== 現場點名（勾選展開 4 顆稱讚快選） ==================== */
+  function onAttDateOrVenueChange() { makeupSelected = []; attPraiseDraft = {}; renderClassOptions(true); }
   function renderClassOptions(autoPick = false, preserveSlot = '') {
     const date = document.getElementById('att-date').value || todayStr(), venue = document.getElementById('att-venue').value, targetDay = getWeekdayZh(date);
     const list = adminData.classes.filter(c => c['球館'] === venue), sel = document.getElementById('att-class');
@@ -1905,8 +2128,25 @@
       return `<button type="button" onclick="selectAttQuickSlot('${slot.replace(/'/g,"\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5 ${act ? 'btn-primary' : 'ios-subtle ios-text-sub hover:opacity-80'}"><span class="font-sport text-sm leading-none tabular-nums">${String(c['時段'] || '').split(/[-~～]/)[0] || ''}</span><span>${String(c['班別名稱'] || '').replace(/班$/, '')}</span></button>`;
     }).join('') || `<div class="text-[11px] ios-text-muted py-1">${targetDay}無常態開課，可於下方選單切換</div>`;
   }
-  function selectAttQuickSlot(slot) { document.getElementById('att-class').value = slot; makeupSelected = []; renderAttQuickBar(); renderAttList(); }
-  function onAttClassChange() { makeupSelected = []; renderAttQuickBar(); renderAttList(); }
+  function selectAttQuickSlot(slot) { document.getElementById('att-class').value = slot; makeupSelected = []; attPraiseDraft = {}; renderAttQuickBar(); renderAttList(); }
+  function onAttClassChange() { makeupSelected = []; attPraiseDraft = {}; renderAttQuickBar(); renderAttList(); }
+  function onAttCheckChange(cb) {
+    const sid = cb.dataset.id;
+    const bar = document.getElementById(`praise-bar-${sid}`);
+    if (bar) bar.classList.toggle('hidden', !cb.checked);
+    if (!cb.checked) delete attPraiseDraft[sid];
+    updateAttSubmitBtn();
+  }
+  function toggleAttPraise(sid, key, btn) {
+    if (!attPraiseDraft[sid]) attPraiseDraft[sid] = new Set();
+    if (attPraiseDraft[sid].has(key)) {
+      attPraiseDraft[sid].delete(key);
+      btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition ios-card ios-text-sub';
+    } else {
+      attPraiseDraft[sid].add(key);
+      btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition btn-primary';
+    }
+  }
   function updateAttSubmitBtn() {
     const cnt = document.querySelectorAll('.att-check:checked:not(:disabled)').length, btn = document.getElementById('btn-submit-att');
     btn.textContent = `送出本場點名（已勾選 ${cnt} 人）`; btn.style.opacity = cnt > 0 ? '1' : '0.55';
@@ -1919,30 +2159,42 @@
     const todayCntMap = {}; doneTodayVenue.forEach(a => todayCntMap[a['學生編號']] = (todayCntMap[a['學生編號']] || 0) + 1);
     document.getElementById('att-session-done-badge').textContent = `本場已點 ${doneIds.size} 人`;
     document.getElementById('att-student-list').innerHTML = combined.map(s => {
-      const already = doneIds.has(s['學生編號']), todayCnt = todayCntMap[s['學生編號']] || 0, stBadge = getStudentStatusBadge(s);
+      const sid = s['學生編號'], already = doneIds.has(sid), todayCnt = todayCntMap[sid] || 0, stBadge = getStudentStatusBadge(s);
       const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !s.trialExhausted ? 0 : 1), isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
+      const defaultChecked = s._makeup && !already;
+      const selectedPraises = attPraiseDraft[sid] || new Set();
       return `
-        <label class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer transition ${already ? 'opacity-60' : ''}">
-          <div class="flex items-center gap-3 min-w-0">
-            ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-bold text-sm leading-tight">${s['姓名']}</span>
-                ${s._makeup ? '<span class="text-[10px] tag-warn px-1.5 py-0.5 rounded-full font-bold leading-none">跑班</span>' : ''}
-                ${already ? '<span class="text-[10px] tag-ok px-1.5 py-0.5 rounded-full font-bold leading-none">已點</span>' : (todayCnt > 0 ? `<span class="text-[10px] tag-neutral px-1.5 py-0.5 rounded-full font-bold leading-none">今日${todayCnt}堂</span>` : '')}
+        <div class="${already ? 'opacity-60' : ''}">
+          <label class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-sm leading-tight">${s['姓名']}</span>
+                  ${s._makeup ? '<span class="text-[10px] tag-warn px-1.5 py-0.5 rounded-full font-bold leading-none">跑班</span>' : ''}
+                  ${already ? '<span class="text-[10px] tag-ok px-1.5 py-0.5 rounded-full font-bold leading-none">已點</span>' : (todayCnt > 0 ? `<span class="text-[10px] tag-neutral px-1.5 py-0.5 rounded-full font-bold leading-none">今日${todayCnt}堂</span>` : '')}
+                </div>
+                <div class="mt-1"><span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span></div>
               </div>
-              <div class="mt-1"><span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span></div>
             </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button type="button" onclick="event.preventDefault();quickPay('${s['學生編號']}')" class="w-7 h-7 rounded-full ios-subtle flex items-center justify-center font-sport text-sm font-extrabold">$</button>
-            <input type="checkbox" onchange="updateAttSubmitBtn()" class="att-check w-5 h-5 accent-black shrink-0" data-id="${s['學生編號']}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${s._makeup && !already ? 'checked' : ''} ${already ? 'disabled' : ''} />
-          </div>
-        </label>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" onclick="event.preventDefault();quickPay('${sid}')" class="w-7 h-7 rounded-full ios-subtle flex items-center justify-center font-sport text-sm font-extrabold">$</button>
+              <input type="checkbox" onchange="onAttCheckChange(this)" class="att-check w-5 h-5 accent-black shrink-0" data-id="${sid}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${defaultChecked ? 'checked' : ''} ${already ? 'disabled' : ''} />
+            </div>
+          </label>
+          ${!already ? `
+            <div id="praise-bar-${sid}" class="${defaultChecked ? '' : 'hidden'} px-4 pb-3 pt-0.5 flex flex-wrap gap-1.5" style="background:var(--bg-subtle)">
+              ${PRESET_PRAISES.map(p => `<button type="button" onclick="toggleAttPraise('${sid}','${p.key}',this)" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${selectedPraises.has(p.key) ? 'btn-primary' : 'ios-card ios-text-sub'}">${p.key}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
       `;
     }).join('') || '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>';
 
-    document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => `<div class="flex items-center justify-between p-2.5 rounded-xl ios-subtle gap-2"><div class="min-w-0"><div class="font-bold truncate">${a['姓名']}</div><div class="text-[11px] ios-text-muted truncate">${a['實際班別']}（${a['點名教練']}）</div></div><button onclick="undoAttendance('${a['紀錄編號']}','${a['姓名']}')" class="px-2.5 py-1 rounded-full tag-danger font-bold shrink-0">撤銷</button></div>`).join('') || '<p class="ios-text-muted py-4 text-center">該日尚未有點名紀錄</p>';
+    document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => {
+      const pr = Array.isArray(a.praises) ? a.praises : parseClassList(a['課堂評價']);
+      return `<div class="flex items-center justify-between p-2.5 rounded-xl ios-subtle gap-2"><div class="min-w-0"><div class="font-bold truncate">${a['姓名']}</div><div class="text-[11px] ios-text-muted truncate">${a['實際班別']}（${a['點名教練']}）</div>${renderUsagePraisesHtml(pr)}</div><button onclick="undoAttendance('${a['紀錄編號']}','${a['姓名']}')" class="px-2.5 py-1 rounded-full tag-danger font-bold shrink-0">撤銷</button></div>`;
+    }).join('') || '<p class="ios-text-muted py-4 text-center">該日尚未有點名紀錄</p>';
     updateAttSubmitBtn();
   }
   async function undoAttendance(recordId, name) {
@@ -1988,12 +2240,19 @@
     if (!checks.length) return showToast('請至少勾選一位尚未點名的學員');
     const overTrial = checks.filter(el => el.dataset.trialOver === 'true').map(el => el.dataset.name);
     if (overTrial.length && !confirm(`以下學員已完成過「1 次免費體驗」：\n${overTrial.join('、')}\n\n本次點名將先扣 1 堂（記為欠堂，待購課後自動扣抵），確定送出嗎？`)) return;
-    const records = checks.map(el => ({ studentId: el.dataset.id, name: el.dataset.name, isMakeup: el.dataset.makeup === 'true', deduct: Number(el.dataset.deduct), note: el.dataset.trialOver === 'true' ? '體驗已滿，先扣1堂待購課' : '' }));
+    const records = checks.map(el => ({
+      studentId: el.dataset.id,
+      name: el.dataset.name,
+      isMakeup: el.dataset.makeup === 'true',
+      deduct: Number(el.dataset.deduct),
+      note: el.dataset.trialOver === 'true' ? '體驗已滿，先扣1堂待購課' : '',
+      praises: attPraiseDraft[el.dataset.id] ? [...attPraiseDraft[el.dataset.id]] : []
+    }));
     const res = await apiPost({ action: 'submitAttendance', passcode: coachPasscode, date: document.getElementById('att-date').value || todayStr(), venue: document.getElementById('att-venue').value, className: document.getElementById('att-class').value, coach: activeCoachName, records });
     if (res.ok) {
       let msg = `成功送出 ${res.data.added} 筆點名紀錄`;
       if (res.data.skipped?.length) msg += `\n已略過重複：${res.data.skipped.join('、')}`;
-      makeupSelected = []; applyAdminData(res.data.adminData, false); showToast(msg, 3000);
+      makeupSelected = []; attPraiseDraft = {}; applyAdminData(res.data.adminData, false); showToast(msg, 3000);
     }
   }
 
