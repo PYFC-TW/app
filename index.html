@@ -56,6 +56,7 @@
     .tag-danger{background:rgba(255,59,48,.14);color:#d70015;}
     [data-theme="away"] .tag-danger{color:#ff453a;}
     .tag-neutral{background:var(--bg-subtle);color:var(--text-sub);}
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   </style>
 </head>
 <body class="pb-24 lg:pb-12 min-h-screen overflow-x-hidden">
@@ -804,10 +805,33 @@
       <input id="makeup-search" oninput="renderMakeupList()" type="text" placeholder="輸入姓名或班別搜尋（已勾選會保留）..." class="ios-input w-full rounded-xl px-3 py-2 text-xs shrink-0" />
       <select id="makeup-class-filter" onchange="renderMakeupList()" class="ios-input w-full rounded-xl px-3 py-2.5 text-xs shrink-0 min-h-[38px]"></select>
       <div id="makeup-list" class="space-y-1.5 text-xs overflow-y-auto flex-1 min-h-0 pr-1"></div>
-      <div class="flex gap-2 pt-1 shrink-0">
-        <button onclick="closeModal('modal-makeup')" class="px-4 py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
-        <button id="btn-confirm-makeup" onclick="confirmAddMakeups()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">確認加入已選學員 (0 人)</button>
+      <div class="space-y-1.5 pt-1 shrink-0">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-confirm-makeup" onclick="confirmAddMakeups(false)" class="py-2.5 rounded-full ios-subtle text-xs font-bold transition">僅本次跑班 (0)</button>
+          <button id="btn-confirm-makeup-perm" onclick="confirmAddMakeups(true)" class="py-2.5 rounded-full btn-primary text-xs font-bold transition">加入並設為常駐 (0)</button>
+        </div>
+        <button onclick="closeModal('modal-makeup')" class="w-full py-2 rounded-full ios-subtle text-[11px] font-bold ios-text-muted">取消</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 點名頁學員快捷功能表（iOS 底部選單） -->
+  <div id="modal-att-action" onclick="if(event.target===this) closeModal('modal-att-action')" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-4 w-full max-w-sm space-y-2.5 text-sm shadow-2xl">
+      <div class="flex items-center justify-between border-b ios-border pb-2.5">
+        <div class="min-w-0">
+          <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">QUICK ACTIONS</div>
+          <h3 id="att-act-title" class="font-bold text-base truncate"></h3>
+        </div>
+        <button onclick="closeModal('modal-att-action')" class="ios-text-muted font-bold text-sm px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-1.5 text-xs font-bold">
+        <button type="button" onclick="runAttAction('edit')" class="w-full p-3 rounded-xl ios-subtle hover:opacity-85 text-left flex items-center gap-3"><span>✏️</span><span>編輯學員資料（姓名、班別、教練備註）</span></button>
+        <button type="button" onclick="runAttAction('detail')" class="w-full p-3 rounded-xl ios-subtle hover:opacity-85 text-left flex items-center gap-3"><span>🏅</span><span>詳情／購課對帳／發放徽章</span></button>
+        <button type="button" onclick="runAttAction('pay')" class="w-full p-3 rounded-xl ios-subtle hover:opacity-85 text-left flex items-center gap-3"><span>💰</span><span>快速收費與贈課入帳</span></button>
+        <button id="btn-att-act-remove" type="button" onclick="runAttAction('removeClass')" class="w-full p-3 rounded-xl tag-danger hover:opacity-85 text-left flex items-center gap-3"><span>🔄</span><span>移出本班常駐名單（不刪除學員）</span></button>
+      </div>
+      <button type="button" onclick="closeModal('modal-att-action')" class="w-full py-2.5 rounded-full ios-subtle text-xs font-bold">取消</button>
     </div>
   </div>
 
@@ -895,7 +919,8 @@
         <input id="cstu-squad" type="text" placeholder="梯隊（如 U10梯隊）" class="ios-input rounded-xl px-3 py-2" />
         <input id="cstu-number" type="text" placeholder="背號（如 10）" class="ios-input rounded-xl px-3 py-2 tabular-nums" />
       </div>
-      <input id="cstu-note" type="text" placeholder="備註（選填）" class="ios-input w-full rounded-xl px-3 py-2" />
+      <input id="cstu-note" type="text" placeholder="教練內部備註（家長不可見，如破音字、提醒）" class="ios-input w-full rounded-xl px-3 py-2" />
+      <div id="cstu-parent-note-box" class="hidden p-2.5 rounded-xl ios-subtle text-[11px]"><span class="font-bold ios-text-sub">家長留言備註：</span><span id="cstu-parent-note-txt" class="ios-text-muted"></span></div>
       <div class="flex gap-2">
         <button onclick="closeModal('modal-coach-student')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
         <button onclick="submitCoachStudent()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">儲存資料</button>
@@ -1190,9 +1215,12 @@
       const text = String(h['內文或社群連結'] || h['內容或連結'] || '').trim();
       const isUrl = text.startsWith('http://') || text.startsWith('https://');
       const linkedText = escapeHtml(text).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener" class="ios-link underline font-bold break-all">$1 ↗</a>');
+      const isLong = !isUrl && (text.length > 65 || text.split('\n').length > 2);
       const contentHtml = isUrl
         ? `<a href="${text}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-1.5 px-3 py-1 rounded-full btn-primary text-xs font-bold">前往觀看 ↗</a>`
-        : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${linkedText}</p>`;
+        : (isLong
+            ? `<div class="mt-1.5"><p class="home-ann-body text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed line-clamp-2">${linkedText}</p><button type="button" onclick="toggleHomeAnn(this)" class="mt-1 text-[11px] ios-link font-bold">展開全文 ▾</button></div>`
+            : `<p class="text-xs ios-text-sub whitespace-pre-line break-words leading-relaxed mt-1.5">${linkedText}</p>`);
       return `
         <div class="py-3.5 first:pt-0 last:pb-0">
           <div class="flex items-center justify-between gap-2">
@@ -1223,6 +1251,12 @@
     `;
   }
 
+  function toggleHomeAnn(btn) {
+    const p = btn.previousElementSibling;
+    const expanded = !p.classList.contains('line-clamp-2');
+    p.classList.toggle('line-clamp-2', expanded);
+    btn.textContent = expanded ? '展開全文 ▾' : '收合 ▴';
+  }
   function switchHomeSchedule(venue) {
     homeScheduleVenue = venue;
     document.querySelectorAll('.home-sch-btn').forEach(b => {
@@ -1641,7 +1675,7 @@
     parentAvatarChanged = false;
     const c = parentData.children[activeChildIdx];
     document.getElementById('pedit-name').value = c['姓名'] || '';
-    document.getElementById('pedit-note').value = c['備註'] || '';
+    document.getElementById('pedit-note').value = c['家長備註'] || '';
     const av = String(c['頭像連結'] || '').trim();
     document.getElementById('pedit-avatar-data').value = av;
     document.getElementById('pedit-avatar-preview').innerHTML = av ? `<img src="${av}" class="w-full h-full object-cover" />` : defaultLogoImg('w-10 h-10 opacity-75');
@@ -1650,7 +1684,7 @@
   async function submitParentEdit() {
     const c = parentData.children[activeChildIdx], name = document.getElementById('pedit-name').value.trim();
     if (!name) return showToast('請填寫學員姓名');
-    const res = await apiPost({ action: 'parentUpdateStudent', phone: parentPhone, birthday: parentBirthday, studentId: c['學生編號'], name, avatarChanged: parentAvatarChanged, avatar: document.getElementById('pedit-avatar-data').value, note: document.getElementById('pedit-note').value.trim() });
+    const res = await apiPost({ action: 'parentUpdateStudent', phone: parentPhone, birthday: parentBirthday, studentId: c['學生編號'], name, avatarChanged: parentAvatarChanged, avatar: document.getElementById('pedit-avatar-data').value, parentNote: document.getElementById('pedit-note').value.trim() });
     if (res.ok) { parentData = res.data; closeModal('modal-parent-edit'); renderParentCard(); showToast('學員資料已更新'); } else showToast(res.error, 3500);
   }
   function onParentPlanChange() {
@@ -2065,7 +2099,7 @@
     detailStudentId = s['學生編號']; detailBadgesDraft = [...(s.badges || [])];
     const allCls = parseClassList(s['常駐班別']), stBadge = getStudentStatusBadge(s);
     document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
-    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>`;
+    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>${s['備註'] ? `<div class="col-span-2"><span class="ios-text-muted">教練內部備註：</span><b>${escapeHtml(s['備註'])}</b></div>` : ''}${s['家長備註'] ? `<div class="col-span-2"><span class="ios-text-muted">家長留言備註：</span><b class="text-amber-600 dark:text-amber-400">${escapeHtml(s['家長備註'])}</b></div>` : ''}`;
     const pc = s.praiseCounts || {};
     document.getElementById('detail-stu-praises').innerHTML = PRESET_PRAISES.map(p => `<div class="p-2 rounded-xl ios-subtle"><div class="text-sm leading-none">${p.icon}</div><div class="text-[10px] ios-text-muted mt-1">${p.short}</div><div class="font-sport text-base font-extrabold tabular-nums">×${pc[p.key] || 0}</div></div>`).join('');
     document.getElementById('custom-badge-title').value = '';
@@ -2138,6 +2172,9 @@
     document.getElementById('cstu-squad').value = s ? (s['梯隊'] || '') : '';
     document.getElementById('cstu-number').value = s ? (s['背號'] || '') : '';
     document.getElementById('cstu-note').value = s ? (s['備註'] || '') : '';
+    const pNote = s ? String(s['家長備註'] || '').trim() : '';
+    document.getElementById('cstu-parent-note-box').classList.toggle('hidden', !pNote);
+    document.getElementById('cstu-parent-note-txt').textContent = pNote;
     const av = s ? String(s['頭像連結'] || '').trim() : '';
     document.getElementById('cstu-avatar-data').value = av;
     document.getElementById('cstu-avatar-preview').innerHTML = av ? `<img src="${av}" class="w-full h-full object-cover" />` : defaultLogoImg('w-9 h-9 opacity-75');
@@ -2229,12 +2266,15 @@
                   ${s._makeup ? '<span class="text-[10px] tag-warn px-1.5 py-0.5 rounded-full font-bold leading-none">跑班</span>' : ''}
                   ${already ? '<span class="text-[10px] tag-ok px-1.5 py-0.5 rounded-full font-bold leading-none">已點</span>' : (todayCnt > 0 ? `<span class="text-[10px] tag-neutral px-1.5 py-0.5 rounded-full font-bold leading-none">今日${todayCnt}堂</span>` : '')}
                 </div>
-                <div class="mt-1"><span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span></div>
+                <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span>
+                  ${s['備註'] ? `<span class="text-[10px] ios-text-muted truncate max-w-[160px]">📝 ${escapeHtml(s['備註'])}</span>` : ''}
+                </div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <button type="button" onclick="event.preventDefault();quickPay('${sid}')" class="w-7 h-7 rounded-full ios-subtle flex items-center justify-center font-sport text-sm font-extrabold">$</button>
-              <input type="checkbox" onchange="onAttCheckChange(this)" class="att-check w-5 h-5 accent-black shrink-0" data-id="${sid}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${defaultChecked ? 'checked' : ''} ${already ? 'disabled' : ''} />
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" onclick="event.preventDefault();event.stopPropagation();openAttActionModal('${sid}',${!!s._makeup})" class="w-8 h-8 rounded-full ios-subtle flex items-center justify-center text-sm font-bold ios-text-sub hover:opacity-80" title="學員功能選單">⋯</button>
+              <input type="checkbox" onchange="onAttCheckChange(this)" class="att-check w-6 h-6 accent-black shrink-0" data-id="${sid}" data-name="${s['姓名']}" data-makeup="${s._makeup}" data-deduct="${deductVal}" data-trial-over="${isTrialOver}" ${defaultChecked ? 'checked' : ''} ${already ? 'disabled' : ''} />
             </div>
           </label>
           ${!already ? `
@@ -2264,9 +2304,41 @@
     document.getElementById('makeup-class-filter').innerHTML = `<option value="ALL">全部班別（${venue}）</option>` + adminData.classes.filter(c => c['球館'] === venue).map(c => `<option value="${formatClassSlot(c)}">${formatClassSlot(c)}</option>`).join('');
     updateMakeupConfirmBtn(); renderMakeupList(); document.getElementById('modal-makeup').classList.remove('hidden');
   }
+  let attActionSid = '', attActionIsMakeup = false;
+  function openAttActionModal(sid, isMakeup = false) {
+    const s = adminData.students.find(x => x['學生編號'] === sid); if (!s) return;
+    attActionSid = sid; attActionIsMakeup = isMakeup;
+    document.getElementById('att-act-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
+    const cls = document.getElementById('att-class').value;
+    const isRegularHere = !isMakeup && cls && matchesClassSlot(s['常駐班別'], cls);
+    document.getElementById('btn-att-act-remove').classList.toggle('hidden', !isRegularHere);
+    document.getElementById('modal-att-action').classList.remove('hidden');
+  }
+  async function runAttAction(act) {
+    const sid = attActionSid;
+    closeModal('modal-att-action');
+    if (act === 'edit') return openCoachStudentModal(sid);
+    if (act === 'detail') return openStuDetail(sid);
+    if (act === 'pay') return quickPay(sid);
+    if (act === 'removeClass') {
+      const s = adminData.students.find(x => x['學生編號'] === sid);
+      const cls = document.getElementById('att-class').value;
+      if (!s || !cls) return;
+      if (!confirm(`確定將「${s['姓名']}」從「${cls}」常駐名單移出嗎？（不會刪除學員資料）`)) return;
+      const strippedSel = cls.replace(/\s+\d{2}:\d{2}-\d{2}:\d{2}\s+/, '');
+      const remaining = parseClassList(s['常駐班別']).filter(sc => sc !== cls && (/\d{2}:\d{2}/.test(sc) || sc !== strippedSel));
+      const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: remaining.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', note: s['備註'] || '' } });
+      if (res.ok) { applyAdminData(res.data.adminData, false); showToast(`已將 ${s['姓名']} 移出本班常駐`); }
+      else showToast(res.error || '移出失敗', 3500);
+    }
+  }
   function updateMakeupConfirmBtn() {
-    const cnt = makeupDraftIds.size, btn = document.getElementById('btn-confirm-makeup');
-    btn.textContent = `確認加入已選學員 (${cnt} 人)`; btn.className = `flex-1 py-2.5 rounded-full text-xs font-bold transition ${cnt > 0 ? 'btn-primary' : 'ios-subtle ios-text-muted'}`;
+    const cnt = makeupDraftIds.size;
+    const btn1 = document.getElementById('btn-confirm-makeup'), btn2 = document.getElementById('btn-confirm-makeup-perm');
+    btn1.textContent = `僅本次跑班 (${cnt})`;
+    btn2.textContent = `加入並設為常駐 (${cnt})`;
+    btn1.style.opacity = cnt > 0 ? '1' : '0.5';
+    btn2.style.opacity = cnt > 0 ? '1' : '0.5';
   }
   function toggleMakeupDraft(sid, checked) { if (checked) makeupDraftIds.add(sid); else makeupDraftIds.delete(sid); updateMakeupConfirmBtn(); }
   function renderMakeupList() {
@@ -2278,7 +2350,25 @@
     const list = adminData.students.filter(s => s['常駐球館'] === venue && s['身分'] !== '暫停' && !alreadyIn.has(s['學生編號']) && !doneIds.has(s['學生編號']) && (filterCls === 'ALL' || matchesClassSlot(s['常駐班別'], filterCls)) && (!q || String(s['姓名'] || '').toLowerCase().includes(q) || String(s['常駐班別'] || '').toLowerCase().includes(q)));
     document.getElementById('makeup-list').innerHTML = list.map(s => `<label class="flex items-center gap-2.5 p-2 rounded-xl cursor-pointer transition ios-subtle"><input type="checkbox" class="w-4 h-4 accent-black shrink-0" onchange="toggleMakeupDraft('${s['學生編號']}',this.checked)" ${makeupDraftIds.has(s['學生編號']) ? 'checked' : ''} />${avatarHtml(s['頭像連結'], 'w-9 h-9')}<div class="min-w-0 flex-1"><div class="font-bold truncate">${s['姓名']} ${todayCntMap[s['學生編號']] ? `<span class="text-[10px] ios-card px-1.5 py-0.5 rounded-full">今日${todayCntMap[s['學生編號']]}堂</span>` : ''}</div><div class="text-[11px] ios-text-muted truncate">${formatClassSummary(s['常駐班別'], 2)}｜${getStudentStatusBadge(s).txt}</div></div></label>`).join('') || '<p class="ios-text-muted text-center py-4">找不到可加入的同館學員</p>';
   }
-  function confirmAddMakeups() {
+  async function confirmAddMakeups(setPermanent = false) {
+    if (!makeupDraftIds.size) return showToast('請先勾選至少一位學員');
+    const cls = document.getElementById('att-class').value;
+    if (setPermanent) {
+      if (!cls) return showToast('目前沒有選中的常態班別');
+      if (!confirm(`確定將已選的 ${makeupDraftIds.size} 位學員設為「${cls}」常駐學員嗎？`)) return;
+      let latestAdmin = null;
+      for (const sid of makeupDraftIds) {
+        const s = adminData.students.find(x => x['學生編號'] === sid);
+        if (!s) continue;
+        const curList = parseClassList(s['常駐班別']);
+        if (!matchesClassSlot(s['常駐班別'], cls)) curList.push(cls);
+        const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: curList.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', note: s['備註'] || '' } });
+        if (res.ok && res.data?.adminData) latestAdmin = res.data.adminData;
+      }
+      closeModal('modal-makeup');
+      if (latestAdmin) { applyAdminData(latestAdmin, false); showToast(`已將 ${makeupDraftIds.size} 位學員加入本班常駐`); }
+      return;
+    }
     makeupDraftIds.forEach(sid => { const stu = adminData.students.find(s => s['學生編號'] === sid); if (stu && !makeupSelected.find(x => x['學生編號'] === sid)) makeupSelected.push({ ...stu, _makeup: true }); });
     renderAttList(true); closeModal('modal-makeup');
   }
