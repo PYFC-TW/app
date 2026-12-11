@@ -450,6 +450,21 @@
               </div>
             </div>
 
+            <!-- 即將到來的新體驗預約（總覽主動提醒） -->
+            <div class="md:col-span-2 ios-card rounded-2xl p-4 space-y-3 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
+                <div>
+                  <div class="flex items-baseline gap-2">
+                    <h3 class="font-bold text-sm">即將到來的新體驗預約</h3>
+                    <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">UPCOMING TRIALS</span>
+                  </div>
+                  <p class="text-[11px] ios-text-muted mt-0.5">顯示所有尚未體驗的線上／現場預約名單，方便教練提前確認年齡與肖像權</p>
+                </div>
+                <span id="dash-trials-count" class="px-2.5 py-1 rounded-full tag-ok font-bold text-xs tabular-nums shrink-0">0 位待體驗</span>
+              </div>
+              <div id="dash-upcoming-trials" class="grid sm:grid-cols-2 gap-2.5 text-xs"></div>
+            </div>
+
             <!-- 週／月／年課堂表現排行榜 ＋ 一鍵頒發最佳徽章 -->
             <div class="md:col-span-2 ios-card rounded-2xl p-4 space-y-3 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
@@ -746,18 +761,27 @@
               </div>
             </div>
 
-            <div class="bg-black text-white rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div class="text-[11px] text-neutral-400 font-bold">當月已入帳總營業額</div>
-                <div id="rev-total-amount" class="font-sport text-4xl sm:text-5xl font-extrabold tracking-tight mt-1 tabular-nums">$0</div>
+            <div class="bg-black text-white rounded-2xl p-4 sm:p-5 border border-white/10 grid sm:grid-cols-2 gap-4 sm:divide-x sm:divide-white/15">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-neutral-400 font-bold">當月實際收入（課消＋包月）</span>
+                  <span id="rev-total-att-badge" class="font-sport text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-neutral-200 font-bold tabular-nums">總人流 0 人次</span>
+                </div>
+                <div id="rev-actual-total" class="font-sport text-4xl sm:text-5xl font-extrabold tracking-tight leading-none pt-0.5 tabular-nums">$0</div>
+                <div id="rev-actual-breakdown" class="text-[11px] text-neutral-300 font-medium pt-0.5 tabular-nums">堂數課消 $0 (0堂×$315) ＋ 包月 $0 (0人)</div>
               </div>
-              <div class="text-right text-xs">
-                <div id="rev-confirmed-meta" class="font-bold text-neutral-200 tabular-nums">共 0 筆已入帳</div>
-                <div id="rev-pending-meta" class="text-[11px] text-amber-300 font-semibold mt-0.5 tabular-nums"></div>
+              <div class="sm:pl-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 flex flex-col justify-between space-y-1">
+                <div class="text-[11px] text-neutral-400 font-bold">當月實收現金流（購課入帳）</div>
+                <div id="rev-total-amount" class="font-sport text-3xl sm:text-4xl font-extrabold tracking-tight leading-none text-neutral-200 tabular-nums">$0</div>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] pt-0.5">
+                  <span id="rev-confirmed-meta" class="font-bold text-neutral-300 tabular-nums">共 0 筆已入帳</span>
+                  <span id="rev-pending-meta" class="text-amber-300 font-semibold tabular-nums"></span>
+                </div>
               </div>
             </div>
 
-            <div id="rev-venue-grid" class="grid grid-cols-2 gap-3 text-xs"></div>
+            <div id="rev-att-flow-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center"></div>
+            <div id="rev-venue-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
             <div id="rev-method-grid" class="grid grid-cols-3 gap-2 text-xs text-center"></div>
 
             <details class="pt-1">
@@ -1075,9 +1099,15 @@
         <select id="ot-slot" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-semibold h-[36px]"></select>
       </div>
 
-      <div>
-        <label class="block font-bold ios-text-sub mb-1">學員姓名 *</label>
-        <input id="ot-name" type="text" placeholder="例：王小明（混血請填 中文 英文）" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="min-w-0">
+          <label class="block font-bold ios-text-sub mb-1">學員姓名 *</label>
+          <input id="ot-name" type="text" placeholder="例：王小明（混血填 中 英）" class="ios-input w-full rounded-xl px-3 py-2 text-xs h-[36px]" />
+        </div>
+        <div class="min-w-0">
+          <label class="block font-bold ios-text-sub mb-1">學員生日 *（核對適齡）</label>
+          <input id="ot-birthday" type="date" class="ios-input w-full rounded-xl px-2.5 py-1.5 text-xs font-bold tabular-nums h-[36px]" />
+        </div>
       </div>
 
       <div>
@@ -1089,6 +1119,15 @@
         <label class="block font-bold ios-text-sub mb-1">補充備註（選填）</label>
         <input id="ot-note" type="text" placeholder="例：大班／小一、有無踢球經驗" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
       </div>
+
+      <!-- 肖像權授權勾選 -->
+      <label class="flex items-start gap-2.5 p-3 rounded-xl ios-subtle cursor-pointer select-none">
+        <input id="ot-photo-consent" type="checkbox" class="w-4 h-4 mt-0.5 accent-black shrink-0" />
+        <span class="text-[11px] ios-text-sub leading-relaxed">
+          <b class="text-[12px] block mb-0.5" style="color:var(--text-main)">肖像權使用同意（選填）</b>
+          同意平原足球 PYFC 於課程中拍攝學員訓練照片／影片，並發布於俱樂部官方社群（IG、FB）作活動紀錄與宣傳使用。
+        </span>
+      </label>
 
       <!-- 官方 LINE 整合提示卡 -->
       <div class="p-3 rounded-xl ios-subtle space-y-2">
@@ -2094,6 +2133,85 @@
     }
   }
 
+  function parseTrialAgeText(noteStr) {
+    const m = String(noteStr || '').match(/生日:(\d{4}-\d{2}-\d{2})/);
+    if (!m) return '';
+    const [y, mo, d] = m[1].split('-').map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    if (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age--;
+    return `${m[1]} (${age}歲)`;
+  }
+  function parseTrialConsentBadge(noteStr) {
+    const s = String(noteStr || '');
+    if (s.includes('肖像權:同意')) return '<span class="px-2 py-0.5 rounded-full tag-ok text-[10px] font-bold">肖像權同意</span>';
+    if (s.includes('肖像權:不同意')) return '<span class="px-2 py-0.5 rounded-full tag-danger text-[10px] font-bold">肖像權不同意</span>';
+    return '';
+  }
+  function renderUpcomingTrials() {
+    if (!adminData) return;
+    const pendingTrials = adminData.students
+      .filter(s => s['身分'] === '體驗' && !isTrialMarkedExhausted(s))
+      .sort((a, b) => String(a['首次體驗日'] || '9999-99-99').localeCompare(String(b['首次體驗日'] || '9999-99-99')));
+
+    const cntEl = document.getElementById('dash-trials-count');
+    if (cntEl) {
+      cntEl.textContent = `${pendingTrials.length} 位待體驗`;
+      cntEl.className = `px-2.5 py-1 rounded-full font-bold text-xs tabular-nums shrink-0 ${pendingTrials.length > 0 ? 'tag-ok' : 'ios-subtle ios-text-muted'}`;
+    }
+
+    const box = document.getElementById('dash-upcoming-trials');
+    if (!box) return;
+    if (!pendingTrials.length) {
+      box.innerHTML = '<p class="sm:col-span-2 ios-text-muted text-center py-4">目前沒有待體驗的新預約學員</p>';
+      return;
+    }
+
+    const today = todayStr();
+    box.innerHTML = pendingTrials.map(s => {
+      const tDate = String(s['首次體驗日'] || '').trim();
+      const isToday = tDate === today;
+      const isOnline = isOnlineBookedTrial(s);
+      const ageTxt = parseTrialAgeText(s['備註']);
+      const consentHtml = parseTrialConsentBadge(s['備註']);
+      const slot = parseClassList(s['常駐班別'])[0] || '';
+      const dateTag = tDate
+        ? `<span class="font-sport text-xs font-extrabold px-2 py-0.5 rounded-lg ${isToday ? 'bg-emerald-500 text-white' : 'btn-primary'} tabular-nums">${isToday ? '今日 ' : ''}${tDate}</span>`
+        : '<span class="text-[10px] px-2 py-0.5 rounded-lg ios-card ios-text-muted font-bold">未指定日期</span>';
+
+      return `
+        <div class="p-3 rounded-xl ios-subtle att-border-green flex flex-col justify-between gap-2 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${dateTag}
+                <span class="font-bold text-sm">${escapeHtml(s['姓名'])}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ios-card ios-text-sub">${escapeHtml(s['常駐球館'])}</span>
+              </div>
+              <div class="text-[11px] ios-text-sub truncate">${escapeHtml(formatClassSummary(s['常駐班別'], 1))}</div>
+              <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                <span class="px-2 py-0.5 rounded-full tag-ok text-[10px] font-bold">${isOnline ? '線上預約' : '現場建檔'}</span>
+                ${ageTxt ? `<span class="px-2 py-0.5 rounded-full ios-card text-[10px] font-bold tabular-nums">🎂 ${escapeHtml(ageTxt)}</span>` : ''}
+                ${consentHtml}
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 shrink-0">
+              ${slot ? `<button onclick="jumpToTrialAtt('${escapeHtml(s['常駐球館'])}','${escapeHtml(slot).replace(/'/g,"\'")}','${escapeHtml(tDate)}')" class="px-2.5 py-1 rounded-full btn-primary font-bold text-[11px]">前往點名</button>` : ''}
+              <a href="tel:${escapeHtml(s['家長手機'])}" class="px-2.5 py-1 rounded-full ios-card ios-link font-bold text-[11px] text-center">聯絡家長</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  function jumpToTrialAtt(venue, slot, dateStr) {
+    document.getElementById('att-date').value = dateStr || todayStr();
+    document.getElementById('att-venue').value = venue;
+    makeupSelected = []; attPraiseDraft = {}; renderClassOptions(false, slot);
+    document.getElementById('att-class').value = slot;
+    renderAttQuickBar(); renderAttList(); switchCoachTab('att');
+  }
+
   function renderDashboard() {
     if (!adminData) return;
     const today = todayStr(), todayZh = getWeekdayZh(today);
@@ -2115,6 +2233,7 @@
       <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] ios-text-muted">待續費</div><div class="font-sport text-2xl font-extrabold mt-0.5 ${renewalCnt > 0 ? 'text-amber-500' : ''}">${renewalCnt}</div></div>
     `;
 
+    renderUpcomingTrials();
     renderLeaderboard();
 
     const squadMembers = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
@@ -2928,8 +3047,10 @@
   function openOnlineTrialModal() {
     document.getElementById('ot-date').value = todayStr();
     document.getElementById('ot-name').value = '';
+    document.getElementById('ot-birthday').value = '';
     document.getElementById('ot-phone').value = '';
     document.getElementById('ot-note').value = '';
+    document.getElementById('ot-photo-consent').checked = false;
     onOnlineTrialDateOrVenueChange();
     document.getElementById('modal-online-trial').classList.remove('hidden');
   }
@@ -2949,13 +3070,16 @@
   }
   async function submitOnlineTrial() {
     const name = document.getElementById('ot-name').value.trim();
+    const birthday = document.getElementById('ot-birthday').value;
     const rawPhone = document.getElementById('ot-phone').value;
     const venue = document.getElementById('ot-venue').value;
     const classSlot = document.getElementById('ot-slot').value;
     const trialDate = document.getElementById('ot-date').value;
     const note = document.getElementById('ot-note').value.trim();
+    const photoConsent = document.getElementById('ot-photo-consent').checked;
 
     if (!name) return showToast('請填寫學員姓名');
+    if (!birthday) return showToast('請選擇學員出生年月日（供教練核對適齡課程）', 3000);
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
     if (!classSlot) return showToast('請選擇開課場次');
     if (!trialDate) return showToast('請選擇預計體驗日期');
@@ -2963,10 +3087,12 @@
     const res = await apiPost({
       action: 'bookOnlineTrial',
       name,
+      birthday,
       phone: normalizePhone(rawPhone),
       venue,
       classSlot,
       trialDate,
+      photoConsent,
       note
     });
     if (!res.ok) return showToast(res.error || '預約失敗，請稍後再試', 3500);
@@ -2991,25 +3117,90 @@
     const res = await apiPost({ action: 'getRevenueSummary', passcode: coachPasscode, month: revenueMonth });
     if (!res.ok || !res.data) return;
     const d = res.data;
+
+    const avgPrice = Number(d.avgSessionPrice || 315);
+    const actualTotal = Number(d.actualRevenue || 0);
+    const sessCnt = Number(d.sessionConsumedCount || 0);
+    const sessRev = Number(d.sessionRevenue || 0);
+    const monthRev = Number(d.monthlyRevenue || 0);
+    const monthMem = Number(d.monthlyMemberCount || 0);
+    const monthAtt = Number(d.monthlyAttCount || 0);
+    const freeAtt = Number(d.freeTrialAttCount || 0);
+    const overAtt = Number(d.overdraftAttCount || 0);
+    const totalAtt = Number(d.totalAttCount || 0);
+
+    document.getElementById('rev-actual-total').textContent = `$${actualTotal.toLocaleString()}`;
+    document.getElementById('rev-total-att-badge').textContent = `總人流 ${totalAtt} 人次`;
+    document.getElementById('rev-actual-breakdown').textContent = `堂數課消 $${sessRev.toLocaleString()} (${sessCnt}堂×$${avgPrice}) ＋ 包月 $${monthRev.toLocaleString()} (${monthMem}人)`;
+
     document.getElementById('rev-total-amount').textContent = `$${Number(d.confirmedTotal || 0).toLocaleString()}`;
     document.getElementById('rev-confirmed-meta').textContent = `共 ${d.confirmedCount || 0} 筆已入帳`;
     document.getElementById('rev-pending-meta').textContent = d.pendingCount > 0 ? `另有 ${d.pendingCount} 筆 ($${Number(d.pendingTotal || 0).toLocaleString()}) 待核帳` : '';
 
-    const total = Math.max(1, Number(d.confirmedTotal || 0));
-    const pAmt = Number(d.byVenue?.['埤頭館']?.amount || 0), pCnt = Number(d.byVenue?.['埤頭館']?.count || 0);
-    const yAmt = Number(d.byVenue?.['員林館']?.amount || 0), yCnt = Number(d.byVenue?.['員林館']?.count || 0);
-    const pPct = Math.round((pAmt / total) * 100), yPct = Math.round((yAmt / total) * 100);
+    document.getElementById('rev-att-flow-grid').innerHTML = `
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted font-bold">堂數消耗</div>
+        <div class="font-sport text-xl font-extrabold mt-0.5 tabular-nums">${sessCnt} 堂</div>
+        <div class="text-[10px] ios-text-sub tabular-nums">$${sessRev.toLocaleString()}</div>
+      </div>
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted font-bold">包月出席</div>
+        <div class="font-sport text-xl font-extrabold mt-0.5 tabular-nums">${monthAtt} 人次</div>
+        <div class="text-[10px] ios-text-sub tabular-nums">${monthMem} 位包月生</div>
+      </div>
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ios-text-muted font-bold">免費體驗</div>
+        <div class="font-sport text-xl font-extrabold mt-0.5 tabular-nums">${freeAtt} 人次</div>
+        <div class="text-[10px] ios-text-muted">不計入收入</div>
+      </div>
+      <div class="p-2.5 rounded-xl ios-subtle">
+        <div class="text-[11px] ${overAtt > 0 ? 'text-rose-500' : 'ios-text-muted'} font-bold">欠堂未繳</div>
+        <div class="font-sport text-xl font-extrabold mt-0.5 ${overAtt > 0 ? 'text-rose-500' : ''} tabular-nums">${overAtt} 堂</div>
+        <div class="text-[10px] ios-text-muted">待購課抵扣</div>
+      </div>
+    `;
+
+    const pV = d.byVenue?.['埤頭館'] || {};
+    const yV = d.byVenue?.['員林館'] || {};
+    const pAct = Number(pV.actualRevenue || 0), yAct = Number(yV.actualRevenue || 0);
+    const pAmt = Number(pV.amount || 0), pCnt = Number(pV.count || 0);
+    const yAmt = Number(yV.amount || 0), yCnt = Number(yV.count || 0);
+    const actDenom = Math.max(1, pAct + yAct);
+    const pPct = (pAct + yAct) > 0 ? Math.round((pAct / actDenom) * 100) : 0;
+    const yPct = (pAct + yAct) > 0 ? Math.round((yAct / actDenom) * 100) : 0;
 
     document.getElementById('rev-venue-grid').innerHTML = `
       <div class="p-3 rounded-xl ios-subtle space-y-1.5">
-        <div class="flex items-center justify-between"><span class="font-bold">埤頭館</span><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${pCnt} 筆 (${pPct}%)</span></div>
-        <div class="font-sport text-2xl font-extrabold tabular-nums">$${pAmt.toLocaleString()}</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-sm">埤頭館</span>
+          <span class="font-sport text-xs ios-text-muted font-bold tabular-nums">出席 ${Number(pV.totalAttCount || 0)} 人次 (${pPct}%)</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="text-[11px] ios-text-muted">實際收入</span>
+          <span class="font-sport text-2xl font-extrabold tabular-nums">$${pAct.toLocaleString()}</span>
+        </div>
+        <div class="text-[10px] ios-text-sub tabular-nums">堂數 ${Number(pV.sessionConsumedCount || 0)}堂 ($${Number(pV.sessionRevenue || 0).toLocaleString()}) ＋ 包月 $${Number(pV.monthlyRevenue || 0).toLocaleString()}</div>
         <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border-line)"><div class="h-full rounded-full" style="width:${pPct}%;background:var(--accent)"></div></div>
+        <div class="pt-1 border-t ios-border flex items-center justify-between text-[11px] ios-text-muted tabular-nums">
+          <span>實收現金流</span>
+          <span class="font-bold ios-text-sub">$${pAmt.toLocaleString()}（${pCnt} 筆）</span>
+        </div>
       </div>
       <div class="p-3 rounded-xl ios-subtle space-y-1.5">
-        <div class="flex items-center justify-between"><span class="font-bold">員林館</span><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${yCnt} 筆 (${yPct}%)</span></div>
-        <div class="font-sport text-2xl font-extrabold tabular-nums">$${yAmt.toLocaleString()}</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-sm">員林館</span>
+          <span class="font-sport text-xs ios-text-muted font-bold tabular-nums">出席 ${Number(yV.totalAttCount || 0)} 人次 (${yPct}%)</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="text-[11px] ios-text-muted">實際收入</span>
+          <span class="font-sport text-2xl font-extrabold tabular-nums">$${yAct.toLocaleString()}</span>
+        </div>
+        <div class="text-[10px] ios-text-sub tabular-nums">堂數 ${Number(yV.sessionConsumedCount || 0)}堂 ($${Number(yV.sessionRevenue || 0).toLocaleString()}) ＋ 包月 $${Number(yV.monthlyRevenue || 0).toLocaleString()}</div>
         <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border-line)"><div class="h-full rounded-full" style="width:${yPct}%;background:var(--accent)"></div></div>
+        <div class="pt-1 border-t ios-border flex items-center justify-between text-[11px] ios-text-muted tabular-nums">
+          <span>實收現金流</span>
+          <span class="font-bold ios-text-sub">$${yAmt.toLocaleString()}（${yCnt} 筆）</span>
+        </div>
       </div>
     `;
 
