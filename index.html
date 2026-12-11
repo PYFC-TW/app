@@ -57,6 +57,12 @@
     .tag-danger{background:rgba(255,59,48,.14);color:#d70015;}
     [data-theme="away"] .tag-danger{color:#ff453a;}
     .tag-neutral{background:var(--bg-subtle);color:var(--text-sub);}
+    .att-border-green{border:2px solid #22c55e!important;}
+    [data-theme="away"] .att-border-green{border:2px solid #30d158!important;}
+    .att-border-red{border:2px solid #ef4444!important;}
+    [data-theme="away"] .att-border-red{border:2px solid #ff453a!important;}
+    .att-border-dark{border:2px solid #52525b!important;}
+    [data-theme="away"] .att-border-dark{border:2px solid #8e8e93!important;}
     .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
     .squad-card{background-color:#000000;color:#ffffff;border:1px solid rgba(255,255,255,0.12);}
     [data-theme="away"] .squad-card{background-color:#1c1c1e;border-color:rgba(255,255,255,0.18);box-shadow:0 4px 14px rgba(0,0,0,0.5);}
@@ -107,12 +113,9 @@
           <h1 class="font-sport italic font-extrabold text-6xl sm:text-7xl tracking-tight leading-[0.92]">KEEP ON GOING</h1>
           <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">彰化青訓足球俱樂部｜線上點名、專屬球員卡與購課對帳平台。</p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="switchView('parent')" class="bg-white text-black font-bold px-5 py-3 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition">查詢我的球員卡</button>
-            <button onclick="openOnlineTrialModal()" class="bg-amber-400 text-black font-extrabold px-5 py-3 rounded-full text-xs sm:text-sm hover:bg-amber-300 transition">預約免費體驗</button>
-            <button onclick="switchView('squads')" class="border border-white/30 text-white font-bold px-5 py-3 rounded-full text-xs sm:text-sm hover:bg-white/10 transition">代表梯隊</button>
-            <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 font-bold px-4 py-3 rounded-full text-xs sm:text-sm hover:bg-emerald-500/25 transition inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>官方 LINE
-            </a>
+            <button onclick="switchView('parent')" class="bg-white text-black font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition">查詢我的球員卡</button>
+            <button onclick="openOnlineTrialModal()" class="bg-white text-black font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition">預約免費體驗</button>
+            <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="bg-white text-black font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition inline-flex items-center">官方 LINE ↗</a>
           </div>
         </div>
         <img src="logo-white.png" alt="PYFC" onerror="this.style.display='none'" class="logo-screen w-32 h-32 sm:w-44 sm:h-44 object-contain opacity-90 self-end sm:self-center shrink-0" />
@@ -481,7 +484,7 @@
                 </div>
                 <button onclick="switchCoachTab('squads')" class="text-xs ios-link font-bold">管理名單</button>
               </div>
-              <div id="dash-squads-preview" class="grid grid-cols-4 gap-2"></div>
+              <div id="dash-squads-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 place-items-center"></div>
             </div>
 
             <div class="ios-card rounded-2xl p-4 space-y-3 min-w-0">
@@ -1088,18 +1091,18 @@
       </div>
 
       <!-- 官方 LINE 整合提示卡 -->
-      <div class="p-3 rounded-xl ios-subtle flex items-center justify-between gap-2.5">
-        <div class="min-w-0">
+      <div class="p-3 rounded-xl ios-subtle space-y-2">
+        <div class="flex items-center justify-between gap-2">
           <div class="font-bold text-[11px] flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
             <span>預約後請加入 PYFC 官方 LINE</span>
           </div>
-          <div class="text-[11px] ios-text-muted mt-0.5 truncate">ID：<b class="ios-text-sub select-all">@358vefrq</b>（接收行前通知與雨天停課）</div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="copyOfficialLine()" class="px-2 py-1 rounded-full ios-card font-bold text-[11px]">複製ID</button>
+            <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="px-2 py-1 rounded-full btn-primary font-bold text-[11px]">加LINE ↗</a>
+          </div>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="copyOfficialLine()" class="px-2.5 py-1.5 rounded-full ios-card font-bold text-[11px]">複製ID</button>
-          <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-full btn-primary font-bold text-[11px]">加LINE ↗</a>
-        </div>
+        <div class="text-[11px] ios-text-sub leading-relaxed">官方 LINE ID：<b class="select-all">@358vefrq</b>（課前提醒、聯繫教練與課程諮詢）</div>
       </div>
 
       <div class="flex gap-2 pt-1">
@@ -1111,7 +1114,7 @@
 
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzwksnlW-k-_11bFXIh_gkKv_46gJKZNNkJjEO3AS95xuVmTM6Z1klemrSuuPa7CuEm/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzriHGlsY5vyUg8OjvAugJK6CSb4bfSf3v0ipFz9HoplSBLCUott9YT9UQglFH0uAQe/exec';
   const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v49';
   const THEME_KEY = 'pyfc_theme_v49';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
@@ -2116,10 +2119,10 @@
 
     const squadMembers = adminData.students.filter(s => String(s['梯隊'] || '').trim() !== '');
     document.getElementById('dash-squads-preview').innerHTML = sortByNumberAndName(squadMembers, s => s['背號'], s => s['姓名']).slice(0, 8).map(s => `
-      <button onclick="switchCoachTab('squads')" class="p-2 rounded-xl ios-subtle text-center hover:opacity-80 transition space-y-1">
+      <button onclick="switchCoachTab('squads')" class="w-full p-2.5 rounded-xl ios-subtle text-center hover:opacity-80 transition flex flex-col items-center justify-center space-y-1">
         <div class="w-9 h-9 mx-auto rounded-lg bg-black text-white border border-white/15 font-sport text-base font-extrabold flex items-center justify-center">${s['背號'] || '-'}</div>
-        <div class="text-xs font-bold truncate">${s['姓名']}</div>
-        <div class="text-[10px] ios-text-muted truncate">${s['常駐球館']}</div>
+        <div class="text-xs font-bold truncate w-full">${s['姓名']}</div>
+        <div class="text-[10px] ios-text-muted truncate w-full">${s['常駐球館']}</div>
       </button>
     `).join('') || '<p class="col-span-4 text-xs ios-text-muted py-4 text-center">尚無梯隊成員</p>';
 
@@ -2140,10 +2143,13 @@
   function isOnlineBookedTrial(s) {
     return String(s['備註'] || '').includes('線上預約');
   }
+  function isTrialMarkedExhausted(s) {
+    return !!(s.trialExhausted || String(s['備註'] || '').includes('體驗已滿'));
+  }
   function getStudentStatusBadge(s) {
     if (s['身分'] === '暫停') return { cls: 'tag-neutral', txt: '暫停中' };
     if (s['身分'] === '體驗') {
-      if (s.trialExhausted) {
+      if (isTrialMarkedExhausted(s)) {
         return { cls: 'tag-danger', txt: `體驗已滿${s.remainingSessions < 0 ? '・欠' + Math.abs(s.remainingSessions) + '堂' : ''}` };
       }
       return { cls: 'tag-ok', txt: isOnlineBookedTrial(s) ? '線上體驗・首次免費' : '現場體驗・首次免費' };
@@ -2485,6 +2491,14 @@
     const cnt = document.querySelectorAll('.att-check:checked:not(:disabled)').length, btn = document.getElementById('btn-submit-att');
     btn.textContent = `送出本場點名（已勾選 ${cnt} 人）`; btn.style.opacity = cnt > 0 ? '1' : '0.55';
   }
+  function getAttSortGroup(s) {
+    if (s['身分'] === '體驗') {
+      if (!isTrialMarkedExhausted(s)) return 1; // 1. 置頂：尚未體驗（綠框）
+      if (Number(s.remainingSessions || 0) < 0) return 3; // 3. 偏下警示：體驗已滿且欠堂（紅框）
+      return 4; // 4. 最底：體驗已滿未欠堂（深色框）
+    }
+    return 2; // 2. 中間：一般正式生（常駐／跑班）
+  }
   function renderAttList(preserveChecked = false) {
     const prevCheckedIds = preserveChecked ? new Set([...document.querySelectorAll('.att-check:checked:not(:disabled)')].map(el => el.dataset.id)) : new Set();
     const date = document.getElementById('att-date').value || todayStr(), venue = document.getElementById('att-venue').value, cls = document.getElementById('att-class').value;
@@ -2494,17 +2508,32 @@
     const todayCntMap = {}; doneTodayVenue.forEach(a => todayCntMap[a['學生編號']] = (todayCntMap[a['學生編號']] || 0) + 1);
     document.getElementById('att-session-done-badge').textContent = `本場已點 ${doneIds.size} 人`;
 
-    const trialStudents = combined.filter(s => s['身分'] === '體驗');
-    const regularStudents = combined.filter(s => s['身分'] !== '體驗');
+    // 合併名單並依優先順序排序：1.未體驗綠框 → 2.正式生 → 3.體驗欠堂紅框 → 4.體驗已滿深色框
+    const sortedStudents = [...combined].sort((a, b) => {
+      const ga = getAttSortGroup(a), gb = getAttSortGroup(b);
+      if (ga !== gb) return ga - gb;
+      return String(a['姓名'] || '').localeCompare(String(b['姓名'] || ''), 'zh-Hant');
+    });
 
     function buildAttRowHtml(s) {
       const sid = s['學生編號'], already = doneIds.has(sid), todayCnt = todayCntMap[sid] || 0, stBadge = getStudentStatusBadge(s);
-      const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !s.trialExhausted ? 0 : 1), isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
+      const trialExhaustedFlag = isTrialMarkedExhausted(s);
+      const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !trialExhaustedFlag ? 0 : 1);
+      const isTrialOver = s['身分'] === '體驗' && trialExhaustedFlag;
       const defaultChecked = (s._makeup || prevCheckedIds.has(sid)) && !already;
       const selectedPraises = attPraiseDraft[sid] || new Set();
+      const grp = getAttSortGroup(s);
+
+      let cardBorderCls = 'ios-card';
+      if (grp === 1) cardBorderCls = 'ios-card att-border-green';
+      else if (grp === 3) cardBorderCls = 'ios-card att-border-red';
+      else if (grp === 4) cardBorderCls = 'ios-card att-border-dark';
+
+      const fadeCls = already ? 'opacity-60' : (grp === 4 ? 'opacity-80' : '');
+
       return `
-        <div class="${already ? 'opacity-60' : ''}">
-          <label class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer">
+        <div class="${cardBorderCls} rounded-xl overflow-hidden transition ${fadeCls}">
+          <label class="flex items-center justify-between gap-3 px-3.5 py-3 cursor-pointer">
             <div class="flex items-center gap-3 min-w-0">
               ${avatarHtml(s['頭像連結'], 'w-10 h-10')}
               <div class="min-w-0">
@@ -2525,7 +2554,7 @@
             </div>
           </label>
           ${!already ? `
-            <div id="praise-bar-${sid}" class="${defaultChecked ? '' : 'hidden'} px-4 pb-3 pt-0.5 flex flex-wrap gap-1.5" style="background:var(--bg-subtle)">
+            <div id="praise-bar-${sid}" class="${defaultChecked ? '' : 'hidden'} px-3.5 pb-3 pt-1.5 flex flex-wrap gap-1.5 border-t ios-border" style="background:var(--bg-subtle)">
               ${PRESET_PRAISES.map(p => `<button type="button" onclick="toggleAttPraise('${sid}','${p.key}',this)" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${selectedPraises.has(p.key) ? 'btn-primary' : 'ios-card ios-text-sub'}">${p.key}</button>`).join('')}
             </div>
           ` : ''}
@@ -2533,31 +2562,11 @@
       `;
     }
 
-    const trialWindowHtml = trialStudents.length ? `
-      <div class="p-3.5 border-b-2 ios-border space-y-2" style="background:var(--bg-subtle)">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-sport text-xs uppercase tracking-wider font-extrabold">TRIAL ROSTER 體驗名單</span>
-          <span class="text-[11px] font-bold ios-text-muted tabular-nums">${trialStudents.length} 位體驗生</span>
-        </div>
-        <div class="ios-card rounded-xl divide-y ios-border overflow-hidden">
-          ${trialStudents.map(buildAttRowHtml).join('')}
-        </div>
-      </div>
-    ` : '';
-
-    const regularSectionHtml = regularStudents.length
-      ? `<div class="p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-sport text-xs uppercase tracking-wider font-extrabold">REGULAR ROSTER 常駐／跑班名單</span>
-            <span class="text-[11px] font-bold ios-text-muted tabular-nums">${regularStudents.length} 位學員</span>
-          </div>
-          <div class="ios-card rounded-xl divide-y ios-border overflow-hidden">
-            ${regularStudents.map(buildAttRowHtml).join('')}
-          </div>
-        </div>`
-      : (!trialStudents.length ? '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>' : '');
-
-    document.getElementById('att-student-list').innerHTML = trialWindowHtml + regularSectionHtml;
+    const attContainer = document.getElementById('att-student-list');
+    attContainer.className = 'p-3.5 space-y-2';
+    attContainer.innerHTML = sortedStudents.length
+      ? sortedStudents.map(buildAttRowHtml).join('')
+      : '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>';
 
     document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => {
       const pr = Array.isArray(a.praises) ? a.praises : parseClassList(a['課堂評價']);
