@@ -218,6 +218,47 @@
           <button onclick="searchParent(true)" class="btn-primary px-4 py-2 rounded-xl font-bold">驗證登入</button>
         </div>
       </div>
+
+      <!-- 家長常見問題 FAQ（折疊式，不佔版面） -->
+      <details class="pt-3 border-t ios-border group">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold ios-text-sub select-none">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>常見問題 FAQ（首次綁定・忘記密碼・對帳說明）</span>
+          </span>
+          <span class="text-[11px] ios-link font-bold">展開 ▾</span>
+        </summary>
+        <div class="mt-3 space-y-2 text-xs">
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q1. 第一次登入怎麼操作？為什麼要設生日 4 碼？</div>
+            <p class="ios-text-sub leading-relaxed">輸入您留給俱樂部的家長手機（09 開頭 10 碼），系統會引導設定小孩「生日 4 碼」（如 5 月 18 日填 <b>0518</b>，手足填任一位即可）。日後登入以此 4 碼驗證，保護孩子資料安全。</p>
+          </div>
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q2. 顯示「查無此手機號碼」怎麼辦？</div>
+            <p class="ios-text-sub leading-relaxed">請確認是否為 10 碼純數字（不加橫線或空格）。若為舊生尚未登記手機，或有更換號碼，請私訊官方 LINE（<b>@358vefrq</b>）告知小孩姓名與手機，由教練協助建檔。</p>
+          </div>
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q3. 忘記設定的生日 4 碼怎麼辦？</div>
+            <p class="ios-text-sub leading-relaxed">請私訊官方 LINE（<b>@358vefrq</b>）告知學員姓名與手機，教練協助重設後即可重新綁定。</p>
+          </div>
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q4. 堂數怎麼計算？請假會扣堂嗎？</div>
+            <p class="ios-text-sub leading-relaxed">堂數制皆以「實際出席點名」才扣堂，請假缺席不扣堂並自動順延（請留意方案有效期限）。登入後在「課程對帳」可逐筆核對每次上課日期與剩餘堂數。</p>
+          </div>
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q5. 轉帳後如何回報？多久會更新堂數？</div>
+            <p class="ios-text-sub leading-relaxed">登入後切換至「續費回報」，複製帳號匯款並填寫方案、實轉金額與帳號後五碼送出。總教練對帳確認後堂數會立即更新（確認前會顯示「核對中」）。</p>
+          </div>
+          <div class="p-3 rounded-xl ios-subtle space-y-1">
+            <div class="font-bold">Q6. 兩位以上手足怎麼切換？分享卡會露隱私嗎？</div>
+            <p class="ios-text-sub leading-relaxed">手足綁定同一支手機後，球員卡上方會出現姓名標籤一鍵切換。大頭照與給教練的備註僅限您與教練可見；下載「IG 分享卡」也會自動隱藏剩餘堂數與到期日。</p>
+          </div>
+          <div class="pt-1 flex items-center justify-between gap-2 text-[11px] ios-text-muted">
+            <span>仍有疑問？歡迎直接聯繫我們</span>
+            <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="px-3 py-1 rounded-full btn-primary font-bold shrink-0">官方 LINE ↗</a>
+          </div>
+        </div>
+      </details>
     </div>
 
     <div id="parent-result" class="hidden space-y-4">
@@ -387,7 +428,11 @@
           <div><div class="text-xs font-bold leading-tight">總教練核帳</div><div class="font-sport text-[10px] uppercase tracking-wider opacity-60">RECONCILE</div></div>
         </button>
 
-        <div class="pt-2 mt-2 border-t ios-border">
+        <div class="pt-2 mt-2 border-t ios-border space-y-1">
+          <button onclick="openCoachGuideModal()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold ios-text-sub hover:opacity-80 text-left flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>教練使用說明</span>
+          </button>
           <button onclick="logoutCoach()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold ios-text-muted hover:opacity-80 text-left flex items-center gap-3">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span>登出教練帳號</span>
@@ -402,7 +447,8 @@
             <span id="coach-role-badge" class="font-sport text-[11px] uppercase tracking-wider px-2 py-0.5 rounded btn-primary font-bold shrink-0"></span>
             <span id="active-coach-name" class="text-sm font-bold truncate"></span>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openCoachGuideModal()" class="text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">說明</button>
             <button onclick="forceFullSync()" class="text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">同步</button>
             <button onclick="logoutCoach()" class="text-xs ios-text-muted font-semibold px-1">登出</button>
           </div>
@@ -458,7 +504,7 @@
                     <h3 class="font-bold text-sm">即將到來的新體驗預約</h3>
                     <span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">UPCOMING TRIALS</span>
                   </div>
-                  <p class="text-[11px] ios-text-muted mt-0.5">顯示所有尚未體驗的線上／現場預約名單，方便教練提前確認年齡與肖像權</p>
+                  <p class="text-[11px] ios-text-muted mt-0.5">顯示今日及未來尚未體驗的新預約名單，方便教練提前確認年齡與肖像權</p>
                 </div>
                 <span id="dash-trials-count" class="px-2.5 py-1 rounded-full tag-ok font-bold text-xs tabular-nums shrink-0">0 位待體驗</span>
               </div>
@@ -1075,7 +1121,6 @@
         <div class="min-w-0">
           <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">FREE TRIAL BOOKING</div>
           <h3 class="font-bold text-base">預約免費體驗課程</h3>
-          <p class="text-[11px] ios-text-muted mt-0.5">送出後自動加入該場次點名名單，首次體驗免費</p>
         </div>
         <button onclick="closeModal('modal-online-trial')" class="ios-text-muted font-bold text-sm px-1 shrink-0">✕</button>
       </div>
@@ -1102,7 +1147,7 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div class="min-w-0">
           <label class="block font-bold ios-text-sub mb-1">學員姓名 *</label>
-          <input id="ot-name" type="text" placeholder="例：王小明（混血填 中 英）" class="ios-input w-full rounded-xl px-3 py-2 text-xs h-[36px]" />
+          <input id="ot-name" type="text" placeholder="例：王小明" class="ios-input w-full rounded-xl px-3 py-2 text-xs h-[36px]" />
         </div>
         <div class="min-w-0">
           <label class="block font-bold ios-text-sub mb-1">學員生日 *（核對適齡）</label>
@@ -1151,9 +1196,91 @@
     </div>
   </div>
 
+  <!-- 教練端內建使用說明彈窗 -->
+  <div id="modal-coach-guide" onclick="if(event.target===this) closeModal('modal-coach-guide')" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-md max-h-[86vh] flex flex-col space-y-3 text-xs shadow-2xl">
+      <div class="flex items-start justify-between border-b ios-border pb-2.5 gap-2 shrink-0">
+        <div>
+          <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">COACH MANUAL</div>
+          <h3 class="font-bold text-base">PYFC 教練端操作指南</h3>
+        </div>
+        <button onclick="closeModal('modal-coach-guide')" class="ios-text-muted font-bold text-sm px-1">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-2.5 pr-1 flex-1">
+        <details open class="p-3 rounded-xl ios-subtle">
+          <summary class="cursor-pointer font-bold text-sm select-none">1. 登入與手機桌面捷徑</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li><b>加到桌面當 App</b>：iPhone 用 Safari 開啟網站 ➔ 點下方「分享」➔「加入主畫面」。</li>
+            <li><b>個人通行碼</b>：登入後本機會自動記住身分，若與其他教練共用裝置，操作完請按「登出」。</li>
+            <li><b>資料更新</b>：若另一位教練剛建檔或入帳，點右上角「同步」即可抓取最新名單。</li>
+          </ul>
+        </details>
+
+        <details open class="p-3 rounded-xl ios-subtle">
+          <summary class="cursor-pointer font-bold text-sm select-none">2. 課前必看：總覽頁</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li><b>當日課表快切</b>：切換「埤頭館／員林館」直接點場次就能跳進該堂點名。</li>
+            <li><b>即將到來的新體驗預約</b>：主動顯示今日與未來待體驗名單，並自動換算小孩年齡與顯示<b>肖像權同意／不同意</b>標籤（拍照錄影前請留意）。點「前往點名」直接切到該日期場次。</li>
+            <li><b>表現排行榜</b>：依週／月／年累計稱讚自動排行，可直接點「頒發最佳」發放帶期別小字的榮譽徽章。</li>
+          </ul>
+        </details>
+
+        <details open class="p-3 rounded-xl ios-subtle">
+          <summary class="cursor-pointer font-bold text-sm select-none">3. 現場點名核心操作</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li><b>名單排序與邊框色</b>：
+              <span class="block mt-0.5">• <b>綠框（置頂）</b>：新體驗生（首次免費，不扣堂）。</span>
+              <span class="block">• <b>一般框（中間）</b>：正式生（含跑班）。</span>
+              <span class="block">• <b>紅框（偏下）</b>：體驗已滿且有欠堂，需提醒購課。</span>
+              <span class="block">• <b>深色框（最底）</b>：體驗已滿（未欠堂），再點名將先扣 1 堂。</span>
+            </li>
+            <li><b>課堂稱讚</b>：勾選出席後會展開 4 顆表現稱讚（火熱表現／非常專注／態度積極／技術突破），順手點擊會永久累計到球員卡並計入排行榜。</li>
+            <li><b>批次跑班／連上</b>：點「＋ 批次跑班／連上」可選同館其他班學員；可選擇「僅本次跑班」或「加入並設為常駐」。</li>
+            <li><b>現場新增體驗生</b>：臨時來體驗按「＋ 新增體驗生」建檔，記得勾選後按「送出本場點名」。</li>
+            <li><b>單人快捷選單（⋯）</b>：可快速編輯資料、填寫<b>教練內部備註（家長不可見）</b>、看對帳／發徽章、跳轉入帳，或移出本班常駐。</li>
+            <li><b>點錯怎麼辦</b>：下方「該日全館已點名紀錄」找到該筆按「撤銷」即可還原堂數。</li>
+          </ul>
+        </details>
+
+        <details class="p-3 rounded-xl ios-subtle">
+          <summary class="cursor-pointer font-bold text-sm select-none">4. 快速收費與入帳</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li>在「入帳」頁直接輸入姓名、編號或手機搜尋學員（可先篩選球館）。</li>
+            <li><b>現金收費</b>：送出後堂數<b>立即生效</b>，款項會記在該教練名下「代收中」，後續統一繳回給總教練核銷。</li>
+            <li><b>銀行轉帳</b>：須填寫 5 位數後五碼，送出後為「待核帳」，由總教練核對入帳後才會更新堂數。</li>
+            <li><b>優惠規則</b>：勾選「手足優惠」可選第 2 位手足（員林兩人 7 堂 $4,400，其餘第 2 人 85 折）；勾選「LINE $300 券」請務必確認家長已現場核銷。</li>
+            <li><b>特殊／專案方案</b>：選最下方「特殊／專案方案」可自訂方案名稱、堂數制或包月制與實收金額。</li>
+          </ul>
+        </details>
+
+        <details class="p-3 rounded-xl ios-subtle">
+          <summary class="cursor-pointer font-bold text-sm select-none">5. 學員瀏覽、待續費與梯隊</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li><b>待續費提醒</b>：在「學員」頁點「篩選待續費／待購課」，按下「複製提醒」即可直接貼給家長（內含匯款帳號與球員卡網址）。</li>
+            <li><b>發放／移除徽章</b>：點學員的「詳情/徽章」，可一鍵頒發當期最佳或自訂稱號，點 × 可移除，完成後按「儲存徽章」。</li>
+            <li><b>兩館共通梯隊</b>：在「梯隊」頁可跨館將學員加入 U6～U15 梯隊並設定背號，正式生會同步顯示於對外公開的梯隊頁面。</li>
+          </ul>
+        </details>
+
+        <details id="coach-guide-head-section" class="hidden p-3 rounded-xl ios-subtle border border-amber-500/30">
+          <summary class="cursor-pointer font-bold text-sm select-none">6. 總教練專屬：核帳與月度營業額</summary>
+          <ul class="mt-2 space-y-1.5 ios-text-sub list-disc pl-4 leading-relaxed">
+            <li><b>月度營業額總覽</b>：可用 ◀ ▶ 切換月份。左側「當月實際收入」＝ <b>堂數課消（× $315 均價）＋ 當月包月實收</b>；右側為「當月實收現金流」。下方四格可掌握堂數、包月、免費體驗與欠堂人流。</li>
+            <li><b>待核對轉帳</b>：核對網銀後五碼，確認前若有專案堂數需求可直接微調「核定堂數」再按確認。</li>
+            <li><b>教練代收現金</b>：支援「單筆」或「全部收回」標記已繳回。</li>
+            <li><b>誤登作廢</b>：展開「近期已入帳紀錄」可將誤登帳單標記異常作廢，堂數會自動扣回。</li>
+          </ul>
+        </details>
+      </div>
+
+      <button onclick="closeModal('modal-coach-guide')" class="w-full py-2.5 rounded-full btn-primary font-bold shrink-0">我知道了</button>
+    </div>
+  </div>
+
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwoFYYy1kHE4HAUXV5Ys7x-pe6aZGzPMn5s7QrM2Cli8LVmxJ9JwEcQxaLuBPvj16o-/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxQGUHKpoZk3rIF1Q6D13rwjf6MxkdU_YX5lvbJCptM3i6wOJA-_hLpWtgx7anaXtFi/exec';
   const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v49';
   const THEME_KEY = 'pyfc_theme_v49';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
@@ -2039,6 +2166,11 @@
     if (!code) return showToast('請輸入個人通行碼');
     if (await autoLoginCoach(code, false)) showToast(`歡迎回來，${activeCoachName}`);
   }
+  function openCoachGuideModal() {
+    const headSec = document.getElementById('coach-guide-head-section');
+    if (headSec) headSec.classList.toggle('hidden', adminData?.role !== 'head');
+    document.getElementById('modal-coach-guide').classList.remove('hidden');
+  }
   async function forceFullSync() {
     const res = await apiPost({ action: 'getAdminData', passcode: coachPasscode, includeAvatars: true });
     if (res.ok) { applyAdminData(res.data, false); showToast('已同步最新資料與頭像'); }
@@ -2150,8 +2282,14 @@
   }
   function renderUpcomingTrials() {
     if (!adminData) return;
+    const today = todayStr();
     const pendingTrials = adminData.students
-      .filter(s => s['身分'] === '體驗' && !isTrialMarkedExhausted(s))
+      .filter(s => {
+        if (s['身分'] !== '體驗' || isTrialMarkedExhausted(s)) return false;
+        const tDate = String(s['首次體驗日'] || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(tDate)) return false;
+        return tDate >= today;
+      })
       .sort((a, b) => String(a['首次體驗日'] || '9999-99-99').localeCompare(String(b['首次體驗日'] || '9999-99-99')));
 
     const cntEl = document.getElementById('dash-trials-count');
@@ -2167,7 +2305,6 @@
       return;
     }
 
-    const today = todayStr();
     box.innerHTML = pendingTrials.map(s => {
       const tDate = String(s['首次體驗日'] || '').trim();
       const isToday = tDate === today;
@@ -2196,7 +2333,7 @@
               </div>
             </div>
             <div class="flex flex-col gap-1 shrink-0">
-              ${slot ? `<button onclick="jumpToTrialAtt('${escapeHtml(s['常駐球館'])}','${escapeHtml(slot).replace(/'/g,"\'")}','${escapeHtml(tDate)}')" class="px-2.5 py-1 rounded-full btn-primary font-bold text-[11px]">前往點名</button>` : ''}
+              ${slot ? `<button onclick="jumpToTrialAtt('${escapeHtml(s['常駐球館'])}','${escapeHtml(slot).replace(/'/g,"\\'")}','${escapeHtml(tDate)}')" class="px-2.5 py-1 rounded-full btn-primary font-bold text-[11px]">前往點名</button>` : ''}
               <a href="tel:${escapeHtml(s['家長手機'])}" class="px-2.5 py-1 rounded-full ios-card ios-link font-bold text-[11px] text-center">聯絡家長</a>
             </div>
           </div>
