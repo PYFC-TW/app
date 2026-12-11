@@ -107,6 +107,7 @@
           <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">彰化青訓足球俱樂部｜線上點名、專屬球員卡與購課對帳平台。</p>
           <div class="flex flex-wrap gap-3 pt-1">
             <button onclick="switchView('parent')" class="bg-white text-black font-bold px-6 py-3 rounded-full text-xs sm:text-sm hover:bg-neutral-200 transition">查詢我的球員卡</button>
+            <button onclick="openOnlineTrialModal()" class="bg-amber-400 text-black font-extrabold px-6 py-3 rounded-full text-xs sm:text-sm hover:bg-amber-300 transition">預約免費體驗</button>
             <button onclick="switchView('squads')" class="border border-white/30 text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm hover:bg-white/10 transition">瀏覽代表梯隊</button>
           </div>
         </div>
@@ -134,8 +135,8 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 ios-card rounded-2xl p-5 space-y-3 lg:sticky lg:top-20 min-w-0">
-          <div class="flex items-center justify-between gap-2 border-b ios-border pb-2.5">
+        <div class="lg:col-span-5 ios-card rounded-2xl p-5 space-y-3.5 lg:sticky lg:top-20 min-w-0">
+          <div class="flex items-center justify-between gap-2 border-b ios-border pb-3">
             <div>
               <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">WEEKLY SCHEDULE</div>
               <h2 class="font-bold text-base">兩館課表一覽</h2>
@@ -145,7 +146,7 @@
               <button onclick="switchHomeSchedule('員林館')" class="home-sch-btn px-3 py-1 rounded-full transition" data-v="員林館">員林館</button>
             </div>
           </div>
-          <div id="home-schedule-list" class="divide-y ios-border text-xs"></div>
+          <div id="home-schedule-list" class="space-y-2.5 text-xs"></div>
         </div>
       </div>
 
@@ -720,6 +721,39 @@
 
         <!-- 4-5 總教練核帳 -->
         <div id="coach-tab-reconcile" class="hidden px-4 sm:px-0 space-y-4">
+          <div id="revenue-dashboard-card" class="ios-card rounded-2xl p-4 sm:p-5 space-y-3.5 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5">
+              <div>
+                <div class="font-sport text-[11px] uppercase tracking-[0.16em] ios-text-muted font-bold">MONTHLY REVENUE</div>
+                <h3 class="font-bold text-base">月度營業額總覽</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="shiftRevenueMonth(-1)" class="px-2.5 py-1 rounded-full ios-subtle text-xs font-bold hover:opacity-80">◀</button>
+                <span id="rev-month-label" class="font-sport text-base font-extrabold px-2 tabular-nums"></span>
+                <button type="button" onclick="shiftRevenueMonth(1)" class="px-2.5 py-1 rounded-full ios-subtle text-xs font-bold hover:opacity-80">▶</button>
+              </div>
+            </div>
+
+            <div class="bg-black text-white rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-neutral-400 font-bold">當月已入帳總營業額</div>
+                <div id="rev-total-amount" class="font-sport text-4xl sm:text-5xl font-extrabold tracking-tight mt-1 tabular-nums">$0</div>
+              </div>
+              <div class="text-right text-xs">
+                <div id="rev-confirmed-meta" class="font-bold text-neutral-200 tabular-nums">共 0 筆已入帳</div>
+                <div id="rev-pending-meta" class="text-[11px] text-amber-300 font-semibold mt-0.5 tabular-nums"></div>
+              </div>
+            </div>
+
+            <div id="rev-venue-grid" class="grid grid-cols-2 gap-3 text-xs"></div>
+            <div id="rev-method-grid" class="grid grid-cols-3 gap-2 text-xs text-center"></div>
+
+            <details class="pt-1">
+              <summary class="cursor-pointer text-xs font-bold ios-link select-none">展開當月已入帳逐筆明細</summary>
+              <div id="rev-items-list" class="mt-2.5 space-y-1.5 text-xs max-h-64 overflow-y-auto"></div>
+            </details>
+          </div>
+
           <div class="grid md:grid-cols-2 gap-4 items-start">
             <div class="ios-card rounded-2xl p-4 space-y-2.5 min-w-0">
               <div class="border-b ios-border pb-2"><h3 class="font-bold text-sm">待核對轉帳（確認後立即更新堂數）</h3></div>
@@ -1013,9 +1047,63 @@
     </div>
   </div>
 
+  <!-- 家長線上預約免費體驗彈窗 -->
+  <div id="modal-online-trial" onclick="if(event.target===this) closeModal('modal-online-trial')" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 backdrop-blur-xs">
+    <div class="ios-card rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl">
+      <div class="flex items-start justify-between border-b ios-border pb-2.5">
+        <div>
+          <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">FREE TRIAL BOOKING</div>
+          <h3 class="font-bold text-base">預約免費體驗課程</h3>
+          <p class="text-[11px] ios-text-muted mt-0.5">送出後將自動加入該場次點名名單，首次體驗免費</p>
+        </div>
+        <button onclick="closeModal('modal-online-trial')" class="ios-text-muted font-bold text-sm px-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block font-bold ios-text-sub mb-1">選擇球館 *</label>
+          <select id="ot-venue" onchange="onOnlineTrialVenueChange()" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="埤頭館">埤頭館</option>
+            <option value="員林館">員林館</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold ios-text-sub mb-1">預計體驗日期 *</label>
+          <input id="ot-date" type="date" onchange="onOnlineTrialDateOrVenueChange()" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-bold tabular-nums" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-bold ios-text-sub mb-1">選擇開課場次 *</label>
+        <select id="ot-slot" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block font-bold ios-text-sub mb-1">學員姓名 *</label>
+          <input id="ot-name" type="text" placeholder="例：王小明（混血請填 中 英）" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold ios-text-sub mb-1">家長手機 *</label>
+          <input id="ot-phone" type="tel" maxlength="12" placeholder="0912345678" class="ios-input w-full rounded-xl px-3 py-2 text-xs tabular-nums" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-bold ios-text-sub mb-1">補充備註（選填）</label>
+        <input id="ot-note" type="text" placeholder="例：大班／小一、有無踢球經驗" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeModal('modal-online-trial')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
+        <button onclick="submitOnlineTrial()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">確認預約</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwjqXceY4Q2fkTnRsrposZUm_iFkCZ1nEOSx3HaACr-Ep6-pCJTgzuWuF2TyVWiJbIX/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzriHGlsY5vyUg8OjvAugJK6CSb4bfSf3v0ipFz9HoplSBLCUott9YT9UQglFH0uAQe/exec';
   const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v49';
   const THEME_KEY = 'pyfc_theme_v49';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
@@ -1272,6 +1360,11 @@
     const savedCoachCode = localStorage.getItem(COACH_PASS_KEY);
     if (localStorage.getItem(LAST_VIEW_KEY) === 'coach' && savedCoachCode) await autoLoginCoach(savedCoachCode, true);
     else await publicPromise;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('page') === 'trial' || window.location.hash === '#trial') {
+      openOnlineTrialModal();
+    }
   }
 
   /* ==================== 首頁與公開梯隊 ==================== */
@@ -1303,14 +1396,24 @@
     switchHomeSchedule(homeScheduleVenue);
 
     document.getElementById('home-venues').innerHTML = `
-      <div class="space-y-2">
-        <div class="flex items-baseline justify-between"><span class="font-bold text-sm">埤頭館</span><span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">PITOU</span></div>
-        <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.pitou)}</div>
+      <div class="p-3.5 rounded-2xl ios-subtle space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div><span class="font-bold text-sm">埤頭館</span> <span class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold ml-1">PITOU</span></div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(publicData.venues.pitou || '平原足球埤頭館')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-full btn-primary text-[11px] font-bold shrink-0">開啟導航 ↗</a>
+          </div>
+          <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.pitou)}</div>
+        </div>
         <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy" src="https://maps.google.com/maps?q=平原足球埤頭館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
-      <div class="space-y-2">
-        <div class="flex items-baseline justify-between"><span class="font-bold text-sm">員林館</span><span class="font-sport text-[11px] uppercase tracking-wider ios-text-muted font-bold">YUANLIN</span></div>
-        <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.yuanlin)}</div>
+      <div class="p-3.5 rounded-2xl ios-subtle space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div><span class="font-bold text-sm">員林館</span> <span class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold ml-1">YUANLIN</span></div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(publicData.venues.yuanlin || '平原足球員林館')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-full btn-primary text-[11px] font-bold shrink-0">開啟導航 ↗</a>
+          </div>
+          <div class="text-xs ios-text-sub leading-relaxed">${escapeHtml(publicData.venues.yuanlin)}</div>
+        </div>
         <iframe class="w-full h-36 rounded-xl border ios-border" loading="lazy" src="https://maps.google.com/maps?q=平原足球員林館&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
       </div>
     `;
@@ -1328,12 +1431,36 @@
       b.className = `home-sch-btn px-3 py-1 rounded-full transition ${b.dataset.v === venue ? 'btn-primary' : 'ios-text-sub'}`;
     });
     const list = (publicData?.classes || []).filter(c => c['球館'] === venue);
-    document.getElementById('home-schedule-list').innerHTML = list.map(c => `
-      <div class="py-2.5 flex items-center justify-between gap-2">
-        <div class="min-w-0"><span class="inline-block w-9 font-bold">${c['星期']}</span><span class="font-semibold ios-text-sub">${c['班別名稱']}</span></div>
-        <span class="font-sport text-sm font-bold shrink-0 tabular-nums">${c['時段']}</span>
-      </div>
-    `).join('') || '<p class="ios-text-muted py-3">尚無排課資料</p>';
+    if (!list.length) {
+      document.getElementById('home-schedule-list').innerHTML = '<p class="ios-text-muted py-3 text-center">尚無排課資料</p>';
+      return;
+    }
+    const dayOrder = ['週一','週二','週三','週四','週五','週六','週日'];
+    const grouped = {};
+    list.forEach(c => {
+      const d = String(c['星期'] || '').trim() || '其他';
+      (grouped[d] ||= []).push(c);
+    });
+    const sortedDays = Object.keys(grouped).sort((a, b) => {
+      const ia = dayOrder.indexOf(a), ib = dayOrder.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    document.getElementById('home-schedule-list').innerHTML = sortedDays.map(d => {
+      const slots = grouped[d].sort((a, b) => (parseTimeRangeMins(a['時段'])?.start ?? 9999) - (parseTimeRangeMins(b['時段'])?.start ?? 9999));
+      return `
+        <div class="p-3 rounded-xl ios-subtle flex items-start gap-3">
+          <span class="font-sport text-sm font-extrabold px-2 py-0.5 rounded-lg btn-primary shrink-0 mt-0.5">${escapeHtml(d)}</span>
+          <div class="flex-1 divide-y ios-border min-w-0">
+            ${slots.map(s => `
+              <div class="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
+                <span class="font-sport text-sm font-bold tabular-nums shrink-0">${escapeHtml(s['時段'])}</span>
+                <span class="font-bold text-xs truncate">${escapeHtml(s['班別名稱'])}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderSquads() {
@@ -1825,7 +1952,7 @@
     adminData = data;
     syncPublicSquadsFromAdmin();
     renderDashboard(); renderClassOptions(autoPickSlot, prevClass); renderStudentsTab(); renderCoachSquadsTab(); renderPayStudents(prevPay1, prevPay2);
-    if (adminData.role === 'head') renderReconcile();
+    if (adminData.role === 'head') { renderReconcile(); loadRevenueSummary(); }
   }
   async function autoLoginCoach(code, silentFail = false) {
     const res = await apiPost({ action: 'coachLogin', passcode: code });
@@ -2000,9 +2127,17 @@
   }
 
   /* ==================== 學員瀏覽 ==================== */
+  function isOnlineBookedTrial(s) {
+    return String(s['備註'] || '').includes('線上預約');
+  }
   function getStudentStatusBadge(s) {
     if (s['身分'] === '暫停') return { cls: 'tag-neutral', txt: '暫停中' };
-    if (s['身分'] === '體驗') return s.trialExhausted ? { cls: 'tag-danger', txt: `體驗已滿${s.remainingSessions < 0 ? '・欠' + Math.abs(s.remainingSessions) + '堂' : ''}` } : { cls: 'tag-ok', txt: '體驗（首次免費）' };
+    if (s['身分'] === '體驗') {
+      if (s.trialExhausted) {
+        return { cls: 'tag-danger', txt: `體驗已滿${s.remainingSessions < 0 ? '・欠' + Math.abs(s.remainingSessions) + '堂' : ''}` };
+      }
+      return { cls: 'tag-ok', txt: isOnlineBookedTrial(s) ? '線上體驗・首次免費' : '現場體驗・首次免費' };
+    }
     if (s.isMonthlyActive) return { cls: 'tag-ok', txt: `月費至 ${s.monthlyExpiry.slice(5)}` };
     return s.remainingSessions <= 1 ? { cls: 'tag-danger', txt: `剩 ${s.remainingSessions} 堂` } : { cls: 'tag-neutral', txt: `剩 ${s.remainingSessions} 堂` };
   }
@@ -2348,7 +2483,11 @@
     const doneIds = new Set(doneTodayVenue.filter(a => a['實際班別'] === cls).map(a => a['學生編號']));
     const todayCntMap = {}; doneTodayVenue.forEach(a => todayCntMap[a['學生編號']] = (todayCntMap[a['學生編號']] || 0) + 1);
     document.getElementById('att-session-done-badge').textContent = `本場已點 ${doneIds.size} 人`;
-    document.getElementById('att-student-list').innerHTML = combined.map(s => {
+
+    const trialStudents = combined.filter(s => s['身分'] === '體驗');
+    const regularStudents = combined.filter(s => s['身分'] !== '體驗');
+
+    function buildAttRowHtml(s) {
       const sid = s['學生編號'], already = doneIds.has(sid), todayCnt = todayCntMap[sid] || 0, stBadge = getStudentStatusBadge(s);
       const deductVal = s.isMonthlyActive ? 0 : (s['身分'] === '體驗' && !s.trialExhausted ? 0 : 1), isTrialOver = s['身分'] === '體驗' && s.trialExhausted;
       const defaultChecked = (s._makeup || prevCheckedIds.has(sid)) && !already;
@@ -2382,7 +2521,25 @@
           ` : ''}
         </div>
       `;
-    }).join('') || '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>';
+    }
+
+    const trialWindowHtml = trialStudents.length ? `
+      <div class="p-3.5 border-b-2 ios-border space-y-2" style="background:var(--bg-subtle)">
+        <div class="flex items-center justify-between">
+          <span class="font-sport text-xs uppercase tracking-wider font-extrabold">TRIAL ROSTER 體驗名單</span>
+          <span class="text-[11px] font-bold ios-text-muted tabular-nums">${trialStudents.length} 位體驗生</span>
+        </div>
+        <div class="ios-card rounded-xl divide-y ios-border overflow-hidden">
+          ${trialStudents.map(buildAttRowHtml).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const regularSectionHtml = regularStudents.length
+      ? `<div class="divide-y ios-border">${regularStudents.map(buildAttRowHtml).join('')}</div>`
+      : (!trialStudents.length ? '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>' : '');
+
+    document.getElementById('att-student-list').innerHTML = trialWindowHtml + regularSectionHtml;
 
     document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => {
       const pr = Array.isArray(a.praises) ? a.praises : parseClassList(a['課堂評價']);
@@ -2738,6 +2895,113 @@
   async function settleCoachCashBatch(enc, coachName, total) { if (!confirm(`確認已收回「${coachName}」全部待繳現金 $${total.toLocaleString()} 嗎？`)) return; const res = await apiPost({ action: 'settleCash', passcode: coachPasscode, targets: JSON.parse(decodeURIComponent(enc)) }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast(`已收回 ${coachName} 全部現金`); } }
   async function voidConfirmedPay(billNo, studentId, name, planName, amt) { if (!confirm(`確定要將「${name}｜${planName} ($${amt})」標記為異常作廢嗎？\n作廢後該筆堂數將立即扣除。`)) return; const res = await apiPost({ action: 'voidPayment', passcode: coachPasscode, billNo, studentId }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast('已作廢該筆入帳紀錄'); } else showToast(res.error, 3500); }
   async function runCleanupTrials() { if (!confirm('確定要清理超過 3 個月未購課的體驗生嗎？')) return; const res = await apiPost({ action: 'cleanupTrials', passcode: coachPasscode }); if (res.ok) { applyAdminData(res.data.adminData, false); showToast(`已清理 ${res.data.removed} 位滿 3 個月未購課的體驗生`); } }
+
+
+  /* ==================== 家長線上預約免費體驗 ==================== */
+  function openOnlineTrialModal() {
+    document.getElementById('ot-date').value = todayStr();
+    document.getElementById('ot-name').value = '';
+    document.getElementById('ot-phone').value = '';
+    document.getElementById('ot-note').value = '';
+    onOnlineTrialDateOrVenueChange();
+    document.getElementById('modal-online-trial').classList.remove('hidden');
+  }
+  function onOnlineTrialVenueChange() { onOnlineTrialDateOrVenueChange(); }
+  function onOnlineTrialDateOrVenueChange() {
+    const venue = document.getElementById('ot-venue').value;
+    const dateVal = document.getElementById('ot-date').value || todayStr();
+    const dayZh = getWeekdayZh(dateVal);
+    const allClasses = (publicData?.classes || []).filter(c => c['球館'] === venue);
+    const sameDay = allClasses.filter(c => String(c['星期'] || '').trim() === dayZh);
+    const pool = sameDay.length ? sameDay : allClasses;
+    const sel = document.getElementById('ot-slot');
+    sel.innerHTML = pool.map(c => {
+      const slot = formatClassSlot(c);
+      return `<option value="${escapeHtml(slot)}">${escapeHtml(slot)}</option>`;
+    }).join('') || '<option value="">目前無可選場次</option>';
+  }
+  async function submitOnlineTrial() {
+    const name = document.getElementById('ot-name').value.trim();
+    const rawPhone = document.getElementById('ot-phone').value;
+    const venue = document.getElementById('ot-venue').value;
+    const classSlot = document.getElementById('ot-slot').value;
+    const trialDate = document.getElementById('ot-date').value;
+    const note = document.getElementById('ot-note').value.trim();
+
+    if (!name) return showToast('請填寫學員姓名');
+    if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
+    if (!classSlot) return showToast('請選擇開課場次');
+    if (!trialDate) return showToast('請選擇預計體驗日期');
+
+    const res = await apiPost({
+      action: 'bookOnlineTrial',
+      name,
+      phone: normalizePhone(rawPhone),
+      venue,
+      classSlot,
+      trialDate,
+      note
+    });
+    if (!res.ok) return showToast(res.error || '預約失敗，請稍後再試', 3500);
+    closeModal('modal-online-trial');
+    showToast(`預約成功！${res.data.name} 已加入 ${res.data.venue}（${res.data.trialDate}）點名名單`, 4000);
+  }
+
+  /* ==================== 月度總營業額儀表板（僅總教練） ==================== */
+  let revenueMonth = '';
+  function currentYM() { return todayStr().slice(0, 7); }
+  function shiftRevenueMonth(delta) {
+    const base = revenueMonth || currentYM();
+    const [y, m] = base.split('-').map(Number);
+    const dt = new Date(y, m - 1 + delta, 1);
+    revenueMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    loadRevenueSummary();
+  }
+  async function loadRevenueSummary() {
+    if (!adminData || adminData.role !== 'head') return;
+    if (!revenueMonth) revenueMonth = currentYM();
+    document.getElementById('rev-month-label').textContent = revenueMonth;
+    const res = await apiPost({ action: 'getRevenueSummary', passcode: coachPasscode, month: revenueMonth });
+    if (!res.ok || !res.data) return;
+    const d = res.data;
+    document.getElementById('rev-total-amount').textContent = `$${Number(d.confirmedTotal || 0).toLocaleString()}`;
+    document.getElementById('rev-confirmed-meta').textContent = `共 ${d.confirmedCount || 0} 筆已入帳`;
+    document.getElementById('rev-pending-meta').textContent = d.pendingCount > 0 ? `另有 ${d.pendingCount} 筆 ($${Number(d.pendingTotal || 0).toLocaleString()}) 待核帳` : '';
+
+    const total = Math.max(1, Number(d.confirmedTotal || 0));
+    const pAmt = Number(d.byVenue?.['埤頭館']?.amount || 0), pCnt = Number(d.byVenue?.['埤頭館']?.count || 0);
+    const yAmt = Number(d.byVenue?.['員林館']?.amount || 0), yCnt = Number(d.byVenue?.['員林館']?.count || 0);
+    const pPct = Math.round((pAmt / total) * 100), yPct = Math.round((yAmt / total) * 100);
+
+    document.getElementById('rev-venue-grid').innerHTML = `
+      <div class="p-3 rounded-xl ios-subtle space-y-1.5">
+        <div class="flex items-center justify-between"><span class="font-bold">埤頭館</span><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${pCnt} 筆 (${pPct}%)</span></div>
+        <div class="font-sport text-2xl font-extrabold tabular-nums">$${pAmt.toLocaleString()}</div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border-line)"><div class="h-full rounded-full" style="width:${pPct}%;background:var(--accent)"></div></div>
+      </div>
+      <div class="p-3 rounded-xl ios-subtle space-y-1.5">
+        <div class="flex items-center justify-between"><span class="font-bold">員林館</span><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${yCnt} 筆 (${yPct}%)</span></div>
+        <div class="font-sport text-2xl font-extrabold tabular-nums">$${yAmt.toLocaleString()}</div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border-line)"><div class="h-full rounded-full" style="width:${yPct}%;background:var(--accent)"></div></div>
+      </div>
+    `;
+
+    document.getElementById('rev-method-grid').innerHTML = `
+      <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] ios-text-muted">轉帳已入帳</div><div class="font-sport text-lg font-extrabold mt-0.5 tabular-nums">$${Number(d.byMethod?.transferConfirmed || 0).toLocaleString()}</div></div>
+      <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] ios-text-muted">現金已繳回</div><div class="font-sport text-lg font-extrabold mt-0.5 tabular-nums">$${Number(d.byMethod?.cashSettled || 0).toLocaleString()}</div></div>
+      <div class="p-2.5 rounded-xl ios-subtle"><div class="text-[11px] text-amber-500 font-bold">教練代收中</div><div class="font-sport text-lg font-extrabold mt-0.5 text-amber-500 tabular-nums">$${Number(d.byMethod?.cashHolding || 0).toLocaleString()}</div></div>
+    `;
+
+    document.getElementById('rev-items-list').innerHTML = (d.items || []).map(it => `
+      <div class="p-2.5 rounded-xl ios-subtle flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-bold truncate">${escapeHtml(it.name)} <span class="text-[10px] ios-text-muted font-normal">(${escapeHtml(it.venue)})</span></div>
+          <div class="text-[11px] ios-text-muted truncate">${escapeHtml(it.date)}｜${escapeHtml(it.plan)}・${escapeHtml(it.method)}</div>
+        </div>
+        <span class="font-sport text-base font-extrabold shrink-0 tabular-nums">$${Number(it.amount || 0).toLocaleString()}</span>
+      </div>
+    `).join('') || '<p class="ios-text-muted py-3 text-center">此月份尚無已入帳紀錄</p>';
+  }
 
   init();
 </script>
