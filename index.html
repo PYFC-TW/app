@@ -1076,6 +1076,20 @@
         <select id="cstu-plan" class="ios-input rounded-xl px-2 py-2"><option value="堂數制">堂數制</option><option value="月費吃到飽">月費吃到飽</option><option value="體驗">體驗</option></select>
         <input id="cstu-bday" type="tel" maxlength="4" placeholder="生日4碼" class="ios-input rounded-xl px-2 py-2 tabular-nums" />
       </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="min-w-0">
+          <label class="block text-[10px] font-bold ios-text-muted mb-0.5">出生年月日（選填）</label>
+          <input id="cstu-full-bday" type="date" onchange="syncCoachFullBdayTo4()" class="ios-input rounded-xl px-2 py-1.5 text-xs tabular-nums" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-[10px] font-bold ios-text-muted mb-0.5">肖像權同意</label>
+          <select id="cstu-photo-consent" class="ios-input rounded-xl px-2 py-2 text-xs h-[36px]">
+            <option value="">未填寫</option>
+            <option value="同意">同意</option>
+            <option value="不同意">不同意</option>
+          </select>
+        </div>
+      </div>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between"><span class="font-bold ios-text-sub">常駐球館與班別（可複選）</span><select id="cstu-venue" onchange="renderCoachStuClasses()" class="ios-input rounded-lg px-2 py-1 font-bold"><option value="埤頭館">埤頭館</option><option value="員林館">員林館</option></select></div>
         <div id="cstu-class-list" class="max-h-36 overflow-y-auto ios-subtle rounded-xl p-2 space-y-1"></div>
@@ -1142,6 +1156,7 @@
       <div>
         <label class="block font-bold ios-text-sub mb-1">選擇開課場次 *</label>
         <select id="ot-slot" class="ios-input w-full rounded-xl px-3 py-2 text-xs font-semibold h-[36px]"></select>
+        <div id="ot-no-class-hint" class="hidden mt-2 p-2.5 rounded-xl tag-warn space-y-1.5 text-[11px] font-semibold leading-relaxed"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
@@ -1191,7 +1206,7 @@
 
       <div class="flex gap-2 pt-1">
         <button onclick="closeModal('modal-online-trial')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
-        <button onclick="submitOnlineTrial()" class="flex-1 py-2.5 rounded-full btn-primary font-bold">確認預約</button>
+        <button id="btn-submit-online-trial" onclick="submitOnlineTrial()" class="flex-1 py-2.5 rounded-full btn-primary font-bold transition">確認預約</button>
       </div>
     </div>
   </div>
@@ -1280,7 +1295,7 @@
 
 <script>
   // ⚠️ 請換回你部署 Apps Script 得到的 /exec 網址
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwoFYYy1kHE4HAUXV5Ys7x-pe6aZGzPMn5s7QrM2Cli8LVmxJ9JwEcQxaLuBPvj16o-/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxQGUHKpoZk3rIF1Q6D13rwjf6MxkdU_YX5lvbJCptM3i6wOJA-_hLpWtgx7anaXtFi/exec';
   const PUBLIC_CACHE_KEY = 'pyfc_public_cache_v49';
   const THEME_KEY = 'pyfc_theme_v49';
   const COACH_PASS_KEY = 'pyfc_coach_passcode';
@@ -2265,19 +2280,33 @@
     }
   }
 
-  function parseTrialAgeText(noteStr) {
-    const m = String(noteStr || '').match(/生日:(\d{4}-\d{2}-\d{2})/);
-    if (!m) return '';
-    const [y, mo, d] = m[1].split('-').map(Number);
+  function getStudentFullBirthday(stu) {
+    const colVal = String(stu?.['出生年月日'] || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(colVal)) return colVal;
+    const m = String(stu?.['備註'] || '').match(/生日:(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : '';
+  }
+  function getStudentPhotoConsent(stu) {
+    const colVal = String(stu?.['肖像權同意'] || '').trim();
+    if (colVal === '同意' || colVal === '不同意') return colVal;
+    const note = String(stu?.['備註'] || '');
+    if (note.includes('肖像權:同意')) return '同意';
+    if (note.includes('肖像權:不同意')) return '不同意';
+    return '';
+  }
+  function parseTrialAgeText(stu) {
+    const bday = getStudentFullBirthday(stu);
+    if (!bday) return '';
+    const [y, mo, d] = bday.split('-').map(Number);
     const now = new Date();
     let age = now.getFullYear() - y;
     if (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age--;
-    return `${m[1]} (${age}歲)`;
+    return `${bday} (${age}歲)`;
   }
-  function parseTrialConsentBadge(noteStr) {
-    const s = String(noteStr || '');
-    if (s.includes('肖像權:同意')) return '<span class="px-2 py-0.5 rounded-full tag-ok text-[10px] font-bold">肖像權同意</span>';
-    if (s.includes('肖像權:不同意')) return '<span class="px-2 py-0.5 rounded-full tag-danger text-[10px] font-bold">肖像權不同意</span>';
+  function parseTrialConsentBadge(stu) {
+    const c = getStudentPhotoConsent(stu);
+    if (c === '同意') return '<span class="px-2 py-0.5 rounded-full tag-ok text-[10px] font-bold">肖像權同意</span>';
+    if (c === '不同意') return '<span class="px-2 py-0.5 rounded-full tag-danger text-[10px] font-bold">肖像權不同意</span>';
     return '';
   }
   function renderUpcomingTrials() {
@@ -2309,8 +2338,9 @@
       const tDate = String(s['首次體驗日'] || '').trim();
       const isToday = tDate === today;
       const isOnline = isOnlineBookedTrial(s);
-      const ageTxt = parseTrialAgeText(s['備註']);
-      const consentHtml = parseTrialConsentBadge(s['備註']);
+      const ageTxt = parseTrialAgeText(s);
+      const consentHtml = parseTrialConsentBadge(s);
+      const pNoteTxt = String(s['家長備註'] || '').trim();
       const slot = parseClassList(s['常駐班別'])[0] || '';
       const dateTag = tDate
         ? `<span class="font-sport text-xs font-extrabold px-2 py-0.5 rounded-lg ${isToday ? 'bg-emerald-500 text-white' : 'btn-primary'} tabular-nums">${isToday ? '今日 ' : ''}${tDate}</span>`
@@ -2331,6 +2361,7 @@
                 ${ageTxt ? `<span class="px-2 py-0.5 rounded-full ios-card text-[10px] font-bold tabular-nums">🎂 ${escapeHtml(ageTxt)}</span>` : ''}
                 ${consentHtml}
               </div>
+              ${pNoteTxt ? `<div class="text-[11px] ios-text-muted truncate">家長備註：${escapeHtml(pNoteTxt)}</div>` : ''}
             </div>
             <div class="flex flex-col gap-1 shrink-0">
               ${slot ? `<button onclick="jumpToTrialAtt('${escapeHtml(s['常駐球館'])}','${escapeHtml(slot).replace(/'/g,"\\'")}','${escapeHtml(tDate)}')" class="px-2.5 py-1 rounded-full btn-primary font-bold text-[11px]">前往點名</button>` : ''}
@@ -2400,7 +2431,12 @@
     return String(s['備註'] || '').includes('線上預約');
   }
   function isTrialMarkedExhausted(s) {
-    return !!(s.trialExhausted || String(s['備註'] || '').includes('體驗已滿'));
+    if (s['身分'] !== '體驗') return false;
+    const note = String(s['備註'] || '');
+    if (s.trialExhausted || note.includes('體驗已滿') || note.includes('舊表最後上課')) return true;
+    const tDate = String(s['首次體驗日'] || '').trim();
+    if (!isOnlineBookedTrial(s) && (!tDate || tDate < todayStr())) return true;
+    return false;
   }
   function getStudentStatusBadge(s) {
     if (s['身分'] === '暫停') return { cls: 'tag-neutral', txt: '暫停中' };
@@ -2501,7 +2537,20 @@
     else if (stuSelectedClass === '__OTHER__') { targetList = otherStudents; headingTitle = `${stuSelectedVenue}｜未分班／暫停學員`; }
     else if (stuSelectedClass) { targetList = venueStudents.filter(s => s['身分'] !== '暫停' && matchesClassSlot(s['常駐班別'], stuSelectedClass)); headingTitle = `${stuSelectedVenue}｜${stuSelectedClass}`; }
 
-    rightPane.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5"><div class="flex items-center gap-2"><button onclick="openStuClass('')" class="lg:hidden text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">← 返回班別</button><h3 class="font-bold text-sm">${headingTitle || '請選擇左側班別'}</h3></div><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${targetList.length} STUDENTS</span></div><div class="space-y-2 text-xs">${targetList.map(renderStudentCardHtml).join('') || '<p class="text-center ios-text-muted py-6">此班別目前尚無常駐學員</p>'}</div>`;
+    const sortedTargetList = [...targetList].sort((a, b) => {
+      const rank = (s) => {
+        if (s['身分'] === '暫停') return 5;
+        if (s['身分'] === '體驗') {
+          if (!isTrialMarkedExhausted(s)) return 1;
+          return Number(s.remainingSessions || 0) < 0 ? 3 : 4;
+        }
+        return 2;
+      };
+      const ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return String(a['姓名'] || '').localeCompare(String(b['姓名'] || ''), 'zh-Hant');
+    });
+    rightPane.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 border-b ios-border pb-2.5"><div class="flex items-center gap-2"><button onclick="openStuClass('')" class="lg:hidden text-xs ios-subtle px-2.5 py-1 rounded-full font-bold">← 返回班別</button><h3 class="font-bold text-sm">${headingTitle || '請選擇左側班別'}</h3></div><span class="font-sport text-xs ios-text-muted font-bold tabular-nums">${sortedTargetList.length} STUDENTS</span></div><div class="space-y-2 text-xs">${sortedTargetList.map(renderStudentCardHtml).join('') || '<p class="text-center ios-text-muted py-6">此班別目前尚無常駐學員</p>'}</div>`;
   }
 
   /* ==================== 兩館共通梯隊清單 ==================== */
@@ -2604,7 +2653,7 @@
     detailStudentId = s['學生編號']; detailBadgesDraft = [...(s.badges || [])];
     const allCls = parseClassList(s['常駐班別']), stBadge = getStudentStatusBadge(s);
     document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
-    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div>${s['備註'] ? `<div class="col-span-2"><span class="ios-text-muted">教練內部備註：</span><b>${escapeHtml(s['備註'])}</b></div>` : ''}${s['家長備註'] ? `<div class="col-span-2"><span class="ios-text-muted">家長留言備註：</span><b class="text-amber-600 dark:text-amber-400">${escapeHtml(s['家長備註'])}</b></div>` : ''}`;
+    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div><div><span class="ios-text-muted">出生年月日：</span><b class="tabular-nums">${escapeHtml(parseTrialAgeText(s) || '未填寫')}</b></div><div><span class="ios-text-muted">肖像權：</span>${parseTrialConsentBadge(s) || '<b class="ios-text-muted">未填寫</b>'}</div>${s['備註'] ? `<div class="col-span-2"><span class="ios-text-muted">教練內部備註：</span><b>${escapeHtml(s['備註'])}</b></div>` : ''}${s['家長備註'] ? `<div class="col-span-2"><span class="ios-text-muted">家長留言備註：</span><b class="text-amber-600 dark:text-amber-400">${escapeHtml(s['家長備註'])}</b></div>` : ''}`;
     const pc = s.praiseCounts || {};
     document.getElementById('detail-stu-praises').innerHTML = PRESET_PRAISES.map(p => `<div class="p-2 rounded-xl ios-subtle"><div class="text-sm leading-none">${p.icon}</div><div class="text-[10px] ios-text-muted mt-1">${p.short}</div><div class="font-sport text-base font-extrabold tabular-nums">×${pc[p.key] || 0}</div></div>`).join('');
     document.getElementById('custom-badge-title').value = '';
@@ -2660,6 +2709,13 @@
     }
   }
 
+  function syncCoachFullBdayTo4() {
+    const val = document.getElementById('cstu-full-bday').value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+      const p = val.split('-');
+      document.getElementById('cstu-bday').value = p[1] + p[2];
+    }
+  }
   function openCoachStudentModal(sid = '') {
     coachAvatarChanged = false;
     const s = sid ? adminData.students.find(x => x['學生編號'] === sid) : null;
@@ -2672,6 +2728,8 @@
     document.getElementById('cstu-status').value = s ? s['身分'] : '正式';
     document.getElementById('cstu-plan').value = s ? s['目前方案'] : '堂數制';
     document.getElementById('cstu-bday').value = s ? (s.birthday4 || '') : '';
+    document.getElementById('cstu-full-bday').value = s ? getStudentFullBirthday(s) : '';
+    document.getElementById('cstu-photo-consent').value = s ? getStudentPhotoConsent(s) : '';
     document.getElementById('cstu-venue').value = s ? s['常駐球館'] : (stuSelectedVenue || '埤頭館');
     renderCoachStuClasses(s ? s['常駐班別'] : (stuSelectedClass && !stuSelectedClass.startsWith('__') ? stuSelectedClass : ''));
     document.getElementById('cstu-squad').value = s ? (s['梯隊'] || '') : '';
@@ -2696,7 +2754,7 @@
     const name = document.getElementById('cstu-name').value.trim(), rawPhone = document.getElementById('cstu-phone').value;
     if (!name) return showToast('請填寫學員姓名');
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
-    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: document.getElementById('cstu-id').value, trialDate: document.getElementById('cstu-trialdate').value, badgesStr: document.getElementById('cstu-badges').value, name, phone: normalizePhone(rawPhone), status: document.getElementById('cstu-status').value, plan: document.getElementById('cstu-plan').value, birthday4: document.getElementById('cstu-bday').value.trim(), venue: document.getElementById('cstu-venue').value, className: [...document.querySelectorAll('.cstu-class-cb:checked')].map(el => el.value).join(', '), squad: document.getElementById('cstu-squad').value.trim(), number: document.getElementById('cstu-number').value.trim(), avatarChanged: coachAvatarChanged, avatar: document.getElementById('cstu-avatar-data').value, note: document.getElementById('cstu-note').value.trim() } });
+    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: document.getElementById('cstu-id').value, trialDate: document.getElementById('cstu-trialdate').value, badgesStr: document.getElementById('cstu-badges').value, name, phone: normalizePhone(rawPhone), status: document.getElementById('cstu-status').value, plan: document.getElementById('cstu-plan').value, birthday4: document.getElementById('cstu-bday').value.trim(), fullBirthday: document.getElementById('cstu-full-bday').value, photoConsent: document.getElementById('cstu-photo-consent').value, venue: document.getElementById('cstu-venue').value, className: [...document.querySelectorAll('.cstu-class-cb:checked')].map(el => el.value).join(', '), squad: document.getElementById('cstu-squad').value.trim(), number: document.getElementById('cstu-number').value.trim(), avatarChanged: coachAvatarChanged, avatar: document.getElementById('cstu-avatar-data').value, note: document.getElementById('cstu-note').value.trim() } });
     if (res.ok) { closeModal('modal-coach-student'); applyAdminData(res.data.adminData, false, res.data); showToast('學員資料已儲存'); } else showToast(res.error, 3500);
   }
 
@@ -2758,7 +2816,14 @@
   function renderAttList(preserveChecked = false) {
     const prevCheckedIds = preserveChecked ? new Set([...document.querySelectorAll('.att-check:checked:not(:disabled)')].map(el => el.dataset.id)) : new Set();
     const date = document.getElementById('att-date').value || todayStr(), venue = document.getElementById('att-venue').value, cls = document.getElementById('att-class').value;
-    const combined = [...adminData.students.filter(s => s['身分'] !== '暫停' && s['常駐球館'] === venue && matchesClassSlot(s['常駐班別'], cls)).map(s => ({ ...s, _makeup: false })), ...makeupSelected];
+    const combined = [...adminData.students.filter(s => {
+      if (s['身分'] === '暫停' || s['常駐球館'] !== venue || !matchesClassSlot(s['常駐班別'], cls)) return false;
+      if (s['身分'] === '體驗' && isOnlineBookedTrial(s) && !isTrialMarkedExhausted(s)) {
+        const tDate = String(s['首次體驗日'] || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(tDate) && tDate > date) return false;
+      }
+      return true;
+    }).map(s => ({ ...s, _makeup: false })), ...makeupSelected];
     const doneTodayVenue = adminData.attendance.filter(a => String(a['上課日期']) === date && a['實際球館'] === venue);
     const doneIds = new Set(doneTodayVenue.filter(a => a['實際班別'] === cls).map(a => a['學生編號']));
     const todayCntMap = {}; doneTodayVenue.forEach(a => todayCntMap[a['學生編號']] = (todayCntMap[a['學生編號']] || 0) + 1);
@@ -2800,6 +2865,7 @@
                 </div>
                 <div class="mt-1 flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] px-2 py-0.5 rounded-full font-bold leading-none ${stBadge.cls}">${stBadge.txt}</span>
+                  ${getStudentPhotoConsent(s) === '不同意' ? '<span class="text-[10px] px-2 py-0.5 rounded-full tag-danger font-bold leading-none">肖像權不同意</span>' : ''}
                   ${s['備註'] ? `<span class="inline-flex items-center gap-1 text-[11px] ios-text-sub truncate max-w-[185px]"><svg class="w-3 h-3 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="truncate">${escapeHtml(s['備註'])}</span></span>` : ''}
                 </div>
               </div>
@@ -2818,10 +2884,22 @@
       `;
     }
 
+    const mainStudents = sortedStudents.filter(s => getAttSortGroup(s) !== 4 || doneIds.has(s['學生編號']));
+    const exhaustedTrials = sortedStudents.filter(s => getAttSortGroup(s) === 4 && !doneIds.has(s['學生編號']));
+    const exhaustedBlockHtml = exhaustedTrials.length ? `
+      <details class="pt-2">
+        <summary class="cursor-pointer select-none px-3 py-2 rounded-xl ios-subtle text-xs font-bold ios-text-sub flex items-center justify-between">
+          <span>已體驗未購課名單（${exhaustedTrials.length} 人）</span>
+          <span class="text-[11px] ios-text-muted font-semibold">如再來上課請展開 ▾</span>
+        </summary>
+        <div class="mt-2 space-y-2">${exhaustedTrials.map(buildAttRowHtml).join('')}</div>
+      </details>
+    ` : '';
+
     const attContainer = document.getElementById('att-student-list');
     attContainer.className = 'p-3.5 space-y-2';
-    attContainer.innerHTML = sortedStudents.length
-      ? sortedStudents.map(buildAttRowHtml).join('')
+    attContainer.innerHTML = (mainStudents.length || exhaustedTrials.length)
+      ? (mainStudents.length ? mainStudents.map(buildAttRowHtml).join('') : '<p class="text-xs ios-text-muted text-center py-4 px-4">此場次目前無正式常駐學員</p>') + exhaustedBlockHtml
       : '<p class="text-xs ios-text-muted text-center py-8 px-4">此場次尚無常駐學員，可使用下方按鈕加入跑班或體驗生</p>';
 
     document.getElementById('att-today-log').innerHTML = doneTodayVenue.map(a => {
@@ -2915,7 +2993,7 @@
     const name = document.getElementById('trial-name').value.trim(), rawPhone = document.getElementById('trial-phone').value;
     if (!name) return showToast('請輸入學員姓名');
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
-    const res = await apiPost({ action: 'addTrialStudent', passcode: coachPasscode, name, phone: normalizePhone(rawPhone), venue: document.getElementById('att-venue').value, className: document.getElementById('att-class').value });
+    const res = await apiPost({ action: 'addTrialStudent', passcode: coachPasscode, name, phone: normalizePhone(rawPhone), venue: document.getElementById('att-venue').value, className: document.getElementById('att-class').value, trialDate: document.getElementById('att-date').value || todayStr() });
     if (res.ok) { closeModal('modal-trial'); document.getElementById('trial-name').value = ''; document.getElementById('trial-phone').value = ''; applyAdminData(res.data.adminData, false); showToast('體驗生建檔完成！請勾選送出點名'); } else showToast(res.error, 3500);
   }
   async function saveAttendance() {
@@ -3181,8 +3259,33 @@
 
 
   /* ==================== 家長線上預約免費體驗 ==================== */
+  function getVenueOpenWeekdays(venue) {
+    const dayOrder = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+    const set = new Set((publicData?.classes || []).filter(c => c['球館'] === venue).map(c => String(c['星期'] || '').trim()).filter(Boolean));
+    return dayOrder.filter(d => set.has(d));
+  }
+  function findNearestOpenDate(venue, fromYMD) {
+    const baseStr = (fromYMD && fromYMD >= todayStr()) ? fromYMD : todayStr();
+    const openDays = new Set(getVenueOpenWeekdays(venue));
+    if (!openDays.size) return baseStr;
+    const [y, m, d] = baseStr.split('-').map(Number);
+    for (let offset = 0; offset < 7; offset++) {
+      const dt = new Date(y, m - 1, d + offset);
+      const ymd = formatLocalYMD(dt);
+      if (openDays.has(getWeekdayZh(ymd))) return ymd;
+    }
+    return baseStr;
+  }
+  function jumpOnlineTrialDate(ymd) {
+    document.getElementById('ot-date').value = ymd;
+    onOnlineTrialDateOrVenueChange();
+  }
   function openOnlineTrialModal() {
-    document.getElementById('ot-date').value = todayStr();
+    const today = todayStr();
+    const dateInput = document.getElementById('ot-date');
+    dateInput.min = today;
+    const venue = document.getElementById('ot-venue').value;
+    dateInput.value = findNearestOpenDate(venue, today);
     document.getElementById('ot-name').value = '';
     document.getElementById('ot-birthday').value = '';
     document.getElementById('ot-phone').value = '';
@@ -3196,14 +3299,39 @@
     const venue = document.getElementById('ot-venue').value;
     const dateVal = document.getElementById('ot-date').value || todayStr();
     const dayZh = getWeekdayZh(dateVal);
-    const allClasses = (publicData?.classes || []).filter(c => c['球館'] === venue);
-    const sameDay = allClasses.filter(c => String(c['星期'] || '').trim() === dayZh);
-    const pool = sameDay.length ? sameDay : allClasses;
+    const sameDay = (publicData?.classes || [])
+      .filter(c => c['球館'] === venue && String(c['星期'] || '').trim() === dayZh)
+      .sort((a, b) => (parseTimeRangeMins(a['時段'])?.start ?? 9999) - (parseTimeRangeMins(b['時段'])?.start ?? 9999));
+
     const sel = document.getElementById('ot-slot');
-    sel.innerHTML = pool.map(c => {
-      const slot = formatClassSlot(c);
-      return `<option value="${escapeHtml(slot)}">${escapeHtml(slot)}</option>`;
-    }).join('') || '<option value="">目前無可選場次</option>';
+    const hintBox = document.getElementById('ot-no-class-hint');
+    const submitBtn = document.getElementById('btn-submit-online-trial');
+
+    if (sameDay.length) {
+      sel.disabled = false;
+      sel.classList.remove('opacity-60');
+      sel.innerHTML = sameDay.map(c => {
+        const slot = formatClassSlot(c);
+        return `<option value="${escapeHtml(slot)}">${escapeHtml(slot)}</option>`;
+      }).join('');
+      if (hintBox) { hintBox.classList.add('hidden'); hintBox.innerHTML = ''; }
+      if (submitBtn) submitBtn.style.opacity = '1';
+    } else {
+      sel.disabled = true;
+      sel.classList.add('opacity-60');
+      sel.innerHTML = `<option value="">該日（${escapeHtml(dayZh)}）${escapeHtml(venue)}無常態開課</option>`;
+      const openDays = getVenueOpenWeekdays(venue);
+      const nextDate = findNearestOpenDate(venue, dateVal);
+      const nextDayZh = getWeekdayZh(nextDate);
+      if (hintBox) {
+        hintBox.innerHTML = `
+          <div>${escapeHtml(venue)} ${escapeHtml(dayZh)}無常態開課${openDays.length ? `（開課日：${openDays.join('、')}）` : ''}</div>
+          ${openDays.length ? `<button type="button" onclick="jumpOnlineTrialDate('${nextDate}')" class="px-3 py-1 rounded-full btn-primary font-bold text-[11px]">改選最近開課日：${nextDate} (${nextDayZh})</button>` : ''}
+        `;
+        hintBox.classList.remove('hidden');
+      }
+      if (submitBtn) submitBtn.style.opacity = '0.5';
+    }
   }
   async function submitOnlineTrial() {
     const name = document.getElementById('ot-name').value.trim();
@@ -3215,11 +3343,12 @@
     const note = document.getElementById('ot-note').value.trim();
     const photoConsent = document.getElementById('ot-photo-consent').checked;
 
+    if (!trialDate) return showToast('請選擇預計體驗日期');
+    if (trialDate < todayStr()) return showToast('預計體驗日期不可選擇過去的日期', 3000);
+    if (!classSlot) return showToast(`${venue} ${getWeekdayZh(trialDate)}無常態開課，請改選開課日期`, 3200);
     if (!name) return showToast('請填寫學員姓名');
     if (!birthday) return showToast('請選擇學員出生年月日（供教練核對適齡課程）', 3000);
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
-    if (!classSlot) return showToast('請選擇開課場次');
-    if (!trialDate) return showToast('請選擇預計體驗日期');
 
     const res = await apiPost({
       action: 'bookOnlineTrial',
