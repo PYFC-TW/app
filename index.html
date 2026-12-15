@@ -67,6 +67,11 @@
     .squad-card{background-color:#000000;color:#ffffff;border:1px solid rgba(255,255,255,0.12);}
     [data-theme="away"] .squad-card{background-color:#1c1c1e;border-color:rgba(255,255,255,0.18);box-shadow:0 4px 14px rgba(0,0,0,0.5);}
     [data-theme="away"] input[type="checkbox"]{accent-color:#ffffff;}
+    .trial-pass-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#1E90FF 0%,#0A6CE8 52%,#0047B3 100%);color:#ffffff;border:1px solid rgba(255,255,255,0.28);box-shadow:0 24px 56px rgba(0,55,150,0.45);}
+    .trial-pass-slot{width:96px;height:20px;border-radius:999px;background:rgba(5,16,38,0.72);box-shadow:inset 0 2px 5px rgba(0,0,0,0.55),0 1px 0 rgba(255,255,255,0.28);position:relative;margin:0 auto;}
+    .trial-pass-slot::before{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:24px;height:14px;border-radius:999px 999px 0 0;background:rgba(5,16,38,0.72);box-shadow:inset 0 2px 3px rgba(0,0,0,0.5);}
+    .trial-pass-glass{background:rgba(255,255,255,0.93);color:#0f172a;border:1px solid rgba(255,255,255,0.75);box-shadow:0 8px 24px rgba(0,38,107,0.18);}
+    .trial-pass-remind{background:rgba(240,247,255,0.96);border:1px solid rgba(30,144,255,0.22);color:#1e293b;}
   </style>
 </head>
 <body class="pb-24 lg:pb-12 min-h-screen overflow-x-hidden">
@@ -1207,6 +1212,139 @@
       <div class="flex gap-2 pt-1">
         <button onclick="closeModal('modal-online-trial')" class="flex-1 py-2.5 rounded-full ios-subtle font-bold">取消</button>
         <button id="btn-submit-online-trial" onclick="submitOnlineTrial()" class="flex-1 py-2.5 rounded-full btn-primary font-bold transition">確認預約</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 預約成功：PYFC 免費體驗通行證（Apple 禮物卡主場藍風格） -->
+  <div id="modal-trial-pass" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-sm my-auto space-y-2.5">
+      <div class="trial-pass-card rounded-3xl px-5 pt-4 pb-5">
+        <!-- 輕量水波紋背景 -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-width="1.2">
+            <path d="M-40 70 Q 110 20, 220 85 T 450 65" />
+            <path d="M-40 105 Q 110 55, 220 120 T 450 100" />
+            <path d="M-40 140 Q 110 90, 220 155 T 450 135" />
+            <path d="M-40 175 Q 110 125, 220 190 T 450 170" />
+            <path d="M-40 210 Q 110 160, 220 225 T 450 205" />
+            <path d="M-40 245 Q 110 195, 220 260 T 450 240" />
+            <path d="M-40 385 Q 130 335, 240 400 T 450 380" />
+            <path d="M-40 420 Q 130 370, 240 435 T 450 415" />
+            <path d="M-40 455 Q 130 405, 240 470 T 450 450" />
+            <path d="M-40 490 Q 130 440, 240 505 T 450 485" />
+            <path d="M-40 525 Q 130 475, 240 540 T 450 520" />
+            <path d="M-40 560 Q 130 510, 240 575 T 450 555" />
+            <path d="M-40 595 Q 130 545, 240 610 T 450 590" />
+          </g>
+        </svg>
+
+        <div class="relative z-10 space-y-3.5">
+          <!-- 右上角標與頂部掛孔 -->
+          <div class="flex justify-end">
+            <span class="font-sport text-[11px] font-bold tracking-[0.14em] text-white/90">FREE TRIAL • 首次免費</span>
+          </div>
+          <div class="pt-0.5 pb-1">
+            <div class="trial-pass-slot"></div>
+          </div>
+
+          <!-- 品牌 LOGO 與標題 -->
+          <div class="text-center space-y-2">
+            <div class="inline-flex items-center justify-center gap-2.5">
+              <img src="logo-white.png" alt="PYFC" onerror="this.style.display='none'" class="logo-screen w-11 h-11 object-contain shrink-0" />
+              <div class="text-left leading-tight">
+                <div class="font-sport text-2xl font-extrabold tracking-wider leading-none">PYFC</div>
+                <div class="text-[11px] font-bold text-white/90 tracking-widest mt-0.5">平原足球俱樂部</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-2xl font-black tracking-tight leading-snug">預約成功<br />免費體驗通行證</h3>
+              <div class="font-sport text-[10px] uppercase tracking-[0.18em] text-white/80 font-bold mt-1">PING YUAN FOOTBALL CLUB • FREE TRIAL PASS</div>
+            </div>
+          </div>
+
+          <!-- 預約核對資訊與課前提醒 -->
+          <div class="trial-pass-glass rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold text-[13px] text-slate-900">【預約核對資訊】</div>
+            <ul class="space-y-1 text-[12px] text-slate-800 leading-relaxed">
+              <li class="flex gap-1.5"><span class="text-[#1E90FF] font-black">•</span><span><span class="font-bold">學員姓名：</span><span id="tp-name"></span></span></li>
+              <li class="flex gap-1.5"><span class="text-[#1E90FF] font-black">•</span><span><span class="font-bold">預約日期：</span><span id="tp-date" class="tabular-nums"></span></span></li>
+              <li class="flex gap-1.5"><span class="text-[#1E90FF] font-black">•</span><span><span class="font-bold">預約場館：</span><span id="tp-venue"></span></span></li>
+              <li class="flex gap-1.5"><span class="text-[#1E90FF] font-black">•</span><span><span class="font-bold">預約場次：</span><span id="tp-slot"></span></span></li>
+              <li class="flex gap-1.5">
+                <span class="text-[#1E90FF] font-black">•</span>
+                <span class="min-w-0">
+                  <span class="font-bold">場館地址：</span><span id="tp-address"></span>
+                  <a id="tp-map-link" href="#" target="_blank" rel="noopener" class="inline-block ml-1 text-[#0066cc] font-bold underline whitespace-nowrap">導航資訊 ↗</a>
+                </span>
+              </li>
+            </ul>
+
+            <!-- 課前準備與提醒（無 Emoji，使用向量圖示） -->
+            <div class="trial-pass-remind rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center gap-1.5 font-bold text-[12px] text-slate-900">
+                <svg class="w-4 h-4 text-[#0066cc] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>課前準備與提醒：</span>
+              </div>
+              <ol class="text-[11.5px] text-slate-700 space-y-0.5 pl-4 list-decimal leading-relaxed">
+                <li>請自備飲用水及擦汗毛巾</li>
+                <li>穿著輕便運動服裝、運動鞋或碎釘鞋</li>
+                <li>建議提前 10 分鐘到場報到準備</li>
+                <li>請家長加入官方 LINE 確認後續通知</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 置中官方 LINE QR Code（無條碼） -->
+          <div class="flex flex-col items-center gap-2 pt-0.5">
+            <div class="bg-white p-2 rounded-2xl shadow-lg">
+              <div id="tp-qr-svg" class="w-24 h-24"></div>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-bold tracking-wide text-white/95">官方 LINE ID：<span class="select-all">@358vefrq</span></span>
+              <button type="button" onclick="copyOfficialLine()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold border border-white/25">複製</button>
+            </div>
+          </div>
+
+          <!-- 官方 LINE 主按鈕 -->
+          <div class="space-y-1.5 pt-0.5">
+            <a href="https://line.me/R/ti/p/@358vefrq" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition">
+              <span>立即加入官方 LINE 回報預約 ↗</span>
+            </a>
+            <p class="text-[11px] text-center text-white/85">可下載高清通行證或截圖保存，上課時出示即可</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片下方操作列 -->
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <button type="button" onclick="openTrialPassExportModal()" class="py-2.5 rounded-full bg-[#1E90FF] text-white hover:opacity-90 shadow-lg transition">下載通行證 PNG</button>
+        <button type="button" onclick="closeModal('modal-trial-pass')" class="py-2.5 rounded-full ios-card hover:opacity-90 shadow-lg transition">我已保存，關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 免費體驗通行證高清 PNG 下載預覽（比照球員卡匯出體驗） -->
+  <div id="modal-trial-pass-export" class="hidden fixed inset-0 bg-black/80 z-[55] flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="ios-card rounded-2xl p-4 w-full max-w-sm space-y-3 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-sport text-[10px] uppercase tracking-wider ios-text-muted font-bold">PYFC FREE TRIAL PASS</div>
+          <h3 class="font-bold text-sm">下載免費體驗通行證</h3>
+        </div>
+        <button onclick="closeModal('modal-trial-pass-export')" class="ios-text-muted font-bold text-sm px-1">✕</button>
+      </div>
+      <div class="overflow-y-auto flex-1 flex justify-center ios-subtle rounded-xl p-2">
+        <img id="trial-pass-export-preview" alt="免費體驗通行證預覽" class="max-h-[54vh] w-auto rounded-lg" />
+      </div>
+      <p class="text-[11px] ios-text-muted text-center">iPhone 或 LINE 瀏覽器可直接長按圖片存入相簿</p>
+      <div class="flex gap-2">
+        <button onclick="closeModal('modal-trial-pass-export')" class="px-4 py-2.5 rounded-full ios-subtle text-xs font-bold">返回</button>
+        <button onclick="downloadTrialPassPng()" class="flex-1 py-2.5 rounded-full btn-primary text-xs font-bold">下載高清 PNG</button>
       </div>
     </div>
   </div>
@@ -3333,7 +3471,318 @@
       if (submitBtn) submitBtn.style.opacity = '0.5';
     }
   }
+  // 官方 LINE (https://line.me/R/ti/p/@358vefrq) 已驗證之 29x29 QR Code 矩陣
+  const LINE_QR_SIZE = 29;
+  const LINE_QR_HEX = [
+    '1fd4ee7f','10589541','174f165d','1751615d','17405a5d','104cb341','1fd5557f',
+    '00133a00','16eea84b','1ca3e2d1','015090c6','10a61621','1ac56e0c','112c5e47',
+    '1ae9b697','040d5122','04cb60ba','0c135d2e','12f3f534','0638cab4','0954cdfc',
+    '0015111f','1fda475a','1051f319','174039f6','1757b839','175b1625','1046d25a',
+    '1fd747d2'
+  ];
+
+  let isSubmittingOnlineTrial = false;
+  let lastTrialPassData = null;
+  let trialPassExportDataUrl = '';
+
+  function buildLineQrSvg() {
+    const quiet = 2;
+    const total = LINE_QR_SIZE + quiet * 2;
+    let rects = '';
+    for (let r = 0; r < LINE_QR_SIZE; r++) {
+      const bits = parseInt(LINE_QR_HEX[r], 16);
+      for (let c = 0; c < LINE_QR_SIZE; c++) {
+        if ((bits >>> (LINE_QR_SIZE - 1 - c)) & 1) {
+          rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
+        }
+      }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
+  }
+
+  function drawLineQrOnCanvas(ctx, x, y, boxSize) {
+    const quiet = 3;
+    const total = LINE_QR_SIZE + quiet * 2;
+    const cell = boxSize / total;
+    drawRoundRect(ctx, x, y, boxSize, boxSize, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    for (let r = 0; r < LINE_QR_SIZE; r++) {
+      const bits = parseInt(LINE_QR_HEX[r], 16);
+      for (let c = 0; c < LINE_QR_SIZE; c++) {
+        if ((bits >>> (LINE_QR_SIZE - 1 - c)) & 1) {
+          ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+  }
+
+  function resolveVenueAddress(venue) {
+    if (venue === '埤頭館') return String(publicData?.venues?.pitou || '彰化縣埤頭鄉（平原足球埤頭館）').trim();
+    if (venue === '員林館') return String(publicData?.venues?.yuanlin || '彰化縣員林市（平原足球員林館）').trim();
+    return venue || '';
+  }
+
+  function openTrialPassModal(data) {
+    const venue = String(data.venue || '').trim();
+    const trialDate = String(data.trialDate || '').trim();
+    const weekday = getWeekdayZh(trialDate);
+    const address = resolveVenueAddress(venue);
+    lastTrialPassData = {
+      name: String(data.name || '').trim(),
+      trialDate,
+      weekday,
+      venue,
+      classSlot: String(data.classSlot || '').trim(),
+      address
+    };
+    document.getElementById('tp-name').textContent = lastTrialPassData.name;
+    document.getElementById('tp-date').textContent = `${trialDate}（${weekday}）`;
+    document.getElementById('tp-venue').textContent = venue;
+    document.getElementById('tp-slot').textContent = lastTrialPassData.classSlot;
+    document.getElementById('tp-address').textContent = address;
+    const mapQuery = encodeURIComponent(address || ('平原足球' + venue));
+    document.getElementById('tp-map-link').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+    document.getElementById('tp-qr-svg').innerHTML = buildLineQrSvg();
+    document.getElementById('modal-trial-pass').classList.remove('hidden');
+  }
+
+  function drawCanvasWrappedLines(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < chars.length; i++) {
+      const test = cur + chars[i];
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = chars[i];
+        if (lines.length >= maxLines - 1) {
+          let rest = cur + chars.slice(i + 1).join('');
+          while (ctx.measureText(rest).width > maxWidth && rest.length > 1) {
+            rest = rest.slice(0, -1);
+          }
+          lines.push(rest);
+          cur = '';
+          break;
+        }
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+    return y + lines.length * lineHeight;
+  }
+
+  async function renderTrialPassImage(passData, allowExternal = true) {
+    const W = 1080, H = 1560;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const fontFamily = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+    const sportFont = '"Barlow Condensed", "Noto Sans TC", sans-serif';
+
+    // 1. 深色外底與圓角禮物卡主體
+    ctx.fillStyle = '#071224';
+    ctx.fillRect(0, 0, W, H);
+
+    const cardX = 56, cardY = 56, cardW = W - 112, cardH = H - 112;
+    ctx.save();
+    drawRoundRect(ctx, cardX, cardY, cardW, cardH, 52);
+    const grad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+    grad.addColorStop(0, '#1E90FF');
+    grad.addColorStop(0.52, '#0A6CE8');
+    grad.addColorStop(1, '#0047B3');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.clip();
+
+    // 柔和光暈與水波紋
+    const rad = ctx.createRadialGradient(W * 0.25, cardY + 260, 40, W * 0.35, cardY + 340, 620);
+    rad.addColorStop(0, 'rgba(255,255,255,0.22)');
+    rad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rad;
+    ctx.fillRect(cardX, cardY, cardW, cardH);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 2.2;
+    for (let i = 0; i < 18; i++) {
+      const baseY = cardY + 110 + i * 78;
+      ctx.beginPath();
+      ctx.moveTo(cardX - 60, baseY);
+      ctx.bezierCurveTo(cardX + cardW * 0.3, baseY - 90, cardX + cardW * 0.65, baseY + 90, cardX + cardW + 60, baseY - 25);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 卡片描邊
+    drawRoundRect(ctx, cardX, cardY, cardW, cardH, 52);
+    ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 2. 右上角標與頂部掛孔
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.font = `700 26px ${sportFont}`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('FREE TRIAL • 首次免費', cardX + cardW - 44, cardY + 52);
+
+    const slotW = 240, slotH = 50, slotX = (W - slotW) / 2, slotY = cardY + 102;
+    ctx.fillStyle = '#071224';
+    drawRoundRect(ctx, slotX, slotY, slotW, slotH, 25);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(W / 2, slotY + 4, 30, Math.PI, 0);
+    ctx.fill();
+
+    // 3. LOGO 與品牌名稱（使用前端 logo-white.png）
+    const logoImg = allowExternal ? await loadImageSafe('logo-white.png') : null;
+    const brandY = slotY + 108;
+    const logoSize = 96;
+    if (logoImg) {
+      const blockW = 310;
+      const startX = (W - blockW) / 2;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(logoImg, startX, brandY - logoSize / 2, logoSize, logoSize);
+      ctx.restore();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.font = `800 58px ${sportFont}`;
+      ctx.fillText('PYFC', startX + logoSize + 20, brandY - 12);
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillText('平原足球俱樂部', startX + logoSize + 20, brandY + 28);
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = `800 56px ${sportFont}`;
+      ctx.fillText('PYFC 平原足球俱樂部', W / 2, brandY);
+    }
+
+    // 4. 主標題
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = `900 66px ${fontFamily}`;
+    ctx.fillText('預約成功', W / 2, brandY + 114);
+    ctx.fillText('免費體驗通行證', W / 2, brandY + 194);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = `700 23px ${sportFont}`;
+    ctx.fillText('PING YUAN FOOTBALL CLUB • FREE TRIAL PASS', W / 2, brandY + 248);
+
+    // 5. 預約核對資訊白底毛玻璃框
+    const boxX = cardX + 54, boxY = brandY + 286, boxW = cardW - 108, boxH = 548;
+    drawRoundRect(ctx, boxX, boxY, boxW, boxH, 32);
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.fill();
+
+    let ty = boxY + 52;
+    const tx = boxX + 42;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = `800 30px ${fontFamily}`;
+    ctx.fillText('【預約核對資訊】', tx - 8, ty);
+    ty += 48;
+
+    const infoRows = [
+      ['學員姓名：', passData.name],
+      ['預約日期：', `${passData.trialDate}（${passData.weekday}）`],
+      ['預約場館：', passData.venue],
+      ['預約場次：', passData.classSlot],
+      ['場館地址：', passData.address]
+    ];
+    ctx.font = `700 26px ${fontFamily}`;
+    infoRows.forEach(([label, val]) => {
+      ctx.fillStyle = '#1E90FF';
+      ctx.fillText('•', tx, ty);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(label, tx + 24, ty);
+      const labelW = ctx.measureText(label).width;
+      ctx.font = `600 26px ${fontFamily}`;
+      ty = drawCanvasWrappedLines(ctx, val, tx + 24 + labelW, ty, boxW - 110 - labelW, 36, 2) + 8;
+    });
+
+    // 6. 課前準備與提醒內框（向量圖示，無 Emoji）
+    const remX = boxX + 28, remY = boxY + boxH - 224, remW = boxW - 56, remH = 196;
+    drawRoundRect(ctx, remX, remY, remW, remH, 22);
+    ctx.fillStyle = '#f0f7ff';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(30,144,255,0.28)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 繪製向量資訊圓形圖示
+    const icX = remX + 36, icY = remY + 38;
+    ctx.strokeStyle = '#0066cc';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(icX, icY, 13, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(icX, icY - 1); ctx.lineTo(icX, icY + 7); ctx.stroke();
+    ctx.fillStyle = '#0066cc';
+    ctx.beginPath(); ctx.arc(icX, icY - 6, 2, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = `800 25px ${fontFamily}`;
+    ctx.fillText('課前準備與提醒：', remX + 60, icY + 1);
+
+    const reminders = [
+      '1. 請自備飲用水及擦汗毛巾',
+      '2. 穿著輕便運動服裝、運動鞋或碎釘鞋',
+      '3. 建議提前 10 分鐘到場報到準備',
+      '4. 請家長加入官方 LINE 確認後續通知'
+    ];
+    ctx.fillStyle = '#334155';
+    ctx.font = `500 23px ${fontFamily}`;
+    reminders.forEach((line, idx) => {
+      ctx.fillText(line, remX + 28, remY + 80 + idx * 32);
+    });
+
+    // 7. 置中官方 LINE QR Code
+    const qrSize = 216;
+    const qrX = (W - qrSize) / 2;
+    const qrY = boxY + boxH + 40;
+    drawLineQrOnCanvas(ctx, qrX, qrY, qrSize);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = `800 28px ${fontFamily}`;
+    ctx.fillText('官方 LINE ID：@358vefrq', W / 2, qrY + qrSize + 44);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = `600 22px ${fontFamily}`;
+    ctx.fillText('掃描 QR Code 加入官方 LINE 回報預約・上課時出示本通行證即可', W / 2, qrY + qrSize + 84);
+
+    try { return canvas.toDataURL('image/png'); }
+    catch (err) { if (allowExternal) return renderTrialPassImage(passData, false); throw err; }
+  }
+
+  async function openTrialPassExportModal() {
+    if (!lastTrialPassData) return;
+    showLoader(true);
+    try {
+      trialPassExportDataUrl = await renderTrialPassImage(lastTrialPassData, true);
+      document.getElementById('trial-pass-export-preview').src = trialPassExportDataUrl;
+      document.getElementById('modal-trial-pass-export').classList.remove('hidden');
+    } catch (err) {
+      showToast('產生通行證圖片失敗，請直接截圖保存', 3200);
+    } finally {
+      showLoader(false);
+    }
+  }
+
+  function downloadTrialPassPng() {
+    if (!trialPassExportDataUrl || !lastTrialPassData) return;
+    const link = document.createElement('a');
+    link.download = `PYFC_免費體驗通行證_${lastTrialPassData.name}_${lastTrialPassData.trialDate}.png`;
+    link.href = trialPassExportDataUrl;
+    link.click();
+    showToast('已開始下載免費體驗通行證');
+  }
+
   async function submitOnlineTrial() {
+    if (isSubmittingOnlineTrial) return;
+
     const name = document.getElementById('ot-name').value.trim();
     const birthday = document.getElementById('ot-birthday').value;
     const rawPhone = document.getElementById('ot-phone').value;
@@ -3350,20 +3799,37 @@
     if (!birthday) return showToast('請選擇學員出生年月日（供教練核對適齡課程）', 3000);
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
 
-    const res = await apiPost({
-      action: 'bookOnlineTrial',
-      name,
-      birthday,
-      phone: normalizePhone(rawPhone),
-      venue,
-      classSlot,
-      trialDate,
-      photoConsent,
-      note
-    });
-    if (!res.ok) return showToast(res.error || '預約失敗，請稍後再試', 3500);
-    closeModal('modal-online-trial');
-    showToast(`預約成功！${res.data.name} 已加入 ${res.data.venue}（${res.data.trialDate}）名單\n請記得加入官方 LINE：@358vefrq 接收上課通知`, 4800);
+    const submitBtn = document.getElementById('btn-submit-online-trial');
+    isSubmittingOnlineTrial = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '預約送出中...';
+      submitBtn.style.opacity = '0.6';
+    }
+
+    try {
+      const res = await apiPost({
+        action: 'bookOnlineTrial',
+        name,
+        birthday,
+        phone: normalizePhone(rawPhone),
+        venue,
+        classSlot,
+        trialDate,
+        photoConsent,
+        note
+      });
+      if (!res.ok) return showToast(res.error || '預約失敗，請稍後再試', 3500);
+      closeModal('modal-online-trial');
+      openTrialPassModal(res.data);
+    } finally {
+      isSubmittingOnlineTrial = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '確認預約';
+        submitBtn.style.opacity = '1';
+      }
+    }
   }
 
   /* ==================== 月度總營業額儀表板（僅總教練） ==================== */
