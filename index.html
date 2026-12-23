@@ -1103,6 +1103,11 @@
         <input id="cstu-squad" type="text" placeholder="梯隊（如 U10梯隊）" class="ios-input rounded-xl px-3 py-2" />
         <input id="cstu-number" type="text" placeholder="背號（如 10）" class="ios-input rounded-xl px-3 py-2 tabular-nums" />
       </div>
+      <div class="space-y-1">
+        <label class="block text-[10px] font-bold ios-text-muted">手足共用堂數群組（選填，留空即個人獨立扣堂）</label>
+        <input id="cstu-shared-group" type="text" list="cstu-shared-group-list" placeholder="例：黃家共用（填相同名稱即自動共用堂數池）" class="ios-input w-full rounded-xl px-3 py-2 text-xs" />
+        <datalist id="cstu-shared-group-list"></datalist>
+      </div>
       <input id="cstu-note" type="text" placeholder="教練內部備註（家長不可見，如破音字、提醒）" class="ios-input w-full rounded-xl px-3 py-2" />
       <div id="cstu-parent-note-box" class="hidden p-2.5 rounded-xl ios-subtle text-[11px]"><span class="font-bold ios-text-sub">家長留言備註：</span><span id="cstu-parent-note-txt" class="ios-text-muted"></span></div>
       <div class="flex gap-2">
@@ -1827,10 +1832,19 @@
   }
   function renderPackagesHtml(student) {
     let html = '';
+    if (student.sharedGroup) {
+      const membersTxt = (student.sharedMembers && student.sharedMembers.length) ? student.sharedMembers.join('、') : student['姓名'];
+      html += `
+        <div class="p-2.5 rounded-xl ios-subtle flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-bold">手足共用群組：${escapeHtml(student.sharedGroup)}</span>
+          <span class="ios-text-muted truncate">${escapeHtml(membersTxt)}</span>
+        </div>
+      `;
+    }
     if (student.pendingPayments?.length) {
       html += student.pendingPayments.map(p => `
         <div class="p-3 rounded-xl tag-warn flex items-center justify-between gap-2">
-          <div><div class="font-bold">待核帳：${p.plan}</div><div class="text-[11px] opacity-85">${p.date} 回報・$${p.amount}・${p.note}</div></div>
+          <div><div class="font-bold">待核帳：${escapeHtml(p.plan)}${p.isShared ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20">共用</span>' : ''}</div><div class="text-[11px] opacity-85">${p.date} ${p.isShared && p.ownerName ? escapeHtml(p.ownerName) + ' ' : ''}回報・$${p.amount}・${escapeHtml(p.note)}</div></div>
           <span class="px-2 py-0.5 rounded-full bg-amber-500/20 font-bold text-[11px] shrink-0">核對中</span>
         </div>
       `).join('');
@@ -1838,8 +1852,8 @@
     if (student.overdraftUsages?.length) {
       html += `
         <div class="p-3 rounded-xl tag-danger space-y-1.5">
-          <div class="font-bold">待抵扣欠堂（共 ${student.overdraftUsages.reduce((s, u) => s + u.deduct, 0)} 堂）</div>
-          ${student.overdraftUsages.map((u, i) => `<div class="ios-card px-2.5 py-1.5 rounded-lg"><div class="flex justify-between text-[11px]"><span>#${i + 1}・${u.date}｜${u.className}${u.isMakeup ? ' (跑班)' : ''}</span><span class="font-sport font-bold text-rose-500">-${u.deduct}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}
+          <div class="font-bold">${student.sharedGroup ? '共用' : ''}待抵扣欠堂（共 ${student.overdraftUsages.reduce((s, u) => s + u.deduct, 0)} 堂）</div>
+          ${student.overdraftUsages.map((u, i) => `<div class="ios-card px-2.5 py-1.5 rounded-lg"><div class="flex justify-between text-[11px] gap-2"><span>#${i + 1}・${u.date}｜${escapeHtml(u.className)}${u.isMakeup ? ' (跑班)' : ''}${student.sharedGroup && u.studentName ? ` <span class="text-[10px] px-1.5 py-0.5 rounded ios-subtle font-bold">${escapeHtml(u.studentName)}</span>` : ''}</span><span class="font-sport font-bold text-rose-500 shrink-0">-${u.deduct}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}
         </div>
       `;
     }
@@ -1853,12 +1867,12 @@
           : (isUpcoming ? `已預繳完成，將於 <b>${pkg.monthStart}</b> 啟用` : `該月已上 <b class="tabular-nums">${usedCount}</b> 堂（包月吃到飽）`);
         const pct = pkg.kind === 'session' && pkg.total > 0 ? Math.min(100, Math.round((usedCount / pkg.total) * 100)) : 100;
         const usagesHtml = pkg.usages.length
-          ? pkg.usages.map((u, idx) => `<div class="py-1.5 px-2.5 rounded-lg ios-card border ios-border"><div class="flex items-center justify-between gap-2"><span class="font-medium"><span class="font-sport inline-block w-6 font-bold">#${idx + 1}</span><span class="tabular-nums">${u.date}</span>｜${u.className}${u.isMakeup ? ' <span class="text-[10px] tag-warn px-1 rounded">跑班</span>' : ''}</span><span class="text-[11px] ios-text-muted shrink-0">${u.coach}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')
+          ? pkg.usages.map((u, idx) => `<div class="py-1.5 px-2.5 rounded-lg ios-card border ios-border"><div class="flex items-center justify-between gap-2"><span class="font-medium"><span class="font-sport inline-block w-6 font-bold">#${idx + 1}</span><span class="tabular-nums">${u.date}</span>｜${escapeHtml(u.className)}${pkg.isShared && u.studentName ? ` <span class="text-[10px] px-1.5 py-0.5 rounded ios-subtle font-bold">${escapeHtml(u.studentName)}</span>` : ''}${u.isMakeup ? ' <span class="text-[10px] tag-warn px-1 rounded">跑班</span>' : ''}</span><span class="text-[11px] ios-text-muted shrink-0">${escapeHtml(u.coach)}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')
           : '<p class="text-[11px] ios-text-muted py-1">此方案尚未開始扣堂</p>';
         return `
           <div class="rounded-xl p-3 space-y-2 ios-subtle">
             <div class="flex items-start justify-between gap-2">
-              <div><div class="font-bold text-sm">${pkg.plan}</div><div class="text-[11px] ios-text-muted tabular-nums">購於 ${pkg.date}・效期至 ${pkg.expiry}${pkg.amount > 0 ? '・$' + pkg.amount : ''}</div></div>
+              <div><div class="font-bold text-sm flex items-center gap-1.5 flex-wrap"><span>${escapeHtml(pkg.plan)}</span>${pkg.isShared ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full ios-card font-bold">手足共用</span>' : ''}</div><div class="text-[11px] ios-text-muted tabular-nums">購於 ${pkg.date}・效期至 ${pkg.expiry}${pkg.amount > 0 ? '・$' + pkg.amount : ''}${pkg.isShared && pkg.ownerName ? '・帳掛 ' + escapeHtml(pkg.ownerName) : ''}</div></div>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusCls}">${pkg.status}</span>
             </div>
             <div class="space-y-1.5">
@@ -1877,7 +1891,7 @@
       html += `
         <details class="rounded-xl ios-subtle p-3">
           <summary class="cursor-pointer font-bold ios-text-sub text-xs">體驗／不扣堂紀錄（${student.otherZeroUsages.length} 筆）</summary>
-          <div class="mt-2 space-y-1.5">${student.otherZeroUsages.map(u => `<div class="py-1 text-[11px] ios-text-sub border-b ios-border"><div class="flex justify-between"><span>${u.date}｜${u.className}</span><span>${u.coach}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}</div>
+          <div class="mt-2 space-y-1.5">${student.otherZeroUsages.map(u => `<div class="py-1 text-[11px] ios-text-sub border-b ios-border"><div class="flex justify-between"><span>${u.date}｜${escapeHtml(u.className)}</span><span>${escapeHtml(u.coach)}</span></div>${renderUsagePraisesHtml(u.praises)}</div>`).join('')}</div>
         </details>
       `;
     }
@@ -2155,7 +2169,7 @@
     if (c['梯隊']) { badge.textContent = c['梯隊']; badge.classList.remove('hidden'); } else badge.classList.add('hidden');
     let mainMetric = c['身分'] === '體驗'
       ? (c.trialExhausted ? { label: '體驗狀態', val: c.remainingSessions < 0 ? `欠 ${Math.abs(c.remainingSessions)} 堂` : '體驗已滿' } : { label: '目前方案', val: '首次體驗' })
-      : (c.isMonthlyActive ? { label: '月費到期日', val: c.monthlyExpiry.slice(5) } : { label: '有效剩餘堂數', val: `${c.remainingSessions} 堂` });
+      : (c.isMonthlyActive ? { label: '月費到期日', val: c.monthlyExpiry.slice(5) } : { label: c.sharedGroup ? '共用剩餘堂數' : '有效剩餘堂數', val: `${c.remainingSessions} 堂` });
     document.getElementById('card-stats').innerHTML = `
       <div class="px-2"><div class="text-[11px] text-neutral-400">${mainMetric.label}</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${mainMetric.val}</div></div>
       <div class="px-2"><div class="text-[11px] text-neutral-400">累積訓練</div><div class="font-sport text-2xl font-extrabold text-white mt-0.5">${c.totalAttCount} 堂</div></div>
@@ -2585,7 +2599,8 @@
       return { cls: 'tag-ok', txt: isOnlineBookedTrial(s) ? '線上體驗・首次免費' : '現場體驗・首次免費' };
     }
     if (s.isMonthlyActive) return { cls: 'tag-ok', txt: `月費至 ${s.monthlyExpiry.slice(5)}` };
-    return s.remainingSessions <= 1 ? { cls: 'tag-danger', txt: `剩 ${s.remainingSessions} 堂` } : { cls: 'tag-neutral', txt: `剩 ${s.remainingSessions} 堂` };
+    const sp = s.sharedGroup ? '共用・' : '';
+    return s.remainingSessions <= 1 ? { cls: 'tag-danger', txt: `${sp}剩 ${s.remainingSessions} 堂` } : { cls: 'tag-neutral', txt: `${sp}剩 ${s.remainingSessions} 堂` };
   }
   function renderStudentCardHtml(s) {
     const stBadge = getStudentStatusBadge(s);
@@ -2640,7 +2655,7 @@
     const filterBox = document.getElementById('stu-filter-results'), hierWrap = document.getElementById('stu-hierarchy-wrap');
     if (q !== '' || renewalOnly) {
       hierWrap.classList.add('hidden'); filterBox.classList.remove('hidden');
-      const matched = adminData.students.filter(s => (!renewalOnly || s.needsRenewal) && (!q || [s['姓名'],s['家長手機'],s['常駐班別'],s['梯隊'],s['常駐球館']].some(x => String(x || '').toLowerCase().includes(q))));
+      const matched = adminData.students.filter(s => (!renewalOnly || s.needsRenewal) && (!q || [s['姓名'],s['家長手機'],s['常駐班別'],s['梯隊'],s['常駐球館'],s['共用群組']].some(x => String(x || '').toLowerCase().includes(q))));
       filterBox.innerHTML = `<div class="flex items-center justify-between border-b ios-border pb-2.5"><span class="font-bold text-sm">${renewalOnly ? '待續費／待購課名單' : '跨館搜尋結果'}（${matched.length} 人）</span><button onclick="clearStuFilters()" class="text-xs ios-link font-bold underline">返回球館班別</button></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs min-w-0">${matched.map(renderStudentCardHtml).join('') || '<p class="md:col-span-2 text-center ios-text-muted py-6">找不到符合條件的學員</p>'}</div>`;
       return;
     }
@@ -2759,7 +2774,7 @@
   }
   async function saveStudentSquadUpdate(sid, newSquad, newNumber) {
     const s = adminData.students.find(x => x['學生編號'] === sid); if (!s) return false;
-    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: s['常駐班別'] || '', squad: newSquad, number: newNumber, avatarChanged: false, avatar: '', note: s['備註'] || '' } });
+    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: s['常駐班別'] || '', squad: newSquad, number: newNumber, avatarChanged: false, avatar: '', sharedGroup: s['共用群組'] || s.sharedGroup || '', note: s['備註'] || '' } });
     if (res.ok) { applyAdminData(res.data.adminData, false); return true; }
     showToast(res.error, 3500); return false;
   }
@@ -2783,7 +2798,8 @@
   function copyRenewalText(sid) {
     const s = adminData.students.find(x => x['學生編號'] === sid); if (!s) return;
     const statusDesc = s.trialExhausted ? '已完成首次免費體驗，歡迎挑選課程方案正式加入我們' : (s.isMonthlyActive ? `月費方案將於 ${s.monthlyExpiry} 到期` : (s.remainingSessions <= 0 ? `目前堂數已用完（${s.remainingSessions} 堂）` : `目前剩餘 ${s.remainingSessions} 堂`));
-    navigator.clipboard.writeText(`您好，提醒您 ${s['姓名']} ${statusDesc}囉！\n如欲繳費可轉帳至：${adminData.bankInfo}\n匯款後可直接到俱樂部網頁「球員卡」回報後五碼並查看上課明細：\n${window.location.origin + window.location.pathname}`);
+    const targetLabel = s.sharedGroup ? `${(s.sharedMembers && s.sharedMembers.length ? s.sharedMembers.join('、') : s['姓名'])}（共用堂數）` : s['姓名'];
+    navigator.clipboard.writeText(`您好，提醒您 ${targetLabel} ${statusDesc}囉！\n如欲繳費可轉帳至：${adminData.bankInfo}\n匯款後可直接到俱樂部網頁「球員卡」回報後五碼並查看上課明細：\n${window.location.origin + window.location.pathname}`);
     showToast(`已複製 ${s['姓名']} 的續費提醒文案`);
   }
   function openStuDetail(sid) {
@@ -2791,7 +2807,7 @@
     detailStudentId = s['學生編號']; detailBadgesDraft = [...(s.badges || [])];
     const allCls = parseClassList(s['常駐班別']), stBadge = getStudentStatusBadge(s);
     document.getElementById('detail-stu-title').textContent = `${s['姓名']}（${s['常駐球館']}）`;
-    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div><div><span class="ios-text-muted">出生年月日：</span><b class="tabular-nums">${escapeHtml(parseTrialAgeText(s) || '未填寫')}</b></div><div><span class="ios-text-muted">肖像權：</span>${parseTrialConsentBadge(s) || '<b class="ios-text-muted">未填寫</b>'}</div>${s['備註'] ? `<div class="col-span-2"><span class="ios-text-muted">教練內部備註：</span><b>${escapeHtml(s['備註'])}</b></div>` : ''}${s['家長備註'] ? `<div class="col-span-2"><span class="ios-text-muted">家長留言備註：</span><b class="text-amber-600 dark:text-amber-400">${escapeHtml(s['家長備註'])}</b></div>` : ''}`;
+    document.getElementById('detail-stu-summary').innerHTML = `<div><span class="ios-text-muted">家長電話：</span><a href="tel:${s['家長手機']}" class="ios-link font-bold tabular-nums">${s['家長手機']}</a></div><div><span class="ios-text-muted">目前狀態：</span><b>${stBadge.txt}</b></div><div class="col-span-2 space-y-1"><span class="ios-text-muted">全部常駐班別（共 ${allCls.length} 堂）：</span><div class="flex flex-wrap gap-1 pt-0.5">${allCls.map(c => `<span class="px-2 py-0.5 rounded ios-card font-semibold">${c}</span>`).join('') || '<b>未設定</b>'}</div></div><div><span class="ios-text-muted">生日4碼：</span><b class="tabular-nums">${s.birthday4 || '未設定'}</b></div><div><span class="ios-text-muted">梯隊／背號：</span><b>${s['梯隊'] ? s['梯隊'] + (s['背號'] ? ' #' + s['背號'] : '') : '無'}</b></div><div><span class="ios-text-muted">出生年月日：</span><b class="tabular-nums">${escapeHtml(parseTrialAgeText(s) || '未填寫')}</b></div><div><span class="ios-text-muted">肖像權：</span>${parseTrialConsentBadge(s) || '<b class="ios-text-muted">未填寫</b>'}</div>${s.sharedGroup ? `<div class="col-span-2"><span class="ios-text-muted">手足共用群組：</span><b>${escapeHtml(s.sharedGroup)}${s.sharedMembers?.length ? '（' + escapeHtml(s.sharedMembers.join('、')) + '）' : ''}</b></div>` : ''}${s['備註'] ? `<div class="col-span-2"><span class="ios-text-muted">教練內部備註：</span><b>${escapeHtml(s['備註'])}</b></div>` : ''}${s['家長備註'] ? `<div class="col-span-2"><span class="ios-text-muted">家長留言備註：</span><b class="text-amber-600 dark:text-amber-400">${escapeHtml(s['家長備註'])}</b></div>` : ''}`;
     const pc = s.praiseCounts || {};
     document.getElementById('detail-stu-praises').innerHTML = PRESET_PRAISES.map(p => `<div class="p-2 rounded-xl ios-subtle"><div class="text-sm leading-none">${p.icon}</div><div class="text-[10px] ios-text-muted mt-1">${p.short}</div><div class="font-sport text-base font-extrabold tabular-nums">×${pc[p.key] || 0}</div></div>`).join('');
     document.getElementById('custom-badge-title').value = '';
@@ -2872,6 +2888,10 @@
     renderCoachStuClasses(s ? s['常駐班別'] : (stuSelectedClass && !stuSelectedClass.startsWith('__') ? stuSelectedClass : ''));
     document.getElementById('cstu-squad').value = s ? (s['梯隊'] || '') : '';
     document.getElementById('cstu-number').value = s ? (s['背號'] || '') : '';
+    const existingGroups = [...new Set((adminData?.students || []).map(x => String(x['共用群組'] || x.sharedGroup || '').trim()).filter(Boolean))].sort();
+    const sgList = document.getElementById('cstu-shared-group-list');
+    if (sgList) sgList.innerHTML = existingGroups.map(g => `<option value="${escapeHtml(g)}"></option>`).join('');
+    document.getElementById('cstu-shared-group').value = s ? (s['共用群組'] || s.sharedGroup || '') : '';
     document.getElementById('cstu-note').value = s ? (s['備註'] || '') : '';
     const pNote = s ? String(s['家長備註'] || '').trim() : '';
     document.getElementById('cstu-parent-note-box').classList.toggle('hidden', !pNote);
@@ -2892,7 +2912,7 @@
     const name = document.getElementById('cstu-name').value.trim(), rawPhone = document.getElementById('cstu-phone').value;
     if (!name) return showToast('請填寫學員姓名');
     if (!isValidTwMobile(rawPhone)) return showToast('請輸入正確的 09 開頭 10 碼手機號碼', 3000);
-    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: document.getElementById('cstu-id').value, trialDate: document.getElementById('cstu-trialdate').value, badgesStr: document.getElementById('cstu-badges').value, name, phone: normalizePhone(rawPhone), status: document.getElementById('cstu-status').value, plan: document.getElementById('cstu-plan').value, birthday4: document.getElementById('cstu-bday').value.trim(), fullBirthday: document.getElementById('cstu-full-bday').value, photoConsent: document.getElementById('cstu-photo-consent').value, venue: document.getElementById('cstu-venue').value, className: [...document.querySelectorAll('.cstu-class-cb:checked')].map(el => el.value).join(', '), squad: document.getElementById('cstu-squad').value.trim(), number: document.getElementById('cstu-number').value.trim(), avatarChanged: coachAvatarChanged, avatar: document.getElementById('cstu-avatar-data').value, note: document.getElementById('cstu-note').value.trim() } });
+    const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: document.getElementById('cstu-id').value, trialDate: document.getElementById('cstu-trialdate').value, badgesStr: document.getElementById('cstu-badges').value, name, phone: normalizePhone(rawPhone), status: document.getElementById('cstu-status').value, plan: document.getElementById('cstu-plan').value, birthday4: document.getElementById('cstu-bday').value.trim(), fullBirthday: document.getElementById('cstu-full-bday').value, photoConsent: document.getElementById('cstu-photo-consent').value, venue: document.getElementById('cstu-venue').value, className: [...document.querySelectorAll('.cstu-class-cb:checked')].map(el => el.value).join(', '), squad: document.getElementById('cstu-squad').value.trim(), number: document.getElementById('cstu-number').value.trim(), avatarChanged: coachAvatarChanged, avatar: document.getElementById('cstu-avatar-data').value, sharedGroup: document.getElementById('cstu-shared-group').value.trim(), note: document.getElementById('cstu-note').value.trim() } });
     if (res.ok) { closeModal('modal-coach-student'); applyAdminData(res.data.adminData, false, res.data); showToast('學員資料已儲存'); } else showToast(res.error, 3500);
   }
 
@@ -3081,7 +3101,7 @@
       if (!confirm(`確定將「${s['姓名']}」從「${cls}」常駐名單移出嗎？（不會刪除學員資料）`)) return;
       const strippedSel = cls.replace(/\s+\d{2}:\d{2}-\d{2}:\d{2}\s+/, '');
       const remaining = parseClassList(s['常駐班別']).filter(sc => sc !== cls && (/\d{2}:\d{2}/.test(sc) || sc !== strippedSel));
-      const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: remaining.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', note: s['備註'] || '' } });
+      const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: remaining.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', sharedGroup: s['共用群組'] || s.sharedGroup || '', note: s['備註'] || '' } });
       if (res.ok) { applyAdminData(res.data.adminData, false); showToast(`已將 ${s['姓名']} 移出本班常駐`); }
       else showToast(res.error || '移出失敗', 3500);
     }
@@ -3116,7 +3136,7 @@
         if (!s) continue;
         const curList = parseClassList(s['常駐班別']);
         if (!matchesClassSlot(s['常駐班別'], cls)) curList.push(cls);
-        const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: curList.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', note: s['備註'] || '' } });
+        const res = await apiPost({ action: 'saveStudent', passcode: coachPasscode, student: { studentId: s['學生編號'], trialDate: s['首次體驗日'] || '', badgesStr: s['獲得徽章'] || '', name: s['姓名'], phone: s['家長手機'], status: s['身分'], plan: s['目前方案'], birthday4: s.birthday4 || '', venue: s['常駐球館'], className: curList.join(', '), squad: s['梯隊'] || '', number: s['背號'] || '', avatarChanged: false, avatar: '', sharedGroup: s['共用群組'] || s.sharedGroup || '', note: s['備註'] || '' } });
         if (res.ok && res.data?.adminData) latestAdmin = res.data.adminData;
       }
       closeModal('modal-makeup');
